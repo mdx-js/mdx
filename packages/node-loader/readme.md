@@ -19,6 +19,7 @@ Node.js hooks (also knows as loaders) for MDX.
 * [Use](#use)
 * [API](#api)
   * [`createLoader(options?)`](#createloaderoptions)
+  * [`createLoaderSync(options?)`](#createloadersyncoptions)
   * [`load`](#load)
   * [`Options`](#options)
 * [Types](#types)
@@ -72,7 +73,24 @@ import Content from './example.mdx'
 console.log(renderToStaticMarkup(React.createElement(Content)))
 ```
 
-…then running with:
+On Node.js 22.15.0 or 23.5.0 and later, add a `register.js` file:
+
+```js
+import {registerHooks} from 'node:module'
+import {createLoaderSync} from '@mdx-js/node-loader'
+
+registerHooks(createLoaderSync())
+```
+
+…then run:
+
+```sh
+node --import ./register.js example.js
+```
+
+This works with synchronous plugins.
+If you need asynchronous plugins, or use an older version of Node.js,
+use the existing asynchronous loader on Node.js versions that support it:
 
 ```sh
 node --loader=@mdx-js/node-loader example.js
@@ -111,8 +129,9 @@ node --loader=@mdx-js/node-loader example.js
 
 ## API
 
-This package export the identifiers [`createLoader`][api-create-loader] and
-[`load`][api-load].
+This package exports the identifiers [`createLoader`][api-create-loader],
+[`createLoaderSync`][api-create-loader-sync],
+[`load`][api-load], and `initialize`.
 There is no default export.
 
 ### `createLoader(options?)`
@@ -127,6 +146,22 @@ Create Node.js hooks to handle markdown and MDX.
 ###### Returns
 
 Node.js hooks ([`{load}`][api-load]).
+
+### `createLoaderSync(options?)`
+
+Create synchronous Node.js hooks for
+[`module.registerHooks()`][node-register-hooks].
+Pass options directly instead of using an `initialize` hook.
+Plugins must not perform asynchronous work.
+
+###### Parameters
+
+* `options` ([`Options`][api-options], optional)
+  — configuration
+
+###### Returns
+
+Synchronous Node.js hooks (`{load}`).
 
 ### `load`
 
@@ -178,6 +213,8 @@ abide by its terms.
 
 [api-create-loader]: #createloaderoptions
 
+[api-create-loader-sync]: #createloadersyncoptions
+
 [api-load]: #load
 
 [api-options]: #options
@@ -217,6 +254,8 @@ abide by its terms.
 [mit]: https://github.com/mdx-js/mdx/blob/main/packages/node-loader/license
 
 [node-load]: https://nodejs.org/api/module.html#loadurl-context-nextload
+
+[node-register-hooks]: https://nodejs.org/api/module.html#moduleregisterhooksoptions
 
 [npm]: https://docs.npmjs.com/cli/install
 

@@ -1,5 +1,5 @@
 /**
- * @import {LoadFnOutput, LoadHook, LoadHookContext} from 'node:module'
+ * @import {LoadFnOutput, LoadHook, LoadHookContext, LoadHookSync} from 'node:module'
  * @import {Process} from '@mdx-js/mdx/internal-create-format-aware-processors'
  * @import {CompileOptions} from '@mdx-js/mdx'
  */
@@ -20,7 +20,9 @@
  */
 
 import {Buffer} from 'node:buffer'
+import {readFileSync} from 'node:fs'
 import fs from 'node:fs/promises'
+import {compileSync} from '@mdx-js/mdx'
 import {createFormatAwareProcessors} from '@mdx-js/mdx/internal-create-format-aware-processors'
 import {extnamesToRegex} from '@mdx-js/mdx/internal-extnames-to-regex'
 import {SourceMapGenerator} from 'source-map'
@@ -69,25 +71,60 @@ export function createLoader(loaderOptions) {
 
     if (url.protocol === 'file:' && regex.test(url.pathname)) {
       const value = await fs.readFile(url)
-      const file = await process(new VFile({value, path: url}))
-
-      /* c8 ignore next 3 -- hard to test. */
-      if (file.messages.length > 0) {
-        console.error(reporter(file))
-      }
-
-      return {
-        format: 'module',
-        shortCircuit: true,
-        source:
-          String(file) +
-          '\n//# sourceMappingURL=data:application/json;base64,' +
-          Buffer.from(JSON.stringify(file.map)).toString('base64') +
-          '\n'
-      }
+      return toLoadResult(await process(new VFile({value, path: url})))
     }
 
     return nextLoad(href, context)
+  }
+}
+
+/**
+ * Create synchronous Node.js hooks to handle markdown and MDX.
+ *
+ * @param {Readonly<Options> | null | undefined} [loaderOptions]
+ *   Configuration (optional).
+ * @returns {{load: LoadHookSync}}
+ *   Synchronous Node.js hooks.
+ */
+export function createLoaderSync(loaderOptions) {
+  const options = formatOptions(loaderOptions || {})
+  const {extnames} = createFormatAwareProcessors(options)
+  const regex = extnamesToRegex(extnames)
+
+  return {
+    load(href, context, nextLoad) {
+      const url = new URL(href)
+
+      if (url.protocol === 'file:' && regex.test(url.pathname)) {
+        const value = readFileSync(url)
+        return toLoadResult(compileSync(new VFile({value, path: url}), options))
+      }
+
+      return nextLoad(href, context)
+    }
+  }
+}
+
+/**
+ * @param {VFile} file
+ *   Compiled file.
+ * @returns {LoadFnOutput}
+ *   Result.
+ */
+function toLoadResult(file) {
+  /* c8 ignore next 3 -- hard to test. */
+  if (file.messages.length > 0) {
+    console.error(reporter(file))
+  }
+
+  return {
+    format: 'module',
+    shortCircuit: true,
+    source:
+      String(file) +
+      '\n//# sourceMappingURL=data:application/json;base64,' +
+      Buffer.from(JSON.stringify(file.map)).toString('base64') +
+      '\n'
   }
 }
 
@@ -96,12 +133,18 @@ export function createLoader(loaderOptions) {
  * @returns {Settings}
  */
 function configure(options) {
-  const {extnames, process} = createFormatAwareProcessors({
-    development: defaultDevelopment,
-    ...options,
-    SourceMapGenerator
-  })
-  const regex = extnamesToRegex(extnames)
+  const {extnames, process} = createFormatAwareProcessors(
+    formatOptions(options)
+  )
+  return [extnamesToRegex(extnames), process]
+}
 
-  return [regex, process]
+/**
+ * @param {Readonly<Options>} options
+ *   Loader options.
+ * @returns {CompileOptions}
+ *   Compiler options.
+ */
+function formatOptions(options) {
+  return {development: defaultDevelopment, ...options, SourceMapGenerator}
 }
