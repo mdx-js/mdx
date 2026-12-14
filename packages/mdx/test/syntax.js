@@ -893,7 +893,7 @@ test('@mdx-js/mdx: syntax: MDX (ESM)', async function (t) {
         '  }, this) : _createMdxContent(props);',
         '}',
         'function _missingMdxReference(id, component, place) {',
-        '  throw new Error("Expected " + (component ? "component" : "object") + " `" + id + "` to be defined: you likely forgot to import, pass, or provide it." + (place ? "\\nIt’s referenced in your code at `" + place + "` in `path/to/file.js`" : ""));',
+        '  throw new globalThis.Error("Expected " + (component ? "component" : "object") + " `" + id + "` to be defined: you likely forgot to import, pass, or provide it." + (place ? "\\nIt’s referenced in your code at `" + place + "` in `path/to/file.js`" : ""));',
         '}',
         ''
       ].join('\n')

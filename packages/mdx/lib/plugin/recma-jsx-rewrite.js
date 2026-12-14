@@ -531,7 +531,7 @@ export function recmaJsxRewrite(options) {
               type: 'ThrowStatement',
               argument: {
                 type: 'NewExpression',
-                callee: {type: 'Identifier', name: 'Error'},
+                callee: toIdOrMemberExpression(['globalThis', 'Error']),
                 arguments: [toBinaryAddition(message)]
               }
             }
