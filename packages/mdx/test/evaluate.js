@@ -139,6 +139,40 @@ test('@mdx-js/mdx: evaluate', async function (t) {
   )
 
   await t.test(
+    'should throw the missing `baseUrl` error when a local `Error` binding is declared (GH-2708)',
+    async function () {
+      try {
+        await evaluate(
+          'export const Error = () => <div>Something went wrong</div>\n\nDocument URL: {import.meta.url}',
+          runtime
+        )
+        assert.fail()
+      } catch (error) {
+        const cause = /** @type {Error} */ (error)
+        assert.equal(cause.constructor, Error)
+        assert.match(
+          cause.message,
+          /Unexpected missing `options\.baseUrl` needed to support/
+        )
+      }
+    }
+  )
+
+  await t.test(
+    'should throw the missing reference error when a local `Error` binding is declared',
+    async function () {
+      const result = await evaluate(
+        'export const Error = () => <div>Something went wrong</div>\n\n<Missing />',
+        runtime
+      )
+
+      assert.throws(function () {
+        renderToStaticMarkup(React.createElement(result.default))
+      }, /Expected component `Missing` to be defined: you likely forgot to import, pass, or provide it\./)
+    }
+  )
+
+  await t.test(
     'should support an `import` of a relative url w/ `baseUrl`',
     async function () {
       const result = await evaluate(
