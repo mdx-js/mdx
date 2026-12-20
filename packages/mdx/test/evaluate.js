@@ -347,6 +347,28 @@ test('@mdx-js/mdx: evaluate', async function (t) {
   )
 
   await t.test(
+    'should support an `export * as` w/ `baseUrl`',
+    async function () {
+      const result = await evaluate(
+        'export * as data from "./context/data.js"',
+        {
+          baseUrl: import.meta.url,
+          ...runtime
+        }
+      )
+
+      assert.deepEqual(Object.keys(result).sort(), ['data', 'default'])
+      assert.deepEqual(
+        {
+          .../** @type {Record<string, unknown>} */ (result.data),
+          default: undefined
+        },
+        {array: [1, 2], default: undefined, number: 3.14, object: {a: 1, b: 2}}
+      )
+    }
+  )
+
+  await t.test(
     'should support an `export * from`, but prefer explicit exports, w/ `baseUrl`',
     async function () {
       const result = await evaluate(

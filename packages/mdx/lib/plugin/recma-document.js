@@ -477,6 +477,13 @@ export function recmaDocument(options) {
         }
       }
 
+      // ```tsx
+      // export * as a from 'b'
+      // ```
+      else if (node.exported && node.exported.type === 'Identifier') {
+        exportedValues.push(node.exported.name)
+      }
+
       handleEsm(node)
     }
 
@@ -512,6 +519,8 @@ export function recmaDocument(options) {
           // //=> const {a, c: b} = await import('d')
           // export * from 'a'
           // //=> const _exportAll0 = await import('a')
+          // export * as b from 'a'
+          // //=> const b = await import('a')
           // ```
           /** @type {ImportExpression} */
           const argument = {type: 'ImportExpression', source: node.source}
@@ -533,10 +542,13 @@ export function recmaDocument(options) {
                   ? [
                       {
                         type: 'VariableDeclarator',
-                        id: {
-                          type: 'Identifier',
-                          name: '_exportAll' + ++exportAllCount
-                        },
+                        id:
+                          node.exported && node.exported.type === 'Identifier'
+                            ? node.exported
+                            : {
+                                type: 'Identifier',
+                                name: '_exportAll' + ++exportAllCount
+                              },
                         init
                       }
                     ]
