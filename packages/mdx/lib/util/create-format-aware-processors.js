@@ -13,12 +13,21 @@
  *   Extensions to use.
  * @property {Process} process
  *   Smart processor, async.
+ * @property {ProcessSync} processSync
+ *   Smart processor, sync.
  *
  * @callback Process
  *   Smart processor.
  * @param {Compatible} vfileCompatible
  *   MDX or markdown document.
  * @return {Promise<VFile>}
+ *   File.
+ *
+ * @callback ProcessSync
+ *   Smart processor.
+ * @param {Compatible} vfileCompatible
+ *   MDX or markdown document.
+ * @return {VFile}
  *   File.
  */
 
@@ -50,7 +59,8 @@ export function createFormatAwareProcessors(compileOptions) {
         : compileOptions_.format === 'mdx'
           ? mdxExtensions
           : [...mdExtensions, ...mdxExtensions],
-    process
+    process,
+    processSync
   }
 
   /**
@@ -61,6 +71,16 @@ export function createFormatAwareProcessors(compileOptions) {
   function process(vfileCompatible) {
     const {file, processor} = split(vfileCompatible)
     return processor.process(file)
+  }
+
+  /**
+   * Smart processor.
+   *
+   * @type {ProcessSync}
+   */
+  function processSync(vfileCompatible) {
+    const {file, processor} = split(vfileCompatible)
+    return processor.processSync(file)
   }
 
   /**

@@ -19,6 +19,8 @@ Node.js hooks (also knows as loaders) for MDX.
 * [Use](#use)
 * [API](#api)
   * [`createLoader(options?)`](#createloaderoptions)
+  * [`createSyncLoader(options?)`](#createsyncloaderoptions)
+  * [`initialize`](#initialize)
   * [`load`](#load)
   * [`Options`](#options)
 * [Types](#types)
@@ -109,15 +111,31 @@ node --loader=@mdx-js/node-loader example.js
 >
 > …and running `node --import ./register.js example.js` instead.
 
+On Node.js 22.15.0, 23.5.0, and later, you can use synchronous hooks
+instead.
+Add a `register.js` file:
+
+```tsx
+import {registerHooks} from 'node:module'
+import {createSyncLoader} from '@mdx-js/node-loader'
+
+registerHooks(createSyncLoader())
+```
+
+…and run `node --import ./register.js example.js`.
+Synchronous hooks only support synchronous plugins.
+
 ## API
 
-This package export the identifiers [`createLoader`][api-create-loader] and
-[`load`][api-load].
+This package exports the identifiers [`createLoader`][api-create-loader],
+[`createSyncLoader`][api-create-sync-loader], [`initialize`][api-initialize],
+and [`load`][api-load].
 There is no default export.
 
 ### `createLoader(options?)`
 
-Create Node.js hooks to handle markdown and MDX.
+Create asynchronous Node.js hooks to handle markdown and MDX.
+These hooks can be registered with `module.register`.
 
 ###### Parameters
 
@@ -126,7 +144,26 @@ Create Node.js hooks to handle markdown and MDX.
 
 ###### Returns
 
-Node.js hooks ([`{load}`][api-load]).
+Node.js hooks ([`{initialize, load}`][api-load]).
+
+### `createSyncLoader(options?)`
+
+Create synchronous Node.js hooks to handle markdown and MDX.
+These hooks can be registered with `module.registerHooks`.
+Only synchronous plugins are supported.
+
+###### Parameters
+
+* `options` ([`Options`][api-options], optional)
+  — configuration
+
+###### Returns
+
+Synchronous Node.js hooks ([`{load}`][api-load]).
+
+### `initialize`
+
+Pass options to the default asynchronous loader.
 
 ### `load`
 
@@ -177,6 +214,10 @@ abide by its terms.
 [MIT][] © [Titus Wormer][author]
 
 [api-create-loader]: #createloaderoptions
+
+[api-create-sync-loader]: #createsyncloaderoptions
+
+[api-initialize]: #initialize
 
 [api-load]: #load
 
