@@ -6,7 +6,7 @@ import {createLoader} from './lib/index.js'
 
 const defaultLoader = createLoader()
 
-export {createLoader} from './lib/index.js'
+export {createLoader, createLoaderSync} from './lib/index.js'
 
 /**
  * Pass options to the loader.
