@@ -1,4 +1,5 @@
 /**
+ * @import {Root} from 'hast'
  * @import {MDXContent} from 'mdx/types.js'
  */
 
@@ -191,6 +192,87 @@ webpack.mdx:1:22: Unexpected end of file in expression, expected a corresponding
 
       await fs.rm(mdxUrl)
       await fs.rm(jsUrl)
+    }
+  )
+
+  await t.test(
+    'should not mix up options w/ different plugins',
+    async function () {
+      const folderUrl = new URL('./', import.meta.url)
+      const mdxUrl = new URL('webpack.mdx', import.meta.url)
+      const otherUrl = new URL('other.mdx', import.meta.url)
+      const jsUrl = new URL('options.cjs', import.meta.url)
+
+      await fs.writeFile(mdxUrl, 'import Other from "./other.mdx"\n\n<Other />')
+      await fs.writeFile(otherUrl, 'x')
+
+      const result = await webpack({
+        // @ts-expect-error: webpack types do not include `context`, which does work.
+        context: fileURLToPath(folderUrl),
+        entry: './webpack.mdx',
+        mode: 'none',
+        module: {
+          rules: [
+            {
+              test: /webpack\.mdx$/,
+              use: [
+                {
+                  loader: '@mdx-js/loader',
+                  options: {rehypePlugins: [rehypeNothing]}
+                }
+              ]
+            },
+            {
+              test: /other\.mdx$/,
+              use: [
+                {
+                  loader: '@mdx-js/loader',
+                  options: {rehypePlugins: [rehypeAddY]}
+                }
+              ]
+            }
+          ]
+        },
+        output: {
+          filename: 'options.cjs',
+          libraryTarget: 'commonjs',
+          path: fileURLToPath(folderUrl)
+        }
+      })
+
+      await fs.rm(mdxUrl)
+      await fs.rm(otherUrl)
+
+      assert.ok(result)
+      assert.ok(!result.hasErrors())
+
+      // Note: a different file name than other tests, as CJS modules are cached.
+      // One for ESM loading CJS, one for webpack.
+      const moduleResult = /** @type {{default: {default: MDXContent}}} */ (
+        await import(jsUrl.href + '#' + Math.random())
+      )
+      const Content = moduleResult.default.default
+
+      await fs.rm(jsUrl)
+
+      assert.equal(
+        renderToStaticMarkup(React.createElement(Content)),
+        '<p>x</p>y'
+      )
+
+      function rehypeNothing() {}
+
+      function rehypeAddY() {
+        /**
+         * @param {Root} tree
+         *   Tree.
+         * @returns {undefined}
+         *   Nothing.
+         */
+        return function (tree) {
+          tree.children.push({type: 'text', value: 'y'})
+        }
+      }
     }
   )
 
