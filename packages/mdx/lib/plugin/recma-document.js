@@ -395,9 +395,17 @@ export function recmaDocument(options) {
             node.object.property.name === 'meta' &&
             node.property.name === 'url'
           ) {
-            usesImportMetaUrlVariable = true
-            /** @type {Identifier} */
-            const replacement = {type: 'Identifier', name: '_importMetaUrl'}
+            /** @type {Identifier | SimpleLiteral} */
+            let replacement
+
+            // If we have `baseHref` at compile time, we can use it directly.
+            if (baseHref) {
+              replacement = {type: 'Literal', value: baseHref}
+            } else {
+              usesImportMetaUrlVariable = true
+              replacement = {type: 'Identifier', name: '_importMetaUrl'}
+            }
+
             create(node, replacement)
             this.replace(replacement)
           }

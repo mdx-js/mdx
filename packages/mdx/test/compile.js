@@ -1140,6 +1140,19 @@ test('@mdx-js/mdx: compile', async function (t) {
   })
 
   await t.test(
+    'should support rewriting `import.meta.url` w/ `baseUrl`',
+    async function () {
+      const result = await runWhole(
+        await compile('export const url = import.meta.url', {
+          baseUrl: 'https://example.com/a.mdx'
+        })
+      )
+
+      assert.equal(result.url, 'https://example.com/a.mdx')
+    }
+  )
+
+  await t.test(
     'should support importing dynamic expressions',
     async function () {
       // Same as above but uses a URL.
