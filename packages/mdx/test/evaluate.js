@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
-import {evaluate, evaluateSync, compile} from '@mdx-js/mdx'
+import {evaluate, evaluateSync, compile, run} from '@mdx-js/mdx'
 import * as provider from '@mdx-js/react'
 import {renderToStaticMarkup} from 'react-dom/server'
 import * as runtime from 'react/jsx-runtime'
@@ -383,6 +383,19 @@ test('@mdx-js/mdx: evaluate', async function (t) {
       )
 
       assert.equal(result.x, 'https://example.com/example.png')
+    }
+  )
+
+  await t.test(
+    'should support rewriting `import.meta.url` w/ `baseUrl` at compile time',
+    async function () {
+      const file = await compile('export const x = import.meta.url', {
+        baseUrl: new URL('https://example.com/a.mdx'),
+        outputFormat: 'function-body'
+      })
+      const result = await run(String(file), runtime)
+
+      assert.equal(result.x, 'https://example.com/a.mdx')
     }
   )
 
