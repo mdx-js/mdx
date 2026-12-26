@@ -34,6 +34,12 @@ const marker = /** @type {WebpackCompiler} */ ({})
 /** @type {WeakMap<WebpackCompiler, Map<string, Process>>} */
 const cache = new WeakMap()
 
+// Functions (such as plugins) are dropped by `JSON.stringify`, so give each one
+// an identifier to use in the hash.
+/** @type {WeakMap<Function, number>} */
+const functionIds = new WeakMap()
+let functionCount = 0
+
 /**
  * A Webpack (5+) loader for MDX.
  * See `webpack.cjs`, which wraps this, because Webpack loaders must currently
@@ -126,11 +132,34 @@ function getOptionsHash(options) {
       const value = options[key]
 
       if (value !== undefined) {
-        const valueString = JSON.stringify(value)
+        const valueString = JSON.stringify(value, replaceFunction)
         hash.update(key + valueString)
       }
     }
   }
 
   return hash.digest('hex').slice(0, 16)
+}
+
+/**
+ * Replace functions with an identifier, for `JSON.stringify`.
+ *
+ * @param {string} _
+ *   Key.
+ * @param {unknown} value
+ *   Value.
+ * @returns {unknown}
+ *   Identifier if `value` is a function, `value` otherwise.
+ */
+function replaceFunction(_, value) {
+  if (typeof value !== 'function') return value
+
+  let id = functionIds.get(value)
+
+  if (id === undefined) {
+    id = functionCount++
+    functionIds.set(value, id)
+  }
+
+  return 'function:' + id
 }
