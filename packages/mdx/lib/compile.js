@@ -31,7 +31,7 @@ import {createProcessor} from './core.js'
  *   MDX document to parse.
  * @param {Readonly<CompileOptions> | null | undefined} [compileOptions]
  *   Compile configuration (optional).
- * @return {Promise<VFile>}
+ * @returns {Promise<VFile>}
  *   Promise to compiled file.
  */
 export function compile(vfileCompatible, compileOptions) {
@@ -48,7 +48,7 @@ export function compile(vfileCompatible, compileOptions) {
  *   MDX document to parse.
  * @param {Readonly<CompileOptions> | null | undefined} [compileOptions]
  *   Compile configuration (optional).
- * @return {VFile}
+ * @returns {VFile}
  *   Compiled file.
  */
 export function compileSync(vfileCompatible, compileOptions) {

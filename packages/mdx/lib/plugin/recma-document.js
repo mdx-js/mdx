@@ -737,9 +737,13 @@ export function recmaDocument(options) {
 
 /**
  * @param {Program} tree
+ *   Tree.
  * @param {string} name
+ *   Pragma name.
  * @param {string} value
+ *   Pragma value.
  * @returns {undefined}
+ *   Nothing.
  */
 function injectPragma(tree, name, value) {
   tree.comments?.unshift({
@@ -751,7 +755,9 @@ function injectPragma(tree, name, value) {
 
 /**
  * @param {Expression} importMetaUrl
+ *   Expression for `import.meta.url`.
  * @returns {FunctionDeclaration}
+ *   Function that resolves a specifier.
  */
 function resolveDynamicMdxSpecifier(importMetaUrl) {
   return {
@@ -880,6 +886,7 @@ function resolveDynamicMdxSpecifier(importMetaUrl) {
 
 /**
  * @returns {Array<Statement>}
+ *   Statements that define `_importMetaUrl`.
  */
 function createImportMetaUrlVariable() {
   return [

@@ -56,7 +56,8 @@ test('@mdx-js/mdx: compile', async function (t) {
       console.warn = warn
 
       /**
-       * @param  {...unknown} parameters
+       * @param {...unknown} parameters
+       *   Parameters.
        */
       function capture(...parameters) {
         messages = parameters
@@ -1078,7 +1079,7 @@ test('@mdx-js/mdx: compile', async function (t) {
       function (error) {
         const exception = /** @type {Error} */ (error)
         const match = /at Component \(([^)]+)\)/.exec(String(exception.stack))
-        const actual = match?.[1].split(/\\|\//g).join('/') || ''
+        const actual = match?.[1].split(/\\|\//).join('/') || ''
         return (base.pathname + 'unknown.js:2:3').endsWith(actual)
       }
     )
@@ -1500,7 +1501,7 @@ test('@mdx-js/mdx: compile (JSX)', async function (t) {
             type: 'element',
             tagName: 'a',
             properties: {
-              className: 'b',
+              className: ['b'],
               style: '-webkit-box-shadow: 0 0 1px 0 red'
             },
             children: []
@@ -1537,7 +1538,7 @@ test('@mdx-js/mdx: compile (JSX)', async function (t) {
             type: 'element',
             tagName: 'a',
             properties: {
-              className: 'b',
+              className: ['b'],
               style: '-webkit-box-shadow: 0 0 1px 0 red'
             },
             children: []

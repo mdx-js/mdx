@@ -55,6 +55,7 @@ test('@mdx-js/react', async function (t) {
           components={{
             /**
              * @param {ComponentProps<'div'>} properties
+             *   Properties.
              */
             wrapper(properties) {
               return <div id="layout" {...properties} />

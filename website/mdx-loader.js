@@ -293,7 +293,7 @@ function rehypePrettyCodeBlocks() {
       /** @type {Array<ElementContent>} */
       const children = [node]
       const lang = className.find(function (value) {
-        return String(value).slice(0, 9) === 'language-'
+        return String(value).startsWith('language-')
       })
       /** @type {Array<ElementContent>} */
       const footer = []

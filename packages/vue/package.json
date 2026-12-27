@@ -41,16 +41,9 @@
   "peerDependencies": {
     "vue": ">=3.0.0"
   },
-  "devDependencies": {},
   "scripts": {
     "test": "npm run test-coverage",
     "test-api": "node --conditions development test/index.js",
     "test-coverage": "c8 --100 --reporter lcov npm run test-api"
-  },
-  "xo": {
-    "prettier": true,
-    "rules": {
-      "n/file-extension-in-import": "off"
-    }
   }
 }

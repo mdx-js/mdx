@@ -1,8 +1,9 @@
 /**
  * @import {Root} from 'mdast'
  * @import {MDXModule} from 'mdx/types.js'
- * @import {RollupOutput, RollupLog} from 'rollup'
+ * @import {RollupLog} from 'rollup'
  * @import {VFileMessage} from 'vfile-message'
+ * @import {Rolldown} from 'vite'
  */
 
 import assert from 'node:assert/strict'
@@ -43,7 +44,7 @@ test('@mdx-js/rollup', async function (t) {
     // Source map.
     assert.equal(
       chunk.map?.mappings,
-      ';;AAAO,SAAA,OAAA,GAAA;;AAA8B,IAAA,QAAA,EAAA;;;;;;;;;AAEnC,IAAA,QAAA,EAAA,CAAA,SAAA,EAAAA,GAAA,CAAA,OAAA,EAAA,EAAA,CAAA;;;;;;;;;;;;;;;'
+      ';;AAAO,SAAA,OAAA,GAAA;;AAA8B,IAAA,QAAA,EAAA;;;;;;;;;AAEnC,IAAA,QAAA,EAAA,CAAA,SAAA,EAAAA,GAAA,CAAA,OAAA,EAAA,EAAA,CAAA;;;;;;;;;;;;;'
     )
 
     await fs.writeFile(jsUrl, chunk.code)
@@ -62,7 +63,7 @@ test('@mdx-js/rollup', async function (t) {
   })
 
   await t.test('should infer production mode in vite', async () => {
-    const result = /** @type {Array<RollupOutput>} */ (
+    const result = /** @type {Array<Rolldown.RolldownOutput>} */ (
       await build({
         build: {
           lib: {
@@ -83,7 +84,7 @@ test('@mdx-js/rollup', async function (t) {
   })
 
   await t.test('should infer development mode in vite', async () => {
-    const result = /** @type {Array<RollupOutput>} */ (
+    const result = /** @type {Array<Rolldown.RolldownOutput>} */ (
       await build({
         build: {
           lib: {
@@ -105,7 +106,7 @@ test('@mdx-js/rollup', async function (t) {
   })
 
   await t.test('should handle query parameters in vite', async () => {
-    const result = /** @type {Array<RollupOutput>} */ (
+    const result = /** @type {Array<Rolldown.RolldownOutput>} */ (
       await build({
         build: {
           lib: {
@@ -157,6 +158,9 @@ test('@mdx-js/rollup', async function (t) {
             () =>
               /**
                * @param {Root} ast
+               *   Tree.
+               * @param file
+               *   File.
                */
               (ast, file) => {
                 info = file.info('info with location', ast)
@@ -192,6 +196,7 @@ test('@mdx-js/rollup', async function (t) {
         },
         message:
           '[plugin @mdx-js/rollup] test/vite-entry.mdx (1:1): info with location',
+        originalMessage: 'info with location',
         plugin: '@mdx-js/rollup'
       },
       {
@@ -201,6 +206,7 @@ test('@mdx-js/rollup', async function (t) {
         id: input,
         message:
           '[plugin @mdx-js/rollup] test/vite-entry.mdx: warning with source',
+        originalMessage: 'warning with source',
         plugin: '@mdx-js/rollup',
         pluginCode: 'source'
       },
@@ -211,6 +217,7 @@ test('@mdx-js/rollup', async function (t) {
         id: input,
         message:
           '[plugin @mdx-js/rollup] test/vite-entry.mdx: warning with ruleId',
+        originalMessage: 'warning with ruleId',
         plugin: '@mdx-js/rollup',
         pluginCode: 'rule-id'
       },
@@ -221,6 +228,7 @@ test('@mdx-js/rollup', async function (t) {
         id: input,
         message:
           '[plugin @mdx-js/rollup] test/vite-entry.mdx: warning with source and ruleId',
+        originalMessage: 'warning with source and ruleId',
         plugin: '@mdx-js/rollup',
         pluginCode: 'source:rule-id'
       }
@@ -228,7 +236,7 @@ test('@mdx-js/rollup', async function (t) {
   })
 
   await t.test('should support the `?raw` query', async () => {
-    const result = /** @type {Array<RollupOutput>} */ (
+    const result = /** @type {Array<Rolldown.RolldownOutput>} */ (
       await build({
         build: {
           lib: {
@@ -251,7 +259,7 @@ test('@mdx-js/rollup', async function (t) {
   })
 
   await t.test('should support the ?url query', async () => {
-    const result = /** @type {Array<RollupOutput>} */ (
+    const result = /** @type {Array<Rolldown.RolldownOutput>} */ (
       await build({
         build: {
           lib: {

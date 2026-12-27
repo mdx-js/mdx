@@ -1,5 +1,6 @@
 /**
  * @import {MDXContent} from 'mdx/types.js'
+ * @import {Configuration, Stats} from 'webpack'
  */
 
 import assert from 'node:assert/strict'
@@ -11,7 +12,11 @@ import React from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
 import webpackCallback from 'webpack'
 
-const webpack = await promisify(webpackCallback)
+// `promisify` cannot infer the overload with a callback.
+const webpack =
+  /** @type {(options: Configuration) => Promise<Stats | undefined>} */ (
+    promisify(webpackCallback)
+  )
 
 test('@mdx-js/loader', async function (t) {
   await t.test('should expose the public api', async function () {
@@ -35,7 +40,6 @@ test('@mdx-js/loader', async function (t) {
     )
 
     const result = await webpack({
-      // @ts-expect-error: webpack types do not include `context`, which does work.
       context: fileURLToPath(folderUrl),
       entry: './webpack.mdx',
       mode: 'none',
@@ -87,7 +91,6 @@ test('@mdx-js/loader', async function (t) {
       )
 
       const result = await webpack({
-        // @ts-expect-error: webpack types do not include `context`, which does work.
         context: fileURLToPath(folderUrl),
         devtool: 'inline-source-map',
         entry: './webpack.mdx',
@@ -124,7 +127,6 @@ test('@mdx-js/loader', async function (t) {
     await fs.writeFile(mdxUrl, '# Hello, {<Message />')
 
     const result = await webpack({
-      // @ts-expect-error: webpack types do not include `context`, which does work.
       context: fileURLToPath(folderUrl),
       entry: './webpack.mdx',
       mode: 'none',
@@ -164,7 +166,6 @@ webpack.mdx:1:22: Unexpected end of file in expression, expected a corresponding
       )
 
       const result = await webpack({
-        // @ts-expect-error: webpack types do not include `context`, which does work.
         context: fileURLToPath(folderUrl),
         devtool: 'inline-source-map',
         entry: './webpack.mdx',
@@ -201,7 +202,6 @@ webpack.mdx:1:22: Unexpected end of file in expression, expected a corresponding
     await fs.writeFile(mdxUrl, '\ta')
 
     const result = await webpack({
-      // @ts-expect-error: webpack types do not include `context`, which does work.
       context: fileURLToPath(folderUrl),
       entry: './webpack.mdx',
       mode: 'none',
