@@ -46,8 +46,8 @@ export function resolveFileAndOptions(vfileCompatible, options) {
 function looksLikeAVFile(value) {
   return Boolean(
     value &&
-      typeof value === 'object' &&
-      'message' in value &&
-      'messages' in value
+    typeof value === 'object' &&
+    'message' in value &&
+    'messages' in value
   )
 }

@@ -1,5 +1,3 @@
-/* eslint-disable unicorn/prefer-structured-clone */
-
 /**
  * @import {BuildFailure, Plugin} from 'esbuild'
  * @import {Root} from 'hast'

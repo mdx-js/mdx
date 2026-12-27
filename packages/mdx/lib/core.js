@@ -155,7 +155,7 @@ let warned = false
  *
  * @param {Readonly<ProcessorOptions> | null | undefined} [options]
  *   Configuration (optional).
- * @return {Processor<Root, Program, Program, Program, string>}
+ * @returns {Processor<Root, Program, Program, Program, string>}
  *   Processor.
  */
 export function createProcessor(options) {

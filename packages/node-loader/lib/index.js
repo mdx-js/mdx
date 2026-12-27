@@ -45,8 +45,8 @@ export function createLoader(loaderOptions) {
   return {initialize, load}
 
   /**
-   *
    * @param {Readonly<Options> | null | undefined} options
+   *   Configuration (optional).
    */
   async function initialize(options) {
     settings = configure({...loaderOptions, ...options})
@@ -130,7 +130,9 @@ function toLoadResult(file) {
 
 /**
  * @param {Readonly<Options>} options
+ *   Configuration.
  * @returns {Settings}
+ *   Settings.
  */
 function configure(options) {
   const {extnames, process} = createFormatAwareProcessors(

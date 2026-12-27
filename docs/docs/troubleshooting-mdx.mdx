@@ -206,7 +206,7 @@ Unexpected missing `options.baseUrl` needed to support `export … from`, `impor
 ```
 
 This error is thrown when MDX runs that is specifically compiled with
-`evaluate`, or with the `outputFormat: 'function-body'` option to evluate
+`evaluate`, or with the `outputFormat: 'function-body'` option to evaluate
 somewhere later, and `import.meta.url`, `import`, or `export … from` is used.
 These JavaScript features depend on a particular URL to run from, which is not
 available or not correct when running a function body.
