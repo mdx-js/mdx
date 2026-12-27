@@ -73,6 +73,8 @@ export function recmaDocument(options) {
     const exportedValues = []
     /** @type {Array<Directive | ModuleDeclaration | Statement>} */
     const replacement = []
+    /** @type {Array<SpreadElement>} */
+    const spreads = []
     let exportAllCount = 0
     /** @type {ExportDefaultDeclaration | ExportSpecifier | undefined} */
     let layout
@@ -276,25 +278,7 @@ export function recmaDocument(options) {
         argument: {
           type: 'ObjectExpression',
           properties: [
-            ...Array.from({length: exportAllCount}).map(
-              /**
-               * @param {undefined} _
-               *   Nothing.
-               * @param {number} index
-               *   Index.
-               * @returns {SpreadElement}
-               *   Node.
-               */
-              function (_, index) {
-                return {
-                  type: 'SpreadElement',
-                  argument: {
-                    type: 'Identifier',
-                    name: '_exportAll' + (index + 1)
-                  }
-                }
-              }
-            ),
+            ...spreads,
             ...exportedValues.map(function (d) {
               /** @type {Property} */
               const property = {
@@ -477,6 +461,17 @@ export function recmaDocument(options) {
             exportedValues.push(child.exported.value)
           }
         }
+      } else {
+        const name = '_exportAll' + ++exportAllCount
+
+        if (node.exported?.type === 'Identifier') {
+          exportedValues.push([name, node.exported.name])
+        } else {
+          spreads.push({
+            type: 'SpreadElement',
+            argument: {type: 'Identifier', name}
+          })
+        }
       }
 
       handleEsm(node)
@@ -537,7 +532,7 @@ export function recmaDocument(options) {
                         type: 'VariableDeclarator',
                         id: {
                           type: 'Identifier',
-                          name: '_exportAll' + ++exportAllCount
+                          name: '_exportAll' + exportAllCount
                         },
                         init
                       }
