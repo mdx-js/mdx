@@ -63,7 +63,7 @@
   },
   "scripts": {
     "test-api": "node --conditions development test/index.js",
-    "test-coverage": "c8 --100 --reporter lcov npm run test-api",
+    "test-coverage": "c8 --100 --reporter lcov -- npm run test-api",
     "test": "npm run test-coverage"
   },
   "sideEffects": false,

@@ -158,15 +158,13 @@
     "docs-post": "node website/post.js",
     "docs-prep": "node website/prep.js && npm run docs-js && npm run docs-css",
     "docs": "npm run docs-prep && npm run docs-generate && npm run docs-post",
-    "format": "remark --frail --output --quiet -- . && mdxlint --frail --output --quiet -- . && prettier . --log-level warn --write && xo --fix",
+    "format": "remark --frail --output --quiet -- . && mdxlint --frail --output --quiet -- . && prettier --log-level warn --write -- . && xo --fix",
     "test-api": "npm run test-api --workspaces --if-present",
     "test-coverage": "npm run test-coverage --workspaces --if-present",
     "test": "npm run build && npm run format && npm run test-coverage"
   },
   "typeCoverage": {
     "atLeast": 100,
-    "detail": true,
-    "ignoreCatch": true,
     "strict": true
   },
   "type": "module",
