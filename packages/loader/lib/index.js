@@ -23,15 +23,15 @@
  */
 
 import {Buffer} from 'node:buffer'
-import {createHash} from 'node:crypto'
 import path from 'node:path'
+import {isDeepStrictEqual} from 'node:util'
 import {createFormatAwareProcessors} from '@mdx-js/mdx/internal-create-format-aware-processors'
 import {SourceMapGenerator} from 'source-map'
 
 // Note: the cache is heavily inspired by:
 // <https://github.com/TypeStrong/ts-loader/blob/5c030bf/src/instance-cache.ts>
 const marker = /** @type {WebpackCompiler} */ ({})
-/** @type {WeakMap<WebpackCompiler, Map<string, Process>>} */
+/** @type {WeakMap<WebpackCompiler, Map<CompileOptions, Process>>} */
 const cache = new WeakMap()
 
 /**
@@ -51,7 +51,6 @@ const cache = new WeakMap()
  */
 export function loader(value, callback) {
   const options = /** @type {CompileOptions} */ (this.getOptions())
-  const hash = getOptionsHash(options)
   const config = {
     SourceMapGenerator: this.sourceMap ? SourceMapGenerator : undefined,
     development: this.mode === 'development',
@@ -77,11 +76,13 @@ export function loader(value, callback) {
     cache.set(compiler, map)
   }
 
-  let process = map.get(hash)
+  let process = Array.from(map).find(function (d) {
+    return isDeepStrictEqual(d[0], config)
+  })?.[1]
 
   if (!process) {
     process = createFormatAwareProcessors(config).process
-    map.set(hash, process)
+    map.set(config, process)
   }
 
   const context = this.context
@@ -109,29 +110,4 @@ export function loader(value, callback) {
       callback(error)
     }
   )
-}
-
-/**
- * @param {Readonly<Options>} options
- *   Configuration.
- * @returns {string}
- *   Hash.
- */
-function getOptionsHash(options) {
-  const hash = createHash('sha256')
-  /** @type {keyof Options} */
-  let key
-
-  for (key in options) {
-    if (Object.hasOwn(options, key)) {
-      const value = options[key]
-
-      if (value !== undefined) {
-        const valueString = JSON.stringify(value)
-        hash.update(key + valueString)
-      }
-    }
-  }
-
-  return hash.digest('hex').slice(0, 16)
 }

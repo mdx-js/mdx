@@ -195,6 +195,43 @@ webpack.mdx:1:22: Unexpected end of file in expression, expected a corresponding
     }
   )
 
+  await t.test('should create one processor per config', async function () {
+    const folderUrl = new URL('./', import.meta.url)
+    const mdxUrl = new URL('webpack.mdx', import.meta.url)
+    const calls = {one: 0, two: 0}
+
+    await fs.writeFile(mdxUrl, '')
+
+    await webpack({
+      context: fileURLToPath(folderUrl),
+      entry: ['./webpack.mdx?0', './webpack.mdx?1', './webpack.mdx?2'],
+      mode: 'none',
+      module: {
+        rules: [one, one, two].map(function (plugin, index) {
+          return {
+            loader: '@mdx-js/loader',
+            options: {remarkPlugins: [plugin]},
+            resourceQuery: '?' + index
+          }
+        })
+      },
+      output: {filename: 'webpack.cjs', path: fileURLToPath(folderUrl)}
+    })
+
+    await fs.rm(mdxUrl)
+    await fs.rm(new URL('webpack.cjs', folderUrl))
+
+    assert.deepEqual(calls, {one: 1, two: 1})
+
+    function one() {
+      calls.one++
+    }
+
+    function two() {
+      calls.two++
+    }
+  })
+
   await t.test('should throw for `renderer`', async function () {
     const folderUrl = new URL('./', import.meta.url)
     const mdxUrl = new URL('webpack.mdx', import.meta.url)
