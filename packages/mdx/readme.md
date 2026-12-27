@@ -49,7 +49,7 @@ This is the core compiler for turning MDX into JavaScript which gives you the
 most control.
 If you’re using a bundler (Rollup, esbuild, webpack), a site builder (Next.js),
 or build system (Vite) which comes with a bundler, you’re better off using an
-integration: see [§ Integrations][mdxjs-integrations].
+integration: see [§ Integrations][mdxjs-docs-getting-started-integrations].
 
 ## Install
 
@@ -114,8 +114,8 @@ export default function MDXContent(props = {}) {
 }
 ```
 
-See [§ Using MDX][mdxjs-using-mdx] for more on how MDX works and how to use the
-result.
+See [§ Using MDX][mdxjs-docs-using-mdx] for more on how MDX works and how to use
+the result.
 
 ## API
 
@@ -144,7 +144,7 @@ make sure the TypeScript `JSX` namespace is typed.
 This is done by installing and using the types of your framework,
 such as [`@types/react`][github-types-react],
 then augmenting the `mdx/types.js` module.
-See [§ Types][mdxjs-types] on our website for information.
+See [§ Types][mdxjs-docs-getting-started-types] on our website for information.
 
 ### `CompileOptions`
 
@@ -403,7 +403,7 @@ Configuration for [`createProcessor`][api-create-processor] (TypeScript type).
 * `format` (`'md'` or `'mdx'`, default: `'mdx'`)
   — format of the file;
   `'md'` means treat as markdown and `'mdx'` means treat as
-  [MDX][mdxjs-mdx-syntax]
+  [MDX][mdxjs-docs-what-is-mdx-syntax]
 
   <details><summary>Expand example</summary>
 
@@ -569,11 +569,11 @@ Configuration for [`createProcessor`][api-create-processor] (TypeScript type).
 * `mdExtensions` (`Array<string>`, default: `['.md', '.markdown', '.mdown',
   '.mkdn', '.mkd', '.mdwn', '.mkdown', '.ron']`)
   — list of markdown extensions, with dot;
-  affects [§ Integrations][mdxjs-integrations]
+  affects [§ Integrations][mdxjs-docs-getting-started-integrations]
 
 * `mdxExtensions` (`Array<string>`, default: `['.mdx']`)
   — list of MDX extensions, with dot;
-  affects [§ Integrations][mdxjs-integrations]
+  affects [§ Integrations][mdxjs-docs-getting-started-integrations]
 
 * `pragma` (`string`, default: `'React.createElement'`)
   — pragma for JSX, used in the classic runtime as an identifier for function
@@ -920,7 +920,8 @@ Processor ([`Processor` from `unified`][github-unified-processor]).
 
 When you trust your content, `evaluate` can work.
 When possible, use [`compile`][api-compile], write to a file, and then run with
-Node or use one of the [§ Integrations][mdxjs-integrations].
+Node or use one of the [§
+Integrations][mdxjs-docs-getting-started-integrations].
 
 > ☢️ **Danger**: it’s called **evaluate** because it `eval`s JavaScript.
 
@@ -1149,12 +1150,14 @@ compatible with Node.js 16.
 
 ## Security
 
-See [§ Security][mdxjs-security] on our website for information.
+See [§ Security][mdxjs-docs-getting-started-security] on our website for
+information.
 
 ## Contribute
 
-See [§ Contribute][mdxjs-contribute] on our website for ways to get started.
-See [§ Support][mdxjs-support] for ways to get help.
+See [§ Contribute][mdxjs-community-contribute] on our website for ways to get
+started.
+See [§ Support][mdxjs-community-support] for ways to get help.
 
 This project has a [code of conduct][health-coc].
 By interacting with this repository,
@@ -1273,19 +1276,19 @@ or community you agree to abide by its terms.
 
 [health-coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
 
-[mdxjs-contribute]: https://mdxjs.com/community/contribute/
+[mdxjs-community-contribute]: https://mdxjs.com/community/contribute/
 
-[mdxjs-integrations]: https://mdxjs.com/docs/getting-started/#integrations
+[mdxjs-community-support]: https://mdxjs.com/community/support/
 
-[mdxjs-mdx-syntax]: https://mdxjs.com/docs/what-is-mdx/#mdx-syntax
+[mdxjs-docs-getting-started-integrations]: https://mdxjs.com/docs/getting-started/#integrations
 
-[mdxjs-security]: https://mdxjs.com/docs/getting-started/#security
+[mdxjs-docs-getting-started-security]: https://mdxjs.com/docs/getting-started/#security
 
-[mdxjs-support]: https://mdxjs.com/community/support/
+[mdxjs-docs-getting-started-types]: https://mdxjs.com/docs/getting-started/#types
 
-[mdxjs-types]: https://mdxjs.com/docs/getting-started/#types
+[mdxjs-docs-using-mdx]: https://mdxjs.com/docs/using-mdx/
 
-[mdxjs-using-mdx]: https://mdxjs.com/docs/using-mdx/
+[mdxjs-docs-what-is-mdx-syntax]: https://mdxjs.com/docs/what-is-mdx/#mdx-syntax
 
 [npmjs-install]: https://docs.npmjs.com/cli/install
 

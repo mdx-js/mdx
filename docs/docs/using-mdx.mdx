@@ -13,9 +13,10 @@ export const navSortSelf = 3
 
 This article explains how to use MDX files in your project.
 It shows how you can pass props and how to import, define, or pass components. {/* more */}
-See [§ Getting started][start] for how to integrate MDX into your project.
+See [§ Getting started][mdxjs-docs-getting-started] for how to integrate MDX
+into your project.
 To understand how the MDX format works, we recommend that you start with
-[§ What is MDX][what].
+[§ What is MDX][mdxjs-docs-what-is-mdx].
 
 ## Contents
 
@@ -94,9 +95,10 @@ Some more observations:
   something else for the heading
 
 † MDX is not coupled to React.
-You can also use it with [Preact][],
-[Vue][], [Emotion][],
-[Theme UI][],
+You can also use it with [Preact][mdxjs-docs-getting-started-preact],
+[Vue][mdxjs-docs-getting-started-vue],
+[Emotion][mdxjs-docs-getting-started-emotion],
+[Theme UI][mdxjs-docs-getting-started-theme-ui],
 etc.
 Both the classic and automatic JSX runtimes are supported.
 
@@ -167,8 +169,9 @@ console.log(AnotherName) // [Function: Thing]
 
 ### Props
 
-In [§ What is MDX][what], we showed that JavaScript expressions, inside curly
-braces, can be used in MDX:
+In [§ What is MDX][mdxjs-docs-what-is-mdx], we showed that JavaScript
+expressions,
+inside curly braces, can be used in MDX:
 
 ```mdx path="example.mdx"
 import {year} from './data.js'
@@ -212,7 +215,7 @@ console.log(<Example name="Mars" year={2022} />)
   **Note**:
   Users of the MDX VS Code extension can add type
   checking of `props` with a JSDoc comment.
-  See [`mdx-js/mdx-analyzer`][mdx-analyzer] for more info.
+  See [`mdx-js/mdx-analyzer`][github-mdx-analyzer] for more info.
 </Note>
 
 ### Components
@@ -317,7 +320,8 @@ console.log(
 The following keys can be passed in `components`:
 
 * HTML equivalents for the things you write with markdown such as `h1` for
-  `# heading` (see [§ Table of components][toc] for examples)
+  `# heading` (see [§ Table of components][mdxjs-table-of-components] for
+  examples)
 * `wrapper`, which defines the layout (but a local layout takes precedence)
 * anything else that is a valid JSX identifier (`foo`, `Quote`,
   `custom-element`, `_`, `$x`, `a1`) for the things you write with JSX (like
@@ -474,18 +478,20 @@ import Contributing from './docs/contributing.mdx'
 <Contributing components={props.components} />
 ```
 
-To solve this, a *[context][]* can be used in React, Preact, and Vue.
+To solve this, a *[context][react-context]* can be used in React, Preact, and
+Vue.
 Context provides a way to pass data through the component tree without having to
 pass props down manually at every level.
 Set it up like so:
 
-1. Install either [`@mdx-js/react`][mdx-react], [`@mdx-js/preact`][mdx-preact],
-   or [`@mdx-js/vue`][mdx-vue],
+1. Install either [`@mdx-js/react`][mdxjs-packages-react],
+   [`@mdx-js/preact`][mdxjs-packages-preact],
+   or [`@mdx-js/vue`][mdxjs-packages-vue],
    depending on what framework you’re using
 2. Configure your MDX integration with
-   [`providerImportSource` in `ProcessorOptions`][processor-options]
-   set to that package, so either `'@mdx-js/react'`, `'@mdx-js/preact'`, or
-   `'@mdx-js/vue'`
+   [`providerImportSource` in
+   `ProcessorOptions`][mdxjs-packages-mdx-processor-options] set to that
+   package, so either `'@mdx-js/react'`, `'@mdx-js/preact'`, or `'@mdx-js/vue'`
 3. Import `MDXProvider` from that package.
    Use it to wrap your top-most MDX content component and pass it your
    `components` instead:
@@ -596,28 +602,30 @@ No component is used for `h1`.
 If you’re not nesting MDX files, or not nesting them often, don’t use
 providers: pass components explicitly.
 
-[context]: https://reactjs.org/docs/context.html
+{/* Definitions */}
 
-[emotion]: /docs/getting-started/#emotion
+[github-mdx-analyzer]: https://github.com/mdx-js/mdx-analyzer
 
-[mdx-analyzer]: https://github.com/mdx-js/mdx-analyzer
+[mdxjs-docs-getting-started]: /docs/getting-started/
 
-[mdx-preact]: /packages/preact/
+[mdxjs-docs-getting-started-emotion]: /docs/getting-started/#emotion
 
-[mdx-react]: /packages/react/
+[mdxjs-docs-getting-started-preact]: /docs/getting-started/#preact
 
-[mdx-vue]: /packages/vue/
+[mdxjs-docs-getting-started-theme-ui]: /docs/getting-started/#theme-ui
 
-[preact]: /docs/getting-started/#preact
+[mdxjs-docs-getting-started-vue]: /docs/getting-started/#vue
 
-[processor-options]: /packages/mdx/#processoroptions
+[mdxjs-docs-what-is-mdx]: /docs/what-is-mdx/
 
-[start]: /docs/getting-started/
+[mdxjs-packages-mdx-processor-options]: /packages/mdx/#processoroptions
 
-[theme ui]: /docs/getting-started/#theme-ui
+[mdxjs-packages-preact]: /packages/preact/
 
-[toc]: /table-of-components/
+[mdxjs-packages-react]: /packages/react/
 
-[vue]: /docs/getting-started/#vue
+[mdxjs-packages-vue]: /packages/vue/
 
-[what]: /docs/what-is-mdx/
+[mdxjs-table-of-components]: /table-of-components/
+
+[react-context]: https://reactjs.org/docs/context.html

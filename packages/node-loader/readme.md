@@ -38,7 +38,8 @@ from the file system.
 
 If you’re using a bundler (webpack, Rollup, esbuild), or a site builder
 (Next.js) or build system (Vite) which comes with a bundler, you can instead
-use another integration: see [§ Integrations][mdxjs-integrations].
+use another integration: see [§
+Integrations][mdxjs-docs-getting-started-integrations].
 
 ## Install
 
@@ -125,15 +126,16 @@ There is no default export.
 It exports the additional [TypeScript][] type
 [`Options`][api-options].
 
-See [§ Types][mdxjs-types] on our website for information on types.
+See [§ Types][mdxjs-docs-getting-started-types] on our website for information
+on types.
 
 ### `Options`
 
 Configuration (TypeScript type).
 
 Options are the same as [`CompileOptions` from
-`@mdx-js/mdx`][mdxjs-compile-options] with the exception that the `development`
-option is supported based on whether you run Node with
+`@mdx-js/mdx`][mdxjs-packages-mdx-compile-options] with the exception that the
+`development` option is supported based on whether you run Node with
 `--conditions development`.
 You cannot pass it manually.
 
@@ -178,12 +180,14 @@ compatible with Node.js 16.
 
 ## Security
 
-See [§ Security][mdxjs-security] on our website for information.
+See [§ Security][mdxjs-docs-getting-started-security] on our website for
+information.
 
 ## Contribute
 
-See [§ Contribute][mdxjs-contribute] on our website for ways to get started.
-See [§ Support][mdxjs-support] for ways to get help.
+See [§ Contribute][mdxjs-community-contribute] on our website for ways to get
+started.
+See [§ Support][mdxjs-community-support] for ways to get help.
 
 This project has a [code of conduct][health-coc].
 By interacting with this repository,
@@ -222,17 +226,17 @@ or community you agree to abide by its terms.
 
 [health-coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
 
-[mdxjs-compile-options]: https://mdxjs.com/packages/mdx/#compileoptions
+[mdxjs-community-contribute]: https://mdxjs.com/community/contribute/
 
-[mdxjs-contribute]: https://mdxjs.com/community/contribute/
+[mdxjs-community-support]: https://mdxjs.com/community/support/
 
-[mdxjs-integrations]: https://mdxjs.com/docs/getting-started/#integrations
+[mdxjs-docs-getting-started-integrations]: https://mdxjs.com/docs/getting-started/#integrations
 
-[mdxjs-security]: https://mdxjs.com/docs/getting-started/#security
+[mdxjs-docs-getting-started-security]: https://mdxjs.com/docs/getting-started/#security
 
-[mdxjs-support]: https://mdxjs.com/community/support/
+[mdxjs-docs-getting-started-types]: https://mdxjs.com/docs/getting-started/#types
 
-[mdxjs-types]: https://mdxjs.com/docs/getting-started/#types
+[mdxjs-packages-mdx-compile-options]: https://mdxjs.com/packages/mdx/#compileoptions
 
 [nodejs-load]: https://nodejs.org/api/module.html#loadurl-context-nextload
 

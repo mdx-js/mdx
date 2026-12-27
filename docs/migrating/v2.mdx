@@ -43,21 +43,21 @@ When upgrading to version 2, you might run into import problems.
 Our packages are now ESM only.
 You have to load them with `import foo from 'foo'` instead of
 `const foo = require('foo')`.
-Please see [¶ ESM in § Troubleshooting MDX][trouble-esm].
+Please see [¶ ESM in § Troubleshooting MDX][mdxjs-docs-troubleshooting-mdx-esm].
 
 ## Update `@mdx-js/*` packages
 
 You need to make changes when upgrading some `mdx-js/*` packages.
 In this section we will discuss the needed changes for each package.
-If you’re experiencing problems, please see [§ Troubleshooting MDX][trouble]
-for common errors and how to solve them.
+If you’re experiencing problems, please see [§ Troubleshooting
+MDX][mdxjs-docs-troubleshooting-mdx] for common errors and how to solve them.
 
 ### `@mdx-js/loader`
 
 To update our webpack loader `@mdx-js/loader`, please first update to recent
 versions of webpack and React.
 Then make sure ESM is supported.
-[ESM is explained above][esm].
+[ESM is explained above][section-esm].
 If you’re having trouble using ESM in your webpack config, here’s an example
 that works with our previous `@mdx-js/loader` (`1.6.22`):
 
@@ -173,20 +173,20 @@ You can update your code as follows:
 The above changes get MDX 2 close to how MDX 1 worked.
 You can make it simpler:
 
-* [`babel-loader`][babel-loader] is optional.
+* [`babel-loader`][webpack-babel-loader] is optional.
   It compiles modern JavaScript to JavaScript your users support.
   If you don’t need that you can remove it before `@mdx-js/loader`
-* [`remark-gfm`][remark-gfm] is optional.
+* [`remark-gfm`][github-remark-gfm] is optional.
   It adds support for autolink literals, footnotes, strikethrough, tables, and
   task lists.
   If you don’t want them, you can uninstall it, remove the import, and remove
   it from `options.remarkPlugins`.
-  More info in [our guide on GFM][guide-gfm]
-* [`@mdx-js/react`][mdx-react] is optional.
+  More info in [our guide on GFM][mdxjs-guides-gfm]
+* [`@mdx-js/react`][mdxjs-packages-react] is optional.
   It adds support for context based components passing.
   If you don’t need that, you can uninstall it and remove
   `options.providerImportSource`.
-  More info in [¶ MDX provider in § Using MDX][mdx-provider]
+  More info in [¶ MDX provider in § Using MDX][mdxjs-docs-using-mdx-provider]
 
 `@mdx-js/loader` now supports Preact and other JSX runtimes through
 configuration.
@@ -206,7 +206,8 @@ Using Preact as an example:
 // …
 ```
 
-For more information, please see [§ API in `@mdx-js/loader`][loader-api].
+For more information, please see [§ API in
+`@mdx-js/loader`][mdxjs-packages-loader-api].
 
 ###### Changes
 
@@ -214,18 +215,19 @@ The options accepted by the loader changed:
 
 * `renderer` is replaced by `jsxImportSource`, `providerImportSource`, and
   others options.
-  More info in [§ API in `@mdx-js/mdx`][mdx-api]
+  More info in [§ API in `@mdx-js/mdx`][mdxjs-packages-mdx-api]
 * Other options were undocumented but passed to `@mdx-js/mdx`.
   See `@mdx-js/mdx` below if needed
 
-For more information, please see [§ API in `@mdx-js/loader`][loader-api].
+For more information, please see [§ API in
+`@mdx-js/loader`][mdxjs-packages-loader-api].
 
 ### `@mdx-js/react`, `@mdx-js/preact`, `@mdx-js/vue`
 
 To update our framework integrations, please first update to recent versions of
 React, Preact, or Vue 3.
 Then make sure ESM is supported.
-[ESM is explained above][esm].
+[ESM is explained above][section-esm].
 Then install version 2:
 
 ```sh
@@ -235,7 +237,7 @@ npm install @mdx-js/react # Change `react` to `preact` or `vue` if needed
 Note that these packages now only add support for context based components
 passing.
 If you don’t need that, you can uninstall them.
-More info in [¶ MDX provider in § Using MDX][mdx-provider].
+More info in [¶ MDX provider in § Using MDX][mdxjs-docs-using-mdx-provider].
 
 ###### Changes
 
@@ -248,7 +250,7 @@ The interface of changed slightly:
 ### `@mdx-js/mdx`
 
 To update our core compiler `@mdx-js/mdx`, first make sure ESM is supported.
-[ESM is explained above][esm].
+[ESM is explained above][section-esm].
 Then install version 2:
 
 ```sh
@@ -290,17 +292,17 @@ You can update your code as follows:
 The above changes get MDX 2 close to how MDX 1 worked.
 You can make it simpler:
 
-* [`remark-gfm`][remark-gfm] is optional.
+* [`remark-gfm`][github-remark-gfm] is optional.
   It adds support for autolink literals, footnotes, strikethrough, tables, and
   task lists.
   If you don’t want them, you can uninstall it, remove the import, and remove
   it from `options.remarkPlugins`.
-  More info in [our guide on GFM][guide-gfm]
-* [`@mdx-js/react`][mdx-react] is optional.
+  More info in [our guide on GFM][mdxjs-guides-gfm]
+* [`@mdx-js/react`][mdxjs-packages-react] is optional.
   It adds support for context based components passing.
   If you don’t need that, you can uninstall it and remove
   `options.providerImportSource`.
-  More info in [¶ MDX provider in § Using MDX][mdx-provider]
+  More info in [¶ MDX provider in § Using MDX][mdxjs-docs-using-mdx-provider]
 
 `@mdx-js/mdx` now supports Preact and other JSX runtimes through configuration.
 Using Preact as an example:
@@ -311,22 +313,26 @@ import {compile} from '@mdx-js/mdx'
 const result = await compile('# hi', {jsxImportSource: 'preact'})
 ```
 
-For more information, please see [§ API in `@mdx-js/mdx`][mdx-api]
+For more information, please see [§ API in
+`@mdx-js/mdx`][mdxjs-packages-mdx-api]
 
 ###### Changes
 
 The interface of `@mdx-js/mdx` changed:
 
-* The default export is replaced by the named export [`compile`][mdx-compile]
-* The named export `sync` is replaced by [`compileSync`][mdx-compilesync]
+* The default export is replaced by the named export
+  [`compile`][mdxjs-packages-mdx-compile]
+* The named export `sync` is replaced by
+  [`compileSync`][mdxjs-packages-mdx-compile-sync]
 * The named export `createCompiler` is replaced by
-  [`createProcessor`][mdx-createprocessor]
+  [`createProcessor`][mdxjs-packages-mdx-create-processor]
 * The named export `createMdxAstCompiler` is removed, use `remark` with
   `remark-mdx` instead
-* The return value of `compile`, `compileSync` are now [VFile][]s instead of
-  strings
-* There are new exports [`evaluate`][mdx-evaluate],
-  [`evaluateSync`][mdx-evaluatesync] to eval (compile and run) MDX
+* The return value of `compile`, `compileSync` are now [VFile][github-vfile]s
+  instead of strings
+* There are new exports [`evaluate`][mdxjs-packages-mdx-evaluate],
+  [`evaluateSync`][mdxjs-packages-mdx-evaluate-sync] to eval (compile and run)
+  MDX
 
 Options in version 1 were undocumented.
 If you used them:
@@ -336,21 +342,22 @@ If you used them:
 * `compilers` is replaced by `recmaPlugins`
 * `hastPlugins` is replaced by `rehypePlugins`
 * `mdPlugins` is replaced by `options.remarkPlugins`
-* `skipExport` is removed, [`evaluate`][mdx-evaluate] can do this
+* `skipExport` is removed, [`evaluate`][mdxjs-packages-mdx-evaluate] can do this
   automatically
 * `wrapExport` is removed, use a custom recma plugin instead
 * There are many new options to support different JSX runtimes, non-React JSX,
   compile JSX away, source maps, normal markdown, and otherwise change how MDX
   is compiled
 
-For more information, please see [§ API in `@mdx-js/mdx`][mdx-api].
+For more information, please see [§ API in
+`@mdx-js/mdx`][mdxjs-packages-mdx-api].
 
 ### `@mdx-js/runtime`
 
 We’ve deprecated `@mdx-js/runtime`.
 Our core compiler `@mdx-js/mdx` can now do the same and more.
 To update, first make sure ESM is supported.
-[ESM is explained above][esm].
+[ESM is explained above][section-esm].
 Please also make sure you are using a recent version of React.
 Then uninstall `@mdx-js/runtime` and install `@mdx-js/mdx` and `@mdx-js/react`:
 
@@ -401,11 +408,11 @@ You can update your code as follows:
 The above changes get MDX 2 close to how MDX 1 worked.
 You can make it simpler:
 
-* [`@mdx-js/react`][mdx-react] is optional.
+* [`@mdx-js/react`][mdxjs-packages-react] is optional.
   It adds support for context based components passing.
   If you don’t need that, you can uninstall it and remove
   `options.providerImportSource`.
-  More info in [¶ MDX provider in § Using MDX][mdx-provider]
+  More info in [¶ MDX provider in § Using MDX][mdxjs-docs-using-mdx-provider]
 
 `@mdx-js/mdx` now supports Preact and other JSX runtimes through configuration.
 Using Emotion as an example:
@@ -416,30 +423,33 @@ import * as runtime from '@emotion/react/jsx-runtime'
 // …
 ```
 
-For more information, please see [`evaluate` in `@mdx-js/mdx`][mdx-evaluate].
+For more information, please see [`evaluate` in
+`@mdx-js/mdx`][mdxjs-packages-mdx-evaluate].
 
 ###### Changes
 
-* The package `@mdx-js/runtime` is replaced by [`evaluate`][mdx-evaluate]
-  from `@mdx-js/mdx`
+* The package `@mdx-js/runtime` is replaced by
+  [`evaluate`][mdxjs-packages-mdx-evaluate] from `@mdx-js/mdx`
 * `evaluate` supports any JSX runtime and providers are optional
 * `evaluate` yields an `MDXContent` component just like how importing
   and MDX file works
 * `evaluate` supports imports and exports inside evaluated MDX
 
-For more information, please see [`evaluate` in `@mdx-js/mdx`][mdx-evaluate].
+For more information, please see [`evaluate` in
+`@mdx-js/mdx`][mdxjs-packages-mdx-evaluate].
 
 ### `remark-mdx`
 
 To update our remark plugin `remark-mdx`, first make sure ESM is supported.
-[ESM is explained above][esm].
+[ESM is explained above][section-esm].
 Then install version 2:
 
 ```sh
 npm install remark-mdx
 ```
 
-For more information, please see [§ Use in `remark-mdx`][remark-mdx-use].
+For more information, please see [§ Use in
+`remark-mdx`][mdxjs-packages-remark-mdx-use].
 
 ### `@mdx-js/vue-loader`
 
@@ -488,7 +498,8 @@ In version 2, we improved the syntax of the MDX format.
 When upgrading, you’ll likely get errors.
 Read those error messages carefully, as they typically explain what
 happened where and how to fix it.
-See [§ Troubleshooting MDX][trouble] for common errors and how to solve them.
+See [§ Troubleshooting MDX][mdxjs-docs-troubleshooting-mdx] for common errors
+and how to solve them.
 
 ### JSX
 
@@ -563,7 +574,7 @@ the heading.
 
 We also fixed several cases where JSX was not parsed or handled correctly or
 even crashed.
-More on JSX in MDX is in [¶ JSX in § What is MDX?][what-jsx]
+More on JSX in MDX is in [¶ JSX in § What is MDX?][mdxjs-docs-what-is-mdx-jsx]
 
 ### Expressions
 
@@ -582,7 +593,7 @@ This is just {'`text`'}, not code.
 ```
 
 More on expressions in MDX is in
-[¶ Expressions in § What is MDX?][what-expressions]
+[¶ Expressions in § What is MDX?][mdxjs-docs-what-is-mdx-expressions]
 
 ### ESM
 
@@ -600,14 +611,14 @@ export function Button(props) {
 
 We also fixed several cases where `import` and `export` were not parsed or
 handled correctly or even crashed.
-More on ESM in MDX is in [¶ ESM in § What is MDX?][what-esm]
+More on ESM in MDX is in [¶ ESM in § What is MDX?][mdxjs-docs-what-is-mdx-esm]
 
 ### Markdown
 
 We turned off several things that are allowed in regular markdown to make MDX
 less ambiguous.
 More on markdown in MDX and where it differs is in
-[¶ Markdown in § What is MDX?][what-markdown]
+[¶ Markdown in § What is MDX?][mdxjs-docs-what-is-mdx-markdown]
 
 ### GFM
 
@@ -615,7 +626,7 @@ We turned off GFM features in MDX by default.
 GFM extends CommonMark to add autolink literals, footnotes, strikethrough,
 tables, and task lists.
 If you do want these features, you can use a plugin.
-See [our guide on GFM][guide-gfm].
+See [our guide on GFM][mdxjs-guides-gfm].
 
 ## Update MDX content
 
@@ -659,44 +670,46 @@ try to make migration easier next time.
 With our new AST, we’re able to create codemods from now on.
 \<3
 
-[babel-loader]: https://webpack.js.org/loaders/babel-loader/
+{/* Definitions */}
 
-[esm]: #esm
+[github-remark-gfm]: https://github.com/remarkjs/remark-gfm
 
-[guide-gfm]: /guides/gfm/
+[github-vfile]: https://github.com/vfile/vfile
 
-[loader-api]: /packages/loader/#api
+[mdxjs-docs-troubleshooting-mdx]: /docs/troubleshooting-mdx/
 
-[mdx-api]: /packages/mdx/#api
+[mdxjs-docs-troubleshooting-mdx-esm]: /docs/troubleshooting-mdx/#esm
 
-[mdx-compile]: /packages/mdx/#compilefile-options
+[mdxjs-docs-using-mdx-provider]: /docs/using-mdx/#mdx-provider
 
-[mdx-compilesync]: /packages/mdx/#compilesyncfile-options
+[mdxjs-docs-what-is-mdx-esm]: /docs/what-is-mdx/#esm
 
-[mdx-createprocessor]: /packages/mdx/#createprocessoroptions
+[mdxjs-docs-what-is-mdx-expressions]: /docs/what-is-mdx/#expressions
 
-[mdx-evaluate]: /packages/mdx/#evaluatefile-options
+[mdxjs-docs-what-is-mdx-jsx]: /docs/what-is-mdx/#jsx
 
-[mdx-evaluatesync]: /packages/mdx/#evaluatesyncfile-options
+[mdxjs-docs-what-is-mdx-markdown]: /docs/what-is-mdx/#markdown
 
-[mdx-provider]: /docs/using-mdx/#mdx-provider
+[mdxjs-guides-gfm]: /guides/gfm/
 
-[mdx-react]: /packages/react/
+[mdxjs-packages-loader-api]: /packages/loader/#api
 
-[remark-gfm]: https://github.com/remarkjs/remark-gfm
+[mdxjs-packages-mdx-api]: /packages/mdx/#api
 
-[remark-mdx-use]: /packages/remark-mdx/#use
+[mdxjs-packages-mdx-compile]: /packages/mdx/#compilefile-options
 
-[trouble]: /docs/troubleshooting-mdx/
+[mdxjs-packages-mdx-compile-sync]: /packages/mdx/#compilesyncfile-options
 
-[trouble-esm]: /docs/troubleshooting-mdx/#esm
+[mdxjs-packages-mdx-create-processor]: /packages/mdx/#createprocessoroptions
 
-[vfile]: https://github.com/vfile/vfile
+[mdxjs-packages-mdx-evaluate]: /packages/mdx/#evaluatefile-options
 
-[what-esm]: /docs/what-is-mdx/#esm
+[mdxjs-packages-mdx-evaluate-sync]: /packages/mdx/#evaluatesyncfile-options
 
-[what-expressions]: /docs/what-is-mdx/#expressions
+[mdxjs-packages-react]: /packages/react/
 
-[what-jsx]: /docs/what-is-mdx/#jsx
+[mdxjs-packages-remark-mdx-use]: /packages/remark-mdx/#use
 
-[what-markdown]: /docs/what-is-mdx/#markdown
+[section-esm]: #esm
+
+[webpack-babel-loader]: https://webpack.js.org/loaders/babel-loader/

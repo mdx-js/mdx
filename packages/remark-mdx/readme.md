@@ -37,7 +37,7 @@ You can use this plugin to add support for parsing and serializing them.
 
 This plugin does not handle how MDX is compiled to JavaScript or evaluated and
 rendered to HTML.
-That’s done by [`@mdx-js/mdx`][mdxjs-mdx].
+That’s done by [`@mdx-js/mdx`][mdxjs-packages-mdx].
 
 ## When should I use this?
 
@@ -55,7 +55,8 @@ That package is the core compiler for turning MDX into JavaScript which
 gives you the most control.
 Or even higher: if you’re using a bundler (Rollup, esbuild, webpack), or a site
 builder (Next.js) or build system (Vite) which comes with a bundler, you’re
-better off using an integration: see [§ Integrations][mdxjs-integrations].
+better off using an integration: see [§
+Integrations][mdxjs-docs-getting-started-integrations].
 
 ## Install
 
@@ -228,12 +229,14 @@ compatible with Node.js 16.
 
 ## Security
 
-See [§ Security][mdxjs-security] on our website for information.
+See [§ Security][mdxjs-docs-getting-started-security] on our website for
+information.
 
 ## Contribute
 
-See [§ Contribute][mdxjs-contribute] on our website for ways to get started.
-See [§ Support][mdxjs-support] for ways to get help.
+See [§ Contribute][mdxjs-community-contribute] on our website for ways to get
+started.
+See [§ Support][mdxjs-community-support] for ways to get help.
 
 This project has a [code of conduct][health-coc].
 By interacting with this repository,
@@ -286,15 +289,15 @@ or community you agree to abide by its terms.
 
 [health-coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
 
-[mdxjs-contribute]: https://mdxjs.com/community/contribute/
+[mdxjs-community-contribute]: https://mdxjs.com/community/contribute/
 
-[mdxjs-integrations]: https://mdxjs.com/docs/getting-started/#integrations
+[mdxjs-community-support]: https://mdxjs.com/community/support/
 
-[mdxjs-mdx]: https://mdxjs.com/packages/mdx/
+[mdxjs-docs-getting-started-integrations]: https://mdxjs.com/docs/getting-started/#integrations
 
-[mdxjs-security]: https://mdxjs.com/docs/getting-started/#security
+[mdxjs-docs-getting-started-security]: https://mdxjs.com/docs/getting-started/#security
 
-[mdxjs-support]: https://mdxjs.com/community/support/
+[mdxjs-packages-mdx]: https://mdxjs.com/packages/mdx/
 
 [npmjs-install]: https://docs.npmjs.com/cli/install
 

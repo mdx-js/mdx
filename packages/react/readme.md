@@ -33,8 +33,8 @@ MDX.
 ## When should I use this?
 
 This package is **not needed** for MDX to work with React.
-See [¶ MDX provider in § Using MDX][mdxjs-mdx-provider] for when and how to use
-an MDX provider.
+See [¶ MDX provider in § Using MDX][mdxjs-docs-using-mdx-provider] for when and
+how to use an MDX provider.
 
 If you use Next.js, **do not use this**.
 Add an `mdx-components.tsx` (in `src/` or `/`) file instead.
@@ -96,10 +96,10 @@ console.log(
 > +<Post components={components} />
 > ```
 
-See [¶ React in § Getting started][mdxjs-react] for how to get started with MDX
-and React.
-See [¶ MDX provider in § Using MDX][mdxjs-mdx-provider] for how to use an MDX
-provider.
+See [¶ React in § Getting started][mdxjs-docs-getting-started-react] for how to
+get started with MDX and React.
+See [¶ MDX provider in § Using MDX][mdxjs-docs-using-mdx-provider] for how to
+use an MDX provider.
 
 ## API
 
@@ -115,7 +115,7 @@ make sure the TypeScript `JSX` namespace is typed.
 This is done by installing and using the types of your framework,
 such as [`@types/react`][github-types-react],
 then augmenting the `mdx/types.js` module.
-See [§ Types][mdxjs-types] on our website for information.
+See [§ Types][mdxjs-docs-getting-started-types] on our website for information.
 
 ### `MDXProvider(properties)`
 
@@ -187,12 +187,14 @@ compatible with Node.js 16.
 
 ## Security
 
-See [§ Security][mdxjs-security] on our website for information.
+See [§ Security][mdxjs-docs-getting-started-security] on our website for
+information.
 
 ## Contribute
 
-See [§ Contribute][mdxjs-contribute] on our website for ways to get started.
-See [§ Support][mdxjs-support] for ways to get help.
+See [§ Contribute][mdxjs-community-contribute] on our website for ways to get
+started.
+See [§ Support][mdxjs-community-support] for ways to get help.
 
 This project has a [code of conduct][health-coc].
 By interacting with this repository,
@@ -241,17 +243,17 @@ or community you agree to abide by its terms.
 
 [health-coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
 
-[mdxjs-contribute]: https://mdxjs.com/community/contribute/
+[mdxjs-community-contribute]: https://mdxjs.com/community/contribute/
 
-[mdxjs-mdx-provider]: https://mdxjs.com/docs/using-mdx/#mdx-provider
+[mdxjs-community-support]: https://mdxjs.com/community/support/
 
-[mdxjs-react]: https://mdxjs.com/docs/getting-started/#react
+[mdxjs-docs-getting-started-react]: https://mdxjs.com/docs/getting-started/#react
 
-[mdxjs-security]: https://mdxjs.com/docs/getting-started/#security
+[mdxjs-docs-getting-started-security]: https://mdxjs.com/docs/getting-started/#security
 
-[mdxjs-support]: https://mdxjs.com/community/support/
+[mdxjs-docs-getting-started-types]: https://mdxjs.com/docs/getting-started/#types
 
-[mdxjs-types]: https://mdxjs.com/docs/getting-started/#types
+[mdxjs-docs-using-mdx-provider]: https://mdxjs.com/docs/using-mdx/#mdx-provider
 
 [nextjs-mdx]: https://nextjs.org/docs/pages/building-your-application/configuring/mdx
 

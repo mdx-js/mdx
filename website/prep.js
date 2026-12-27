@@ -74,6 +74,7 @@ console.log('✔ %d redirects', Object.keys(redirect).length)
  */
 function buildRedirect(to) {
   const abs = new URL(to, config.site)
+  const hash = abs.hash ? '' : ' + location.hash'
   return {
     type: 'root',
     children: [
@@ -83,8 +84,10 @@ function buildRedirect(to) {
           h('meta', {charSet: 'utf8'}),
           h('title', 'Redirecting…'),
           h('link', {href: abs.href, rel: 'canonical'}),
-          h('script', 'location = ' + JSON.stringify(abs)),
-          h('meta', {content: '0;url=' + abs, httpEquiv: 'refresh'}),
+          h('script', 'location = ' + JSON.stringify(abs) + hash),
+          h('noscript', [
+            h('meta', {content: '0;url=' + abs, httpEquiv: 'refresh'})
+          ]),
           h('meta', {content: 'noindex', name: 'robots'})
         ]),
         h('body', [

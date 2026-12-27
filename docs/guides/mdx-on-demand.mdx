@@ -19,8 +19,8 @@ Using that it’s possible to for example do most of the work on demand on the
 server instead of at build time, then pass the resulting data to clients, where
 they finally use it.
 
-This is similar to what people sometimes use [`mdx-bundler`][mdx-bundler] or
-[`next-mdx-remote`][next-mdx-remote] for, but MDX also supports it.
+This is similar to what people sometimes use [`mdx-bundler`][github-mdx-bundler]
+or [`next-mdx-remote`][github-next-mdx-remote] for, but MDX also supports it.
 
 ## Quick example
 
@@ -48,12 +48,12 @@ const {default: Content} = await run(code, {...runtime, baseUrl: import.meta.url
 ```
 
 `Content` is now an `MDXContent` component that you can use like normal in your
-framework (see [§ Using MDX][use]).
+framework (see [§ Using MDX][mdxjs-docs-using-mdx]).
 
 More information is available in the API docs of `@mdx-js/mdx` for
-[`compile`][compile] and [`run`][run].
-For other use cases, you can also use [`evaluate`][eval], which both compiles
-and runs in one.
+[`compile`][mdxjs-packages-mdx-compile] and [`run`][mdxjs-packages-mdx-run].
+For other use cases, you can also use [`evaluate`][mdxjs-packages-mdx-evaluate],
+which both compiles and runs in one.
 
 <Note type="info">
   **Note**: MDX is not a bundler (esbuild, webpack, and Rollup are bundlers):
@@ -108,14 +108,16 @@ export async function getStaticProps() {
 }
 ```
 
-[compile]: /packages/mdx/#compilefile-options
+{/* Definitions */}
 
-[eval]: /packages/mdx/#evaluatefile-options
+[github-mdx-bundler]: https://github.com/kentcdodds/mdx-bundler
 
-[mdx-bundler]: https://github.com/kentcdodds/mdx-bundler
+[github-next-mdx-remote]: https://github.com/hashicorp/next-mdx-remote
 
-[next-mdx-remote]: https://github.com/hashicorp/next-mdx-remote
+[mdxjs-docs-using-mdx]: /docs/using-mdx/
 
-[run]: /packages/mdx/#runcode-options
+[mdxjs-packages-mdx-compile]: /packages/mdx/#compilefile-options
 
-[use]: /docs/using-mdx/
+[mdxjs-packages-mdx-evaluate]: /packages/mdx/#evaluatefile-options
+
+[mdxjs-packages-mdx-run]: /packages/mdx/#runcode-options
