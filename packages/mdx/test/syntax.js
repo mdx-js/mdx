@@ -53,7 +53,7 @@ test('@mdx-js/mdx: syntax: markdown (CommonMark)', async function (t) {
       } catch (error) {
         assert.match(
           String(error),
-          /note: to create a link in MDX, use `\[text]\(url\)/
+          /note: to create a link in MDX, use `\[text\]\(url\)/
         )
       }
     }

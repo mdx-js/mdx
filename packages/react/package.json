@@ -46,28 +46,9 @@
     "@types/react": ">=16",
     "react": ">=16"
   },
-  "devDependencies": {},
   "scripts": {
     "test": "npm run test-coverage",
     "test-api": "node --conditions development --loader=../../script/jsx-loader.js test/index.jsx",
     "test-coverage": "c8 --100 --reporter lcov npm run test-api"
-  },
-  "xo": {
-    "overrides": [
-      {
-        "extends": "xo-react",
-        "files": [
-          "**/*.jsx"
-        ],
-        "rules": {
-          "react/jsx-no-bind": "off",
-          "react/react-in-jsx-scope": "off"
-        }
-      }
-    ],
-    "prettier": true,
-    "rules": {
-      "n/file-extension-in-import": "off"
-    }
   }
 }

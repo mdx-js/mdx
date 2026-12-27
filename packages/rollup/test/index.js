@@ -1,8 +1,9 @@
 /**
  * @import {Root} from 'mdast'
  * @import {MDXModule} from 'mdx/types.js'
- * @import {RollupOutput, RollupLog} from 'rollup'
+ * @import {RollupLog} from 'rollup'
  * @import {VFileMessage} from 'vfile-message'
+ * @import {Rolldown} from 'vite'
  */
 
 import assert from 'node:assert/strict'
@@ -62,7 +63,7 @@ test('@mdx-js/rollup', async function (t) {
   })
 
   await t.test('should infer production mode in vite', async () => {
-    const result = /** @type {Array<RollupOutput>} */ (
+    const result = /** @type {Array<Rolldown.RolldownOutput>} */ (
       await build({
         build: {
           lib: {
@@ -83,7 +84,7 @@ test('@mdx-js/rollup', async function (t) {
   })
 
   await t.test('should infer development mode in vite', async () => {
-    const result = /** @type {Array<RollupOutput>} */ (
+    const result = /** @type {Array<Rolldown.RolldownOutput>} */ (
       await build({
         build: {
           lib: {
@@ -105,7 +106,7 @@ test('@mdx-js/rollup', async function (t) {
   })
 
   await t.test('should handle query parameters in vite', async () => {
-    const result = /** @type {Array<RollupOutput>} */ (
+    const result = /** @type {Array<Rolldown.RolldownOutput>} */ (
       await build({
         build: {
           lib: {
@@ -157,6 +158,9 @@ test('@mdx-js/rollup', async function (t) {
             () =>
               /**
                * @param {Root} ast
+               *   Tree.
+               * @param file
+               *   File.
                */
               (ast, file) => {
                 info = file.info('info with location', ast)
@@ -232,7 +236,7 @@ test('@mdx-js/rollup', async function (t) {
   })
 
   await t.test('should support the `?raw` query', async () => {
-    const result = /** @type {Array<RollupOutput>} */ (
+    const result = /** @type {Array<Rolldown.RolldownOutput>} */ (
       await build({
         build: {
           lib: {
@@ -255,7 +259,7 @@ test('@mdx-js/rollup', async function (t) {
   })
 
   await t.test('should support the ?url query', async () => {
-    const result = /** @type {Array<RollupOutput>} */ (
+    const result = /** @type {Array<Rolldown.RolldownOutput>} */ (
       await build({
         build: {
           lib: {

@@ -8,7 +8,7 @@ import fs from 'node:fs/promises'
 /**
  * @param {Readonly<Compatible>} input
  *   MDX document.
- * @return {Promise<MDXContent>}
+ * @returns {Promise<MDXContent>}
  *   MDX content.
  */
 export async function run(input) {
@@ -17,10 +17,9 @@ export async function run(input) {
 }
 
 /**
- *
  * @param {Readonly<Compatible>} input
  *   MDX document.
- * @return {Promise<MDXModule>}
+ * @returns {Promise<MDXModule>}
  *   MDX module.
  */
 export async function runWhole(input) {

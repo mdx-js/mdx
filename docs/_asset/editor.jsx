@@ -1,7 +1,7 @@
 /* @jsxRuntime automatic */
 /* @jsxImportSource react */
 
-/* eslint-disable unicorn/prefer-global-this */
+/* eslint-disable unicorn/prefer-global-this -- only runs in browsers. */
 
 /**
  * @import {Grammar} from '@wooorm/starry-night'
@@ -114,6 +114,8 @@ function init(main) {
 
   createStarryNight(grammars).then(
     /**
+     * @param x
+     *   Highlighter.
      * @returns {undefined}
      *   Nothing.
      */
@@ -574,7 +576,6 @@ function Playground() {
 }
 
 /**
- *
  * @param {Readonly<FallbackProps>} properties
  *   Properties.
  * @returns {ReactNode}
