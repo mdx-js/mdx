@@ -212,6 +212,7 @@ test('@mdx-js/esbuild', async function (t) {
       assert.fail()
     } catch (error) {
       const exception = /** @type {BuildFailure} */ (error)
+      /** @type {{detail?: unknown}} */
       const message = exception.errors[0]
 
       delete message.detail
@@ -258,7 +259,10 @@ test('@mdx-js/esbuild', async function (t) {
       /** @type {BuildFailure} */
       const result = JSON.parse(JSON.stringify(error))
 
-      for (const message of [...result.errors, ...result.warnings]) {
+      /** @type {Array<{detail?: unknown}>} */
+      const messages = [...result.errors, ...result.warnings]
+
+      for (const message of messages) {
         delete message.detail
       }
 
