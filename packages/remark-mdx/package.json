@@ -1,38 +1,15 @@
 {
-  "name": "remark-mdx",
-  "version": "3.1.1",
-  "description": "remark plugin to support MDX syntax",
-  "license": "MIT",
-  "keywords": [
-    "javascript",
-    "jsx",
-    "markdown",
-    "mdast",
-    "mdx",
-    "plugin",
-    "remark",
-    "remark-plugin",
-    "unified",
-    "xml"
-  ],
-  "homepage": "https://mdxjs.com",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/mdx-js/mdx",
-    "directory": "packages/remark-mdx/"
-  },
-  "bugs": "https://github.com/mdx-js/mdx/issues",
-  "funding": {
-    "type": "opencollective",
-    "url": "https://opencollective.com/unified"
-  },
   "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+  "bugs": "https://github.com/mdx-js/mdx/issues",
   "contributors": [
     "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
     "Christian Murphy <christian.murphy.42@gmail.com>"
   ],
-  "type": "module",
-  "sideEffects": false,
+  "dependencies": {
+    "mdast-util-mdx": "^3.0.0",
+    "micromark-extension-mdxjs": "^3.0.0"
+  },
+  "description": "remark plugin to support MDX syntax",
   "exports": "./index.js",
   "files": [
     "lib/",
@@ -40,13 +17,36 @@
     "index.d.ts",
     "index.js"
   ],
-  "dependencies": {
-    "mdast-util-mdx": "^3.0.0",
-    "micromark-extension-mdxjs": "^3.0.0"
+  "funding": {
+    "type": "opencollective",
+    "url": "https://opencollective.com/unified"
+  },
+  "homepage": "https://mdxjs.com",
+  "keywords": [
+    "javascript",
+    "jsx",
+    "markdown",
+    "mdast",
+    "mdx",
+    "plugin",
+    "remark-plugin",
+    "remark",
+    "unified",
+    "xml"
+  ],
+  "license": "MIT",
+  "name": "remark-mdx",
+  "repository": {
+    "directory": "packages/remark-mdx/",
+    "type": "git",
+    "url": "https://github.com/mdx-js/mdx"
   },
   "scripts": {
-    "test": "npm run test-coverage",
     "test-api": "node --conditions development test/index.js",
-    "test-coverage": "c8 --100 --reporter lcov npm run test-api"
-  }
+    "test-coverage": "c8 --100 --reporter lcov npm run test-api",
+    "test": "npm run test-coverage"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "version": "3.1.1"
 }

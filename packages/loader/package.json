@@ -1,8 +1,31 @@
 {
-  "name": "@mdx-js/loader",
-  "version": "3.1.1",
+  "author": "John Otander <johnotander@gmail.com> (https://johno.com)",
+  "bugs": "https://github.com/mdx-js/mdx/issues",
+  "contributors": [
+    "John Otander <johnotander@gmail.com> (https://johno.com)",
+    "Tim Neutkens <tim@vercel.com>",
+    "Matija Marohnić <matija.marohnic@gmail.com>",
+    "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+    "JounQin <admin@1stg.me> (https://www.1stg.me)",
+    "Christian Murphy <christian.murphy.42@gmail.com>"
+  ],
+  "dependencies": {
+    "@mdx-js/mdx": "^3.0.0",
+    "source-map": "^0.8.0"
+  },
   "description": "Webpack loader for MDX",
-  "license": "MIT",
+  "exports": "./index.cjs",
+  "files": [
+    "lib/",
+    "index.cjs",
+    "index.d.cts.map",
+    "index.d.cts"
+  ],
+  "funding": {
+    "type": "opencollective",
+    "url": "https://opencollective.com/unified"
+  },
+  "homepage": "https://mdxjs.com",
   "keywords": [
     "jsx",
     "markdown",
@@ -13,50 +36,27 @@
     "vue",
     "webpack"
   ],
-  "homepage": "https://mdxjs.com",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/mdx-js/mdx",
-    "directory": "packages/loader/"
-  },
-  "bugs": "https://github.com/mdx-js/mdx/issues",
-  "funding": {
-    "type": "opencollective",
-    "url": "https://opencollective.com/unified"
-  },
-  "author": "John Otander <johnotander@gmail.com> (https://johno.com)",
-  "contributors": [
-    "John Otander <johnotander@gmail.com> (https://johno.com)",
-    "Tim Neutkens <tim@vercel.com>",
-    "Matija Marohnić <matija.marohnic@gmail.com>",
-    "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
-    "JounQin <admin@1stg.me> (https://www.1stg.me)",
-    "Christian Murphy <christian.murphy.42@gmail.com>"
-  ],
-  "type": "module",
-  "sideEffects": false,
-  "exports": "./index.cjs",
-  "files": [
-    "lib/",
-    "index.cjs",
-    "index.d.cts.map",
-    "index.d.cts"
-  ],
-  "dependencies": {
-    "@mdx-js/mdx": "^3.0.0",
-    "source-map": "^0.8.0"
-  },
-  "peerDependencies": {
-    "webpack": ">=5"
-  },
+  "license": "MIT",
+  "name": "@mdx-js/loader",
   "peerDependenciesMeta": {
     "webpack": {
       "optional": true
     }
   },
+  "peerDependencies": {
+    "webpack": ">=5"
+  },
+  "repository": {
+    "directory": "packages/loader/",
+    "type": "git",
+    "url": "https://github.com/mdx-js/mdx"
+  },
   "scripts": {
-    "test": "npm run test-coverage",
     "test-api": "node --conditions development test/index.js",
-    "test-coverage": "c8 --100 --reporter lcov npm run test-api"
-  }
+    "test-coverage": "c8 --100 --reporter lcov npm run test-api",
+    "test": "npm run test-coverage"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "version": "3.1.1"
 }

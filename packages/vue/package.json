@@ -1,33 +1,14 @@
 {
-  "name": "@mdx-js/vue",
-  "version": "3.1.1",
-  "description": "Vue provider for MDX",
-  "license": "MIT",
-  "keywords": [
-    "jsx",
-    "markdown",
-    "mdx",
-    "remark",
-    "vue"
-  ],
-  "homepage": "https://mdxjs.com",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/mdx-js/mdx",
-    "directory": "packages/vue/"
-  },
-  "bugs": "https://github.com/mdx-js/mdx/issues",
-  "funding": {
-    "type": "opencollective",
-    "url": "https://opencollective.com/unified"
-  },
   "author": "Jonathan Bakebwa <jonas@akkadu-team.com> (https://jbakebwa.dev)",
+  "bugs": "https://github.com/mdx-js/mdx/issues",
   "contributors": [
     "Jonathan Bakebwa <jonas@akkadu-team.com> (https://jbakebwa.dev)",
     "Christian Murphy <christian.murphy.42@gmail.com>"
   ],
-  "type": "module",
-  "sideEffects": false,
+  "dependencies": {
+    "@types/mdx": "^2.0.0"
+  },
+  "description": "Vue provider for MDX",
   "exports": "./index.js",
   "files": [
     "lib/",
@@ -35,15 +16,34 @@
     "index.d.ts",
     "index.js"
   ],
-  "dependencies": {
-    "@types/mdx": "^2.0.0"
+  "funding": {
+    "type": "opencollective",
+    "url": "https://opencollective.com/unified"
   },
+  "homepage": "https://mdxjs.com",
+  "keywords": [
+    "jsx",
+    "markdown",
+    "mdx",
+    "remark",
+    "vue"
+  ],
+  "license": "MIT",
+  "name": "@mdx-js/vue",
   "peerDependencies": {
     "vue": ">=3.0.0"
   },
+  "repository": {
+    "directory": "packages/vue/",
+    "type": "git",
+    "url": "https://github.com/mdx-js/mdx"
+  },
   "scripts": {
-    "test": "npm run test-coverage",
     "test-api": "node --conditions development test/index.js",
-    "test-coverage": "c8 --100 --reporter lcov npm run test-api"
-  }
+    "test-coverage": "c8 --100 --reporter lcov npm run test-api",
+    "test": "npm run test-coverage"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "version": "3.1.1"
 }

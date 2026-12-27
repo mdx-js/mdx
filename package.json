@@ -1,32 +1,10 @@
 {
-  "private": true,
-  "name": "monorepo",
-  "license": "MIT",
-  "homepage": "https://mdxjs.com",
-  "repository": "mdx-js/mdx",
-  "bugs": "https://github.com/mdx-js/mdx/issues",
-  "funding": {
-    "type": "opencollective",
-    "url": "https://opencollective.com/unified"
-  },
-  "type": "module",
-  "workspaces": [
-    "packages/remark-mdx/",
-    "packages/mdx/",
-    "packages/react/",
-    "packages/preact/",
-    "packages/vue/",
-    "packages/esbuild/",
-    "packages/loader/",
-    "packages/node-loader/",
-    "packages/rollup/"
-  ],
   "#": "note: `lz-string` is included because `@typescript/vfs` (through `twoslash`) types use it w/o marking it as a dep",
-  "overrides": {
-    "@types/react": "^19.0.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
-  },
+  "browserslist": [
+    "last 2 versions",
+    "not dead"
+  ],
+  "bugs": "https://github.com/mdx-js/mdx/issues",
   "devDependencies": {
     "@babel/types": "^7.0.0",
     "@docsearch/css": "^5.0.0",
@@ -128,25 +106,23 @@
     "xast-util-to-xml": "^4.0.0",
     "xo": "^5.0.0"
   },
-  "scripts": {
-    "build": "tsc --build --clean && tsc --build && type-coverage",
-    "docs": "npm run docs-prep && npm run docs-generate && npm run docs-post",
-    "docs-css": "postcss --output public/index.css docs/_asset/index.css",
-    "docs-generate": "node --no-warnings --loader ./script/jsx-loader.js website/generate.js",
-    "docs-js": "npm run docs-js-default && npm run docs-js-editor",
-    "docs-js-default": "esbuild --bundle --conditions=browser,production --define:process.env.NODE_ENV=\\\"production\\\" --log-level=warning --minify --outfile=public/index.js --target=es2020 docs/_asset/index.js",
-    "docs-js-editor": "esbuild --bundle --conditions=browser,production --define:process.env.NODE_ENV=\\\"production\\\" --log-level=warning --minify --outfile=public/editor.js --target=es2020 docs/_asset/editor.jsx",
-    "docs-post": "node website/post.js",
-    "docs-prep": "node website/prep.js && npm run docs-js && npm run docs-css",
-    "format": "remark --frail --output --quiet -- . && mdxlint --frail --output --quiet -- . && prettier . --log-level warn --write && xo --fix",
-    "test": "npm run build && npm run format && npm run test-coverage",
-    "test-api": "npm run test-api --workspaces --if-present",
-    "test-coverage": "npm run test-coverage --workspaces --if-present"
+  "funding": {
+    "type": "opencollective",
+    "url": "https://opencollective.com/unified"
   },
-  "browserslist": [
-    "last 2 versions",
-    "not dead"
-  ],
+  "homepage": "https://mdxjs.com",
+  "license": "MIT",
+  "mdxlint": {
+    "plugins": [
+      "./docs/.remarkrc.js"
+    ]
+  },
+  "name": "monorepo",
+  "overrides": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
   "postcss": {
     "plugins": {
       "autoprefixer": true,
@@ -155,17 +131,13 @@
   },
   "prettier": {
     "bracketSpacing": false,
-    "singleQuote": true,
     "semi": false,
+    "singleQuote": true,
     "tabWidth": 2,
     "trailingComma": "none",
     "useTabs": false
   },
-  "mdxlint": {
-    "plugins": [
-      "./docs/.remarkrc.js"
-    ]
-  },
+  "private": true,
   "remarkConfig": {
     "plugins": [
       "remark-preset-wooorm",
@@ -175,10 +147,38 @@
       ]
     ]
   },
+  "repository": "mdx-js/mdx",
+  "scripts": {
+    "build": "tsc --build --clean && tsc --build && type-coverage",
+    "docs-css": "postcss --output public/index.css docs/_asset/index.css",
+    "docs-generate": "node --no-warnings --loader ./script/jsx-loader.js website/generate.js",
+    "docs-js-default": "esbuild --bundle --conditions=browser,production --define:process.env.NODE_ENV=\\\"production\\\" --log-level=warning --minify --outfile=public/index.js --target=es2020 docs/_asset/index.js",
+    "docs-js-editor": "esbuild --bundle --conditions=browser,production --define:process.env.NODE_ENV=\\\"production\\\" --log-level=warning --minify --outfile=public/editor.js --target=es2020 docs/_asset/editor.jsx",
+    "docs-js": "npm run docs-js-default && npm run docs-js-editor",
+    "docs-post": "node website/post.js",
+    "docs-prep": "node website/prep.js && npm run docs-js && npm run docs-css",
+    "docs": "npm run docs-prep && npm run docs-generate && npm run docs-post",
+    "format": "remark --frail --output --quiet -- . && mdxlint --frail --output --quiet -- . && prettier . --log-level warn --write && xo --fix",
+    "test-api": "npm run test-api --workspaces --if-present",
+    "test-coverage": "npm run test-coverage --workspaces --if-present",
+    "test": "npm run build && npm run format && npm run test-coverage"
+  },
   "typeCoverage": {
     "atLeast": 100,
     "detail": true,
     "ignoreCatch": true,
     "strict": true
-  }
+  },
+  "type": "module",
+  "workspaces": [
+    "packages/remark-mdx/",
+    "packages/mdx/",
+    "packages/react/",
+    "packages/preact/",
+    "packages/vue/",
+    "packages/esbuild/",
+    "packages/loader/",
+    "packages/node-loader/",
+    "packages/rollup/"
+  ]
 }

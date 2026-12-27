@@ -1,26 +1,6 @@
 {
-  "name": "@mdx-js/mdx",
-  "version": "3.1.1",
-  "description": "MDX compiler",
-  "license": "MIT",
-  "keywords": [
-    "jsx",
-    "markdown",
-    "mdx",
-    "remark"
-  ],
-  "homepage": "https://mdxjs.com",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/mdx-js/mdx",
-    "directory": "packages/mdx/"
-  },
-  "bugs": "https://github.com/mdx-js/mdx/issues",
-  "funding": {
-    "type": "opencollective",
-    "url": "https://opencollective.com/unified"
-  },
   "author": "John Otander <johnotander@gmail.com> (https://johno.com)",
+  "bugs": "https://github.com/mdx-js/mdx/issues",
   "contributors": [
     "John Otander <johnotander@gmail.com> (https://johno.com)",
     "Tim Neutkens <tim@vercel.com>",
@@ -28,19 +8,6 @@
     "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
     "JounQin <admin@1stg.me> (https://www.1stg.me)",
     "Christian Murphy <christian.murphy.42@gmail.com>"
-  ],
-  "type": "module",
-  "sideEffects": false,
-  "exports": {
-    ".": "./index.js",
-    "./internal-create-format-aware-processors": "./lib/util/create-format-aware-processors.js",
-    "./internal-extnames-to-regex": "./lib/util/extnames-to-regex.js"
-  },
-  "files": [
-    "lib/",
-    "index.d.ts.map",
-    "index.d.ts",
-    "index.js"
   ],
   "dependencies": {
     "@types/estree": "^1.0.0",
@@ -70,9 +37,42 @@
     "unist-util-visit": "^5.0.0",
     "vfile": "^6.0.0"
   },
+  "description": "MDX compiler",
+  "exports": {
+    ".": "./index.js",
+    "./internal-create-format-aware-processors": "./lib/util/create-format-aware-processors.js",
+    "./internal-extnames-to-regex": "./lib/util/extnames-to-regex.js"
+  },
+  "files": [
+    "lib/",
+    "index.d.ts.map",
+    "index.d.ts",
+    "index.js"
+  ],
+  "funding": {
+    "type": "opencollective",
+    "url": "https://opencollective.com/unified"
+  },
+  "homepage": "https://mdxjs.com",
+  "keywords": [
+    "jsx",
+    "markdown",
+    "mdx",
+    "remark"
+  ],
+  "license": "MIT",
+  "name": "@mdx-js/mdx",
+  "repository": {
+    "directory": "packages/mdx/",
+    "type": "git",
+    "url": "https://github.com/mdx-js/mdx"
+  },
   "scripts": {
-    "test": "npm run test-coverage",
     "test-api": "node --conditions development --enable-source-maps test/index.js",
-    "test-coverage": "c8 --100 --reporter lcov npm run test-api"
-  }
+    "test-coverage": "c8 --100 --reporter lcov npm run test-api",
+    "test": "npm run test-coverage"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "version": "3.1.1"
 }

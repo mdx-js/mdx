@@ -1,8 +1,29 @@
 {
-  "name": "@mdx-js/esbuild",
-  "version": "3.1.1",
+  "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+  "bugs": "https://github.com/mdx-js/mdx/issues",
+  "contributors": [
+    "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+  ],
+  "dependencies": {
+    "@mdx-js/mdx": "^3.0.0",
+    "@types/unist": "^3.0.0",
+    "source-map": "^0.8.0",
+    "vfile": "^6.0.0",
+    "vfile-message": "^4.0.0"
+  },
   "description": "esbuild plugin for MDX",
-  "license": "MIT",
+  "exports": "./index.js",
+  "files": [
+    "lib/",
+    "index.d.ts.map",
+    "index.d.ts",
+    "index.js"
+  ],
+  "funding": {
+    "type": "opencollective",
+    "url": "https://opencollective.com/unified"
+  },
+  "homepage": "https://mdxjs.com",
   "keywords": [
     "esbuild",
     "jsx",
@@ -13,43 +34,22 @@
     "remark",
     "vue"
   ],
-  "homepage": "https://mdxjs.com",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/mdx-js/mdx",
-    "directory": "packages/esbuild/"
-  },
-  "bugs": "https://github.com/mdx-js/mdx/issues",
-  "funding": {
-    "type": "opencollective",
-    "url": "https://opencollective.com/unified"
-  },
-  "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
-  "contributors": [
-    "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
-  ],
-  "type": "module",
-  "sideEffects": false,
-  "exports": "./index.js",
-  "files": [
-    "lib/",
-    "index.d.ts.map",
-    "index.d.ts",
-    "index.js"
-  ],
-  "dependencies": {
-    "@mdx-js/mdx": "^3.0.0",
-    "@types/unist": "^3.0.0",
-    "source-map": "^0.8.0",
-    "vfile": "^6.0.0",
-    "vfile-message": "^4.0.0"
-  },
+  "license": "MIT",
+  "name": "@mdx-js/esbuild",
   "peerDependencies": {
     "esbuild": ">=0.14.0"
   },
+  "repository": {
+    "directory": "packages/esbuild/",
+    "type": "git",
+    "url": "https://github.com/mdx-js/mdx"
+  },
   "scripts": {
-    "test": "npm run test-coverage",
     "test-api": "node --conditions development --enable-source-maps test/index.js",
-    "test-coverage": "c8 --100 --reporter lcov npm run test-api"
-  }
+    "test-coverage": "c8 --100 --reporter lcov npm run test-api",
+    "test": "npm run test-coverage"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "version": "3.1.1"
 }

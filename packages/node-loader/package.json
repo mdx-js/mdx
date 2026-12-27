@@ -1,8 +1,34 @@
 {
-  "name": "@mdx-js/node-loader",
-  "version": "3.1.1",
+  "author": "John Otander <johnotander@gmail.com> (https://johno.com)",
+  "bugs": "https://github.com/mdx-js/mdx/issues",
+  "contributors": [
+    "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+  ],
+  "dependencies": {
+    "@mdx-js/mdx": "^3.0.0",
+    "source-map": "^0.8.0",
+    "vfile": "^6.0.0",
+    "vfile-reporter": "^8.0.0"
+  },
   "description": "Node.js loader for MDX",
-  "license": "MIT",
+  "exports": "./index.js",
+  "files": [
+    "lib/",
+    "index.d.ts.map",
+    "index.d.ts",
+    "index.js"
+  ],
+  "funding": {
+    "type": "opencollective",
+    "url": "https://opencollective.com/unified"
+  },
+  "homepage": "https://mdxjs.com",
+  "imports": {
+    "#condition": {
+      "development": "./lib/condition.development.js",
+      "default": "./lib/condition.default.js"
+    }
+  },
   "keywords": [
     "jsx",
     "loader",
@@ -12,45 +38,19 @@
     "react",
     "remark"
   ],
-  "homepage": "https://mdxjs.com",
+  "license": "MIT",
+  "name": "@mdx-js/node-loader",
   "repository": {
+    "directory": "packages/node-loader/",
     "type": "git",
-    "url": "https://github.com/mdx-js/mdx",
-    "directory": "packages/node-loader/"
-  },
-  "bugs": "https://github.com/mdx-js/mdx/issues",
-  "funding": {
-    "type": "opencollective",
-    "url": "https://opencollective.com/unified"
-  },
-  "author": "John Otander <johnotander@gmail.com> (https://johno.com)",
-  "contributors": [
-    "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
-  ],
-  "type": "module",
-  "sideEffects": false,
-  "exports": "./index.js",
-  "imports": {
-    "#condition": {
-      "development": "./lib/condition.development.js",
-      "default": "./lib/condition.default.js"
-    }
-  },
-  "files": [
-    "lib/",
-    "index.d.ts.map",
-    "index.d.ts",
-    "index.js"
-  ],
-  "dependencies": {
-    "@mdx-js/mdx": "^3.0.0",
-    "source-map": "^0.8.0",
-    "vfile": "^6.0.0",
-    "vfile-reporter": "^8.0.0"
+    "url": "https://github.com/mdx-js/mdx"
   },
   "scripts": {
-    "test": "npm run test-coverage",
     "test-api": "node --conditions development --enable-source-maps --loader=@mdx-js/node-loader test/index.js",
-    "test-coverage": "c8 --100 --reporter lcov npm run test-api"
-  }
+    "test-coverage": "c8 --100 --reporter lcov npm run test-api",
+    "test": "npm run test-coverage"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "version": "3.1.1"
 }

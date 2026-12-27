@@ -1,49 +1,7 @@
 {
-  "name": "@mdx-js/rollup",
-  "version": "3.1.1",
-  "description": "Rollup plugin for MDX",
-  "license": "MIT",
-  "keywords": [
-    "jsx",
-    "markdown",
-    "mdx",
-    "preact",
-    "react",
-    "remark",
-    "rolldown",
-    "rolldown-plugin",
-    "rollup",
-    "rollup-plugin",
-    "vite",
-    "vite-plugin",
-    "vue"
-  ],
-  "homepage": "https://mdxjs.com",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/mdx-js/mdx",
-    "directory": "packages/rollup/"
-  },
-  "bugs": "https://github.com/mdx-js/mdx/issues",
-  "funding": {
-    "type": "opencollective",
-    "url": "https://opencollective.com/unified"
-  },
   "author": "John Otander <johnotander@gmail.com> (https://johno.com)",
-  "contributors": [
-    "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
-  ],
-  "type": "module",
-  "sideEffects": false,
-  "exports": "./index.js",
-  "files": [
-    "lib/",
-    "index.d.ts.map",
-    "index.d.ts",
-    "index.js"
-  ],
+  "bugs": "https://github.com/mdx-js/mdx/issues",
   "compatiblePackages": {
-    "schemaVersion": 1,
     "rolldown": {
       "type": "compatible",
       "versions": "*"
@@ -52,11 +10,15 @@
       "type": "compatible",
       "versions": ">=2.0.0"
     },
+    "schemaVersion": 1,
     "vite": {
       "type": "compatible",
       "versions": ">=2.0.0"
     }
   },
+  "contributors": [
+    "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)"
+  ],
   "dependencies": {
     "@mdx-js/mdx": "^3.0.0",
     "@rollup/pluginutils": "^5.0.0",
@@ -64,9 +26,47 @@
     "source-map": "^0.8.0",
     "vfile": "^6.0.0"
   },
+  "description": "Rollup plugin for MDX",
+  "exports": "./index.js",
+  "files": [
+    "lib/",
+    "index.d.ts.map",
+    "index.d.ts",
+    "index.js"
+  ],
+  "funding": {
+    "type": "opencollective",
+    "url": "https://opencollective.com/unified"
+  },
+  "homepage": "https://mdxjs.com",
+  "keywords": [
+    "jsx",
+    "markdown",
+    "mdx",
+    "preact",
+    "react",
+    "remark",
+    "rolldown-plugin",
+    "rolldown",
+    "rollup-plugin",
+    "rollup",
+    "vite-plugin",
+    "vite",
+    "vue"
+  ],
+  "license": "MIT",
+  "name": "@mdx-js/rollup",
+  "repository": {
+    "directory": "packages/rollup/",
+    "type": "git",
+    "url": "https://github.com/mdx-js/mdx"
+  },
   "scripts": {
-    "test": "npm run test-coverage",
     "test-api": "node --conditions development test/index.js",
-    "test-coverage": "c8 --100 --reporter lcov npm run test-api"
-  }
+    "test-coverage": "c8 --100 --reporter lcov npm run test-api",
+    "test": "npm run test-coverage"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "version": "3.1.1"
 }
