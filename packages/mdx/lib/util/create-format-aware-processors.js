@@ -11,6 +11,8 @@
  *   Result.
  * @property {ReadonlyArray<string>} extnames
  *   Extensions to use.
+ * @property {(vfileCompatible: Compatible) => VFile} processSync
+ *   Smart processor, sync.
  * @property {Process} process
  *   Smart processor, async.
  *
@@ -50,7 +52,14 @@ export function createFormatAwareProcessors(compileOptions) {
         : compileOptions_.format === 'mdx'
           ? mdxExtensions
           : [...mdExtensions, ...mdxExtensions],
+    processSync,
     process
+  }
+
+  /** @type {FormatAwareProcessors['processSync']} */
+  function processSync(vfileCompatible) {
+    const {file, processor} = split(vfileCompatible)
+    return processor.processSync(file)
   }
 
   /**

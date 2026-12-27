@@ -4,7 +4,9 @@
 
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
+import module from 'node:module'
 import {test} from 'node:test'
+import {createLoaderSync} from '@mdx-js/node-loader'
 import React from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
 
@@ -12,6 +14,7 @@ test('@mdx-js/node-loader', async function (t) {
   await t.test('should expose the public api', async function () {
     assert.deepEqual(Object.keys(await import('@mdx-js/node-loader')).sort(), [
       'createLoader',
+      'createLoaderSync',
       'initialize',
       'load'
     ])
@@ -54,6 +57,26 @@ test('@mdx-js/node-loader', async function (t) {
 
     await fs.rm(mdxUrl)
   })
+
+  await t.test(
+    'should support `createLoaderSync`',
+    {skip: !module.registerHooks},
+    async function () {
+      // Use a different extension, as `--loader` already handles `.mdx`.
+      const url = new URL('node-loader.sync', import.meta.url)
+      module.registerHooks(createLoaderSync({mdxExtensions: ['.sync']}))
+
+      await fs.writeFile(url, 'import "react-dom/client"\n\n# Hi')
+      /** @type {MDXModule} */
+      const result = await import(url.href)
+      await fs.rm(url)
+
+      assert.equal(
+        renderToStaticMarkup(React.createElement(result.default)),
+        '<h1>Hi</h1>'
+      )
+    }
+  )
 
   await t.test('supports source maps work', async function () {
     const mdxUrl = new URL('crash.mdx', import.meta.url)

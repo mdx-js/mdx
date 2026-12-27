@@ -17,6 +17,7 @@ Node.js hooks (also known as loaders) for MDX.
 * [API](#api)
   * [`Options`](#options)
   * [`createLoader(options?)`](#createloaderoptions)
+  * [`createLoaderSync(options?)`](#createloadersyncoptions)
   * [`initialize`](#initialize)
   * [`load`](#load)
 * [Compatibility](#compatibility)
@@ -30,6 +31,7 @@ This package contains Node.js hooks to add support for importing MDX files.
 It uses asynchronous customization hooks (see
 [`module.register`][nodejs-register]),
 which Node.js 26 deprecates but still supports.
+There are synchronous hooks for Node.js 27.
 
 ## When should I use this?
 
@@ -104,7 +106,7 @@ register('@mdx-js/node-loader', import.meta.url, {
 })
 ```
 
-> 👉 **Note**: in Node.js 26 and higher,
+> 👉 **Note**: in Node.js 26,
 > you get the following warning,
 > which you can ignore:
 >
@@ -116,10 +118,14 @@ register('@mdx-js/node-loader', import.meta.url, {
 > In older versions,
 > use `node --loader=@mdx-js/node-loader example.js` instead.
 
+> 👉 **Note**: `register` is removed in Node.js 27.
+> Uuse [`createLoaderSync`][api-create-loader-sync] instead.
+
 ## API
 
 This package exports the identifiers
 [`createLoader`][api-create-loader],
+[`createLoaderSync`][api-create-loader-sync],
 [`initialize`][api-initialize], and
 [`load`][api-load].
 There is no default export.
@@ -152,6 +158,29 @@ Create Node.js hooks to handle markdown and MDX.
 
 Node.js hooks
 ([`initialize`][api-initialize] and [`load`][api-load]).
+
+### `createLoaderSync(options?)`
+
+Create synchronous Node.js hooks to handle markdown and MDX.
+
+Asynchronous plugins do not work with this,
+so use `register` or [`createLoader`][api-create-loader] if you can.
+
+```tsx
+import {registerHooks} from 'node:module'
+import {createLoaderSync} from '@mdx-js/node-loader'
+
+registerHooks(createLoaderSync({/* jsxImportSource: …, otherOptions… */}))
+```
+
+###### Parameters
+
+* `options` ([`Options`][api-options], optional)
+  — configuration
+
+###### Returns
+
+Node.js hooks for [`module.registerHooks`][nodejs-register-hooks].
 
 ### `initialize`
 
@@ -202,6 +231,8 @@ or community you agree to abide by its terms.
 
 [api-create-loader]: #createloaderoptions
 
+[api-create-loader-sync]: #createloadersyncoptions
+
 [api-initialize]: #initialize
 
 [api-load]: #load
@@ -241,6 +272,8 @@ or community you agree to abide by its terms.
 [nodejs-load]: https://nodejs.org/api/module.html#loadurl-context-nextload
 
 [nodejs-register]: https://nodejs.org/api/module.html#moduleregisterspecifier-parenturl-options
+
+[nodejs-register-hooks]: https://nodejs.org/api/module.html#moduleregisterhooksoptions
 
 [npmjs-install]: https://docs.npmjs.com/cli/install
 

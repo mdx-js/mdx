@@ -1,6 +1,6 @@
 /**
- * @import {LoadFnOutput, LoadHook, LoadHookContext} from 'node:module'
- * @import {Process} from '@mdx-js/mdx/internal-create-format-aware-processors'
+ * @import {LoadFnOutput, LoadHook, LoadHookContext, LoadHookSync} from 'node:module'
+ * @import {FormatAwareProcessors} from '@mdx-js/mdx/internal-create-format-aware-processors'
  * @import {CompileOptions} from '@mdx-js/mdx'
  */
 
@@ -16,10 +16,11 @@
  *   whether you run Node with `--conditions development`.
  *   You cannot pass it manually.
  *
- * @typedef {[regex: RegExp, process: Process]} Settings
+ * @typedef {[regex: RegExp, processors: FormatAwareProcessors]} Settings
  */
 
 import {Buffer} from 'node:buffer'
+import {readFileSync} from 'node:fs'
 import fs from 'node:fs/promises'
 import {createFormatAwareProcessors} from '@mdx-js/mdx/internal-create-format-aware-processors'
 import {extnamesToRegex} from '@mdx-js/mdx/internal-extnames-to-regex'
@@ -65,29 +66,65 @@ export function createLoader(loaderOptions) {
    */
   async function load(href, context, nextLoad) {
     const url = new URL(href)
-    const [regex, process] = settings
+    const [regex, {process}] = settings
 
     if (url.protocol === 'file:' && regex.test(url.pathname)) {
       const value = await fs.readFile(url)
-      const file = await process(new VFile({value, path: url}))
-
-      /* c8 ignore next 3 -- hard to test. */
-      if (file.messages.length > 0) {
-        console.error(reporter(file))
-      }
-
-      return {
-        format: 'module',
-        shortCircuit: true,
-        source:
-          String(file) +
-          '\n//# sourceMappingURL=data:application/json;base64,' +
-          Buffer.from(JSON.stringify(file.map)).toString('base64') +
-          '\n'
-      }
+      return createResult(await process(new VFile({value, path: url})))
     }
 
     return nextLoad(href, context)
+  }
+}
+
+/**
+ * Create synchronous Node.js hooks to handle markdown and MDX.
+ *
+ * Asynchronous plugins do not work with this, so use `createLoader` if you can.
+ *
+ * @param {Readonly<Options> | null | undefined} [options]
+ *   Configuration (optional).
+ * @returns
+ *   Synchronous Node.js hooks.
+ */
+export function createLoaderSync(options) {
+  const [regex, {processSync}] = configure({...options})
+
+  return {load}
+
+  /** @type {LoadHookSync} */
+  function load(href, context, nextLoad) {
+    const url = new URL(href)
+
+    if (url.protocol === 'file:' && regex.test(url.pathname)) {
+      const value = readFileSync(url)
+      return createResult(processSync(new VFile({value, path: url})))
+    }
+
+    return nextLoad(href, context)
+  }
+}
+
+/**
+ * @param {VFile} file
+ *   Compiled file.
+ * @returns {LoadFnOutput}
+ *   Result.
+ */
+function createResult(file) {
+  /* c8 ignore next 3 -- hard to test. */
+  if (file.messages.length > 0) {
+    console.error(reporter(file))
+  }
+
+  return {
+    format: 'module',
+    shortCircuit: true,
+    source:
+      String(file) +
+      '\n//# sourceMappingURL=data:application/json;base64,' +
+      Buffer.from(JSON.stringify(file.map)).toString('base64') +
+      '\n'
   }
 }
 
@@ -98,12 +135,12 @@ export function createLoader(loaderOptions) {
  *   Settings.
  */
 function configure(options) {
-  const {extnames, process} = createFormatAwareProcessors({
+  const processors = createFormatAwareProcessors({
     development: defaultDevelopment,
     ...options,
     SourceMapGenerator
   })
-  const regex = extnamesToRegex(extnames)
+  const regex = extnamesToRegex(processors.extnames)
 
-  return [regex, process]
+  return [regex, processors]
 }
