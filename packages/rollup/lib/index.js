@@ -28,6 +28,7 @@
 
 import {createFormatAwareProcessors} from '@mdx-js/mdx/internal-create-format-aware-processors'
 import {createFilter} from '@rollup/pluginutils'
+import {ok as assert} from 'devlop'
 import {SourceMapGenerator} from 'source-map'
 import {VFile} from 'vfile'
 
@@ -36,7 +37,7 @@ import {VFile} from 'vfile'
  *
  * @param {Readonly<Options> | null | undefined} [options]
  *   Configuration (optional).
- * @return {Plugin}
+ * @returns {Plugin}
  *   Rollup plugin.
  */
 export function rollup(options) {
@@ -89,6 +90,7 @@ export function rollup(options) {
         }
 
         const code = String(compiled.value)
+        assert(compiled.map, 'expected `map`, `SourceMapGenerator` is passed')
         return {code, map: compiled.map}
       }
     }
@@ -118,6 +120,7 @@ function vfileToRollup(message) {
     message.column !== undefined &&
     message.column !== null
   ) {
+    assert(message.file, 'expected `file`, files have a path')
     log.loc = {
       file: message.file,
       line: message.line,

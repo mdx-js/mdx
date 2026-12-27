@@ -51,11 +51,5 @@
     "test": "npm run test-coverage",
     "test-api": "node --conditions development --enable-source-maps test/index.js",
     "test-coverage": "c8 --100 --reporter lcov npm run test-api"
-  },
-  "xo": {
-    "prettier": true,
-    "rules": {
-      "n/file-extension-in-import": "off"
-    }
   }
 }

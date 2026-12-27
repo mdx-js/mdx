@@ -7,9 +7,7 @@ jobs:
       contents: read
       id-token: write
       pages: write
-    # To do: replace w/ `ubuntu-latest` when upstream is solved:
-    # <https://github.com/puppeteer/puppeteer/issues/12818>.
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -17,12 +15,14 @@ jobs:
           node-version: lts/*
       - run: npm ci
       - run: npx puppeteer browsers install chrome
+      # See <https://pptr.dev/troubleshooting#issues-with-apparmor-on-ubuntu>.
+      - run: echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns
       - run: npm run docs
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
-      - uses: actions/deploy-pages@v5
-        id: deployment
+      - id: deployment
+        uses: actions/deploy-pages@v5
 name: website
 on:
   push:

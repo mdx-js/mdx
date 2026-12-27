@@ -1,7 +1,7 @@
 /* @jsxRuntime automatic */
 /* @jsxImportSource react */
 
-/* eslint-disable unicorn/prefer-global-this */
+/* eslint-disable unicorn/prefer-global-this -- only runs in browsers. */
 
 /**
  * @import {Grammar} from '@wooorm/starry-night'
@@ -48,6 +48,7 @@ import {compile, nodeTypes, run} from '@mdx-js/mdx'
 import {createStarryNight} from '@wooorm/starry-night'
 import sourceCss from '@wooorm/starry-night/source.css'
 import sourceJs from '@wooorm/starry-night/source.js'
+import sourceJsRegexp from '@wooorm/starry-night/source.js.regexp'
 import sourceJson from '@wooorm/starry-night/source.json'
 import sourceMdx from '@wooorm/starry-night/source.mdx'
 import sourceTs from '@wooorm/starry-night/source.ts'
@@ -81,6 +82,7 @@ Below is an example of markdown in JSX.
 const grammars = [
   sourceCss,
   sourceJs,
+  sourceJsRegexp,
   sourceJson,
   sourceMdx,
   sourceTs,
@@ -112,6 +114,8 @@ function init(main) {
 
   createStarryNight(grammars).then(
     /**
+     * @param x
+     *   Highlighter.
      * @returns {undefined}
      *   Nothing.
      */
@@ -572,14 +576,12 @@ function Playground() {
 }
 
 /**
- *
  * @param {Readonly<FallbackProps>} properties
  *   Properties.
  * @returns {ReactNode}
  *   Element.
  */
 function ErrorFallback(properties) {
-  // type-coverage:ignore-next-line
   const error = /** @type {Error} */ (properties.error)
   return (
     <div role="alert">

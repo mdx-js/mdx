@@ -38,11 +38,10 @@ import {run, runSync} from './run.js'
  *   MDX document to parse.
  * @param {Readonly<EvaluateOptions>} options
  *   Configuration (**required**).
- * @return {Promise<MDXModule>}
+ * @returns {Promise<MDXModule>}
  *   Promise to a module;
  *   the result is an object with a `default` field set to the component;
  *   anything else that was exported is available too.
-
  */
 export async function evaluate(file, options) {
   const {compiletime, runtime} = resolveEvaluateOptions(options)
@@ -60,7 +59,7 @@ export async function evaluate(file, options) {
  *   MDX document to parse.
  * @param {Readonly<EvaluateOptions>} options
  *   Configuration (**required**).
- * @return {MDXModule}
+ * @returns {MDXModule}
  *   Module.
  */
 export function evaluateSync(file, options) {
