@@ -45,6 +45,10 @@
   --hl: var(--blue-5);
   --fg: var(--black);
   --bg: var(--white);
+  /* Card shadow: <https://github.com/unifiedjs/unifiedjs.github.io/blob/4de0391/asset/index.css#L399> */
+  --shadow:
+    0 0 0 0.2em rgb(3 102 214 / 0%), 0 13px 27px -5px rgb(50 50 93 / 25%),
+    0 8px 16px -8px rgb(0 0 0 / 30%), 0 -6px 16px -6px rgb(0 0 0 / 2.5%);
 
   --docsearch-background-color: var(--gray-1) !important;
   /* We manually add a blur on `::before` of the container, so no background needed. */
@@ -57,10 +61,7 @@
   --docsearch-key-color: var(--black) !important;
   --docsearch-key-pressed-shadow: none !important;
   --docsearch-modal-background: var(--white) !important;
-  /* Card shadow: <https://github.com/unifiedjs/unifiedjs.github.io/blob/4de0391/asset/index.css#L399> */
-  --docsearch-modal-shadow:
-    0 0 0 0.2em rgb(3 102 214 / 0%), 0 13px 27px -5px rgb(50 50 93 / 25%),
-    0 8px 16px -8px rgb(0 0 0 / 30%), 0 -6px 16px -6px rgb(0 0 0 / 2.5%) !important;
+  --docsearch-modal-shadow: var(--shadow) !important;
   /* Use the regular color: */
   --docsearch-muted-color: var(--black) !important;
   --docsearch-primary-color: var(--hl) !important;
@@ -1016,6 +1017,7 @@ details[open] {
   background-color: var(--bg);
   border: 1px solid var(--gray-2);
   border-radius: 3px;
+  box-shadow: var(--shadow);
 }
 
 /* No padding if we have a padded code block (and perhaps more blocks) */
@@ -1133,8 +1135,20 @@ details[open] {
     background-color: var(--gray-5);
   }
 
+  /* Shadows are hard to see on dark, so use a lighter background too. */
   .rehype-twoslash-popover {
-    border-color: var(--gray-6);
+    border-color: var(--gray-4);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 80%);
+  }
+
+  .rehype-twoslash-popover,
+  .rehype-twoslash-popover-code > code,
+  .rehype-twoslash-popover-description {
+    background-color: var(--gray-6) !important;
+  }
+
+  .rehype-twoslash-popover-description code {
+    background-color: var(--gray-5);
   }
 
   h6 {
