@@ -20,6 +20,13 @@
  * @typedef {ApplicableOptions & ExtraOptions} Options
  *   Configuration.
  *
+ *   Options are the same as `CompileOptions` from `@mdx-js/mdx` with the
+ *   exception that the `SourceMapGenerator` option is supported based on how
+ *   you configure Rollup.
+ *   You cannot pass it manually.
+ *   When using Vite, the `development` option is also supported based on how
+ *   you configure Vite.
+ *
  * @typedef Plugin
  *   Plugin that is compatible with both Rollup and Vite.
  * @property {string} name
@@ -33,12 +40,12 @@ import {SourceMapGenerator} from 'source-map'
 import {VFile} from 'vfile'
 
 /**
- * Plugin to compile MDX w/ rollup.
+ * Create a Rollup (and Vite) plugin to compile MDX to JS.
  *
  * @param {Readonly<Options> | null | undefined} [options]
  *   Configuration (optional).
  * @returns {Plugin}
- *   Rollup plugin.
+ *   Plugin.
  */
 export function rollup(options) {
   const {exclude, include, ...rest} = options || {}

@@ -1,11 +1,8 @@
 # `@mdx-js/loader`
 
-[![Build][build-badge]][build]
-[![Coverage][coverage-badge]][coverage]
-[![Downloads][downloads-badge]][downloads]
-[![Sponsors][sponsors-badge]][collective]
-[![Backers][backers-badge]][collective]
-[![Chat][chat-badge]][chat]
+[![Build][badge-build-image]][badge-build-url]
+[![Coverage][badge-coverage-image]][badge-coverage-url]
+[![Downloads][badge-downloads-image]][badge-downloads-url]
 
 webpack loader for MDX.
 
@@ -18,11 +15,10 @@ webpack loader for MDX.
 * [Install](#install)
 * [Use](#use)
 * [API](#api)
-  * [`mdx`](#mdx)
   * [`Options`](#options)
+  * [`mdx`](#mdx)
 * [Examples](#examples)
   * [Combine with Babel](#combine-with-babel)
-* [Types](#types)
 * [Compatibility](#compatibility)
 * [Security](#security)
 * [Contribute](#contribute)
@@ -45,8 +41,9 @@ can be used manually.
 
 ## Install
 
-This package is [ESM only][esm].
-In Node.js (version 16+), install with [npm][]:
+This package is [ESM only][github-gist-esm].
+In Node.js (version 16+),
+install with [npm][npmjs-install]:
 
 ```sh
 npm install @mdx-js/loader
@@ -85,35 +82,42 @@ const webpackConfig = {
 export default webpackConfig
 ```
 
-See also [¶ Next.js][next] and [¶ Vue CLI][vue-cli], if you’re using webpack
-through them, for more info.
+See also [¶ Next.js][mdxjs-nextjs] if you’re using webpack through it for more
+info.
 
 ## API
 
 This package exports no identifiers.
 The default export is [`mdx`][api-mdx].
+It exports the additional [TypeScript][] type
+[`Options`][api-options].
 
-### `mdx`
-
-This package exports a [webpack][] plugin as the default export.
-Configuration (see [`Options`][api-options]) are passed separately through
-webpack.
+See [§ Types][mdxjs-types] on our website for information on types.
 
 ### `Options`
 
 Configuration (TypeScript type).
 
-Options are the same as [`CompileOptions` from `@mdx-js/mdx`][compile-options]
-with the exception that the `SourceMapGenerator` and `development` options are
-supported based on how you configure webpack.
+Options are the same as [`CompileOptions` from
+`@mdx-js/mdx`][mdxjs-compile-options] with the exception that the
+`SourceMapGenerator` and `development` options are supported based on how you
+configure webpack.
 You cannot pass them manually.
+
+### `mdx`
+
+Compile MDX to JS with [webpack][] (5+).
+
+Configuration (see [`Options`][api-options]) is passed separately through
+webpack.
 
 ## Examples
 
 ### Combine with Babel
 
 If you use modern JavaScript features you might want to use Babel through
-[`babel-loader`][babel-loader] to compile to code that works in older browsers:
+[`babel-loader`][webpack-babel-loader] to compile to code that works in older
+browsers:
 
 ```tsx
 /**
@@ -147,91 +151,77 @@ const webpackConfig = {
 export default webpackConfig
 ```
 
-## Types
-
-This package is fully typed with [TypeScript][].
-It exports the additional type [`Options`][api-options].
-See [§ Types][types] on our website for information.
-
 ## Compatibility
 
 Projects maintained by the unified collective are compatible with maintained
 versions of Node.js.
 
-When we cut a new major release, we drop support for unmaintained versions of
-Node.
-This means we try to keep the current release line, `@mdx-js/loader@^3`,
+When we cut a new major release,
+we drop support for unmaintained versions of Node.
+This means we try to keep the current release line,
+`@mdx-js/loader@3`,
 compatible with Node.js 16.
 
 ## Security
 
-See [§ Security][security] on our website for information.
+See [§ Security][mdxjs-security] on our website for information.
 
 ## Contribute
 
-See [§ Contribute][contribute] on our website for ways to get started.
-See [§ Support][support] for ways to get help.
+See [§ Contribute][mdxjs-contribute] on our website for ways to get started.
+See [§ Support][mdxjs-support] for ways to get help.
 
-This project has a [code of conduct][coc].
-By interacting with this repository, organization, or community you agree to
-abide by its terms.
+This project has a [code of conduct][health-coc].
+By interacting with this repository,
+organization,
+or community you agree to abide by its terms.
 
 ## License
 
-[MIT][] © Compositor and [Vercel][]
+[MIT][file-license] © Compositor and [Vercel][]
+
+<!-- Definitions -->
 
 [api-mdx]: #mdx
 
 [api-options]: #options
 
-[babel-loader]: https://webpack.js.org/loaders/babel-loader/
+[badge-build-image]: https://github.com/mdx-js/mdx/workflows/main/badge.svg
 
-[backers-badge]: https://opencollective.com/unified/backers/badge.svg
+[badge-build-url]: https://github.com/mdx-js/mdx/actions
 
-[build]: https://github.com/mdx-js/mdx/actions
+[badge-coverage-image]: https://img.shields.io/codecov/c/github/mdx-js/mdx.svg
 
-[build-badge]: https://github.com/mdx-js/mdx/workflows/main/badge.svg
+[badge-coverage-url]: https://codecov.io/github/mdx-js/mdx
 
-[chat]: https://github.com/mdx-js/mdx/discussions
+[badge-downloads-image]: https://img.shields.io/npm/dm/@mdx-js/loader.svg
 
-[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
+[badge-downloads-url]: https://www.npmjs.com/package/@mdx-js/loader
 
-[coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
+[file-license]: https://github.com/mdx-js/mdx/blob/main/packages/loader/license
 
-[collective]: https://opencollective.com/unified
+[github-gist-esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
-[compile-options]: https://mdxjs.com/packages/mdx/#compileoptions
+[health-coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
 
-[contribute]: https://mdxjs.com/community/contribute/
+[mdxjs-compile-options]: https://mdxjs.com/packages/mdx/#compileoptions
 
-[coverage]: https://codecov.io/github/mdx-js/mdx
+[mdxjs-contribute]: https://mdxjs.com/community/contribute/
 
-[coverage-badge]: https://img.shields.io/codecov/c/github/mdx-js/mdx/main.svg
+[mdxjs-nextjs]: https://mdxjs.com/docs/getting-started/#nextjs
 
-[downloads]: https://www.npmjs.com/package/@mdx-js/loader
+[mdxjs-security]: https://mdxjs.com/docs/getting-started/#security
 
-[downloads-badge]: https://img.shields.io/npm/dm/@mdx-js/loader.svg
+[mdxjs-support]: https://mdxjs.com/community/support/
 
-[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
+[mdxjs-types]: https://mdxjs.com/docs/getting-started/#types
 
-[mit]: https://github.com/mdx-js/mdx/blob/main/packages/loader/license
-
-[next]: https://mdxjs.com/getting-started/#nextjs
-
-[npm]: https://docs.npmjs.com/cli/install
-
-[security]: https://mdxjs.com/getting-started/#security
-
-[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
-
-[support]: https://mdxjs.com/community/support/
-
-[types]: https://mdxjs.com/getting-started/#types
+[npmjs-install]: https://docs.npmjs.com/cli/install
 
 [typescript]: https://www.typescriptlang.org
 
 [vercel]: https://vercel.com
 
-[vue-cli]: https://mdxjs.com/getting-started/#vue-cli
-
 [webpack]: https://webpack.js.org
+
+[webpack-babel-loader]: https://webpack.js.org/loaders/babel-loader/

@@ -1,11 +1,8 @@
 # `@mdx-js/esbuild`
 
-[![Build][build-badge]][build]
-[![Coverage][coverage-badge]][coverage]
-[![Downloads][downloads-badge]][downloads]
-[![Sponsors][sponsors-badge]][collective]
-[![Backers][backers-badge]][collective]
-[![Chat][chat-badge]][chat]
+[![Build][badge-build-image]][badge-build-url]
+[![Coverage][badge-coverage-image]][badge-coverage-url]
+[![Downloads][badge-downloads-image]][badge-downloads-url]
 
 esbuild plugin for MDX.
 
@@ -18,9 +15,8 @@ esbuild plugin for MDX.
 * [Install](#install)
 * [Use](#use)
 * [API](#api)
-  * [`mdx(options?)`](#mdxoptions)
   * [`Options`](#options)
-* [Types](#types)
+  * [`mdx(options?)`](#mdxoptions)
 * [Compatibility](#compatibility)
 * [Security](#security)
 * [Contribute](#contribute)
@@ -37,14 +33,15 @@ uses esbuild).
 
 If you want to evaluate MDX code then the lower-level compiler (`@mdx-js/mdx`)
 can be used.
-to support nonstandard JSX runtime (such as Vue), `@mdx-js/mdx` can also be
+To support nonstandard JSX runtimes (such as Vue), `@mdx-js/mdx` can also be
 used, or our webpack loader (`@mdx-js/loader`) or Rollup plugin
 (`@mdx-js/rollup`).
 
 ## Install
 
-This package is [ESM only][esm].
-In Node.js (version 16+), install with [npm][]:
+This package is [ESM only][github-gist-esm].
+In Node.js (version 16+),
+install with [npm][npmjs-install]:
 
 ```sh
 npm install @mdx-js/esbuild
@@ -71,6 +68,17 @@ await esbuild.build({
 
 This package exports no identifiers.
 The default export is [`mdx`][api-mdx].
+It exports the additional [TypeScript][] type
+[`Options`][api-options].
+
+See [§ Types][mdxjs-types] on our website for information on types.
+
+### `Options`
+
+Configuration (TypeScript type).
+
+Options are the same as [`CompileOptions` from
+`@mdx-js/mdx`][mdxjs-compile-options].
 
 ### `mdx(options?)`
 
@@ -89,95 +97,77 @@ See esbuild’s docs for more info.
 
 ###### Returns
 
-ESBuild plugin ([`Plugin`][esbuild-plugin] from `esbuild`).
-
-### `Options`
-
-Configuration (TypeScript type).
-
-Options are the same as [`CompileOptions` from `@mdx-js/mdx`][compile-options].
-
-## Types
-
-This package is fully typed with [TypeScript][].
-It exports the additional type [`Options`][api-options].
-See [§ Types][types] on our website for information.
+Plugin ([`Plugin` from `esbuild`][esbuild-plugin]).
 
 ## Compatibility
 
 Projects maintained by the unified collective are compatible with maintained
 versions of Node.js.
 
-When we cut a new major release, we drop support for unmaintained versions of
-Node.
-This means we try to keep the current release line, `@mdx-js/esbuild@^3`,
+When we cut a new major release,
+we drop support for unmaintained versions of Node.
+This means we try to keep the current release line,
+`@mdx-js/esbuild@3`,
 compatible with Node.js 16.
 
 ## Security
 
-See [§ Security][security] on our website for information.
+See [§ Security][mdxjs-security] on our website for information.
 
 ## Contribute
 
-See [§ Contribute][contribute] on our website for ways to get started.
-See [§ Support][support] for ways to get help.
+See [§ Contribute][mdxjs-contribute] on our website for ways to get started.
+See [§ Support][mdxjs-support] for ways to get help.
 
-This project has a [code of conduct][coc].
-By interacting with this repository, organization, or community you agree to
-abide by its terms.
+This project has a [code of conduct][health-coc].
+By interacting with this repository,
+organization,
+or community you agree to abide by its terms.
 
 ## License
 
-[MIT][] © [Titus Wormer][author]
+[MIT][file-license] © [Titus Wormer][wooorm]
+
+<!-- Definitions -->
 
 [api-mdx]: #mdxoptions
 
 [api-options]: #options
 
-[author]: https://wooorm.com
+[badge-build-image]: https://github.com/mdx-js/mdx/workflows/main/badge.svg
 
-[backers-badge]: https://opencollective.com/unified/backers/badge.svg
+[badge-build-url]: https://github.com/mdx-js/mdx/actions
 
-[build]: https://github.com/mdx-js/mdx/actions
+[badge-coverage-image]: https://img.shields.io/codecov/c/github/mdx-js/mdx.svg
 
-[build-badge]: https://github.com/mdx-js/mdx/workflows/main/badge.svg
+[badge-coverage-url]: https://codecov.io/github/mdx-js/mdx
 
-[chat]: https://github.com/mdx-js/mdx/discussions
+[badge-downloads-image]: https://img.shields.io/npm/dm/@mdx-js/esbuild.svg
 
-[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
-
-[coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
-
-[collective]: https://opencollective.com/unified
-
-[compile-options]: https://mdxjs.com/packages/mdx/#compileoptions
-
-[contribute]: https://mdxjs.com/community/contribute/
-
-[coverage]: https://codecov.io/github/mdx-js/mdx
-
-[coverage-badge]: https://img.shields.io/codecov/c/github/mdx-js/mdx/main.svg
-
-[downloads]: https://www.npmjs.com/package/@mdx-js/esbuild
-
-[downloads-badge]: https://img.shields.io/npm/dm/@mdx-js/esbuild.svg
+[badge-downloads-url]: https://www.npmjs.com/package/@mdx-js/esbuild
 
 [esbuild]: https://esbuild.github.io
 
 [esbuild-plugin]: https://esbuild.github.io/plugins/
 
-[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
+[file-license]: https://github.com/mdx-js/mdx/blob/main/packages/esbuild/license
 
-[mit]: https://github.com/mdx-js/mdx/blob/main/packages/esbuild/license
+[github-gist-esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
-[npm]: https://docs.npmjs.com/cli/install
+[health-coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
 
-[security]: https://mdxjs.com/getting-started/#security
+[mdxjs-compile-options]: https://mdxjs.com/packages/mdx/#compileoptions
 
-[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
+[mdxjs-contribute]: https://mdxjs.com/community/contribute/
 
-[support]: https://mdxjs.com/community/support/
+[mdxjs-security]: https://mdxjs.com/docs/getting-started/#security
 
-[types]: https://mdxjs.com/getting-started/#types
+[mdxjs-support]: https://mdxjs.com/community/support/
+
+[mdxjs-types]: https://mdxjs.com/docs/getting-started/#types
+
+[npmjs-install]: https://docs.npmjs.com/cli/install
 
 [typescript]: https://www.typescriptlang.org
+
+[wooorm]: https://wooorm.com

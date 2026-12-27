@@ -7,11 +7,11 @@
 
 /**
  * @typedef {Omit<CompileOptions, 'SourceMapGenerator' | 'development'>} Options
- *   Configuration (TypeScript type).
+ *   Configuration.
  *
- *   Options are the same as `compile` from `@mdx-js/mdx` with the exception
- *   that the `SourceMapGenerator` and `development` options are supported
- *   based on how you configure webpack.
+ *   Options are the same as `CompileOptions` from `@mdx-js/mdx` with the
+ *   exception that the `SourceMapGenerator` and `development` options are
+ *   supported based on how you configure webpack.
  *   You cannot pass them manually.
  *
  * @callback Process
@@ -35,8 +35,9 @@ const marker = /** @type {WebpackCompiler} */ ({})
 const cache = new WeakMap()
 
 /**
- * A Webpack (5+) loader for MDX.
- * See `webpack.cjs`, which wraps this, because Webpack loaders must currently
+ * Compile MDX to JS with webpack (5+).
+ *
+ * See `index.cjs`, which wraps this, because webpack loaders must currently
  * be CommonJS.
  *
  * @this {LoaderContext<unknown>}

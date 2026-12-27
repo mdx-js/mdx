@@ -1,14 +1,11 @@
-[![MDX][githubusercontent-logo]][website]
+[![MDX][githubusercontent-logo]][mdxjs]
 
 # Markdown for the component era
 
-[![Build][build-badge]][build]
-[![Coverage][coverage-badge]][coverage]
-[![Sponsors][sponsors-badge]][collective]
-[![Backers][backers-badge]][collective]
-[![Chat][chat-badge]][chat]
+[![Build][badge-build-image]][badge-build-url]
+[![Coverage][badge-coverage-image]][badge-coverage-url]
 
-[MDX][website] is an authorable format that lets you seamlessly write JSX in
+[MDX][mdxjs] is an authorable format that lets you seamlessly write JSX in
 your markdown documents.
 You can import components, such as interactive charts or alerts, and embed them
 within your content.
@@ -28,9 +25,8 @@ flood conditions in many of the nearby rivers.
 <Chart year={year} color="#fcb32c" />
 ```
 
-See [§ What is MDX](https://mdxjs.com/docs/what-is-mdx/) for more info on the
-format.
-See [§ Playground](https://mdxjs.com/playground/) to try it out.
+See [§ What is MDX][mdxjs-what-is-mdx] for more info on the format.
+See [§ Playground][mdxjs-playground] to try it out.
 
 ## What is this?
 
@@ -38,25 +34,26 @@ This GitHub repository contains several packages for compiling the MDX format to
 JavaScript, integrating with bundlers such as webpack and Rollup, and for using
 it with frameworks such as React, Preact, and Vue.
 
-See [§ Getting started](https://mdxjs.com/getting-started/) for how to
-integrate MDX into your project.
+See [§ Getting started][mdxjs-getting-started] for how to integrate
+MDX into your project.
 
 ## Security
 
-See [§ Security][security] on our site for information.
+See [§ Security][mdxjs-security] on our website for information.
 
 ## Contribute
 
-See [§ Contribute][contribute] on our site for ways to get started.
-See [§ Support][support] for ways to get help.
+See [§ Contribute][mdxjs-contribute] on our website for ways to get started.
+See [§ Support][mdxjs-support] for ways to get help.
 
-This project has a [code of conduct][coc].
-By interacting with this repository, organization, or community you agree to
-abide by its terms.
+This project has a [code of conduct][health-coc].
+By interacting with this repository,
+organization,
+or community you agree to abide by its terms.
 
 ## Sponsor
 
-See [§ Sponsor][sponsor] on our site for how to help financially.
+See [§ Sponsor][mdxjs-sponsor] on our website for how to help financially.
 
 <table>
 <tr valign="middle">
@@ -126,40 +123,38 @@ See [§ Sponsor][sponsor] on our site for how to help financially.
 
 ## License
 
-[MIT][] © Compositor and [Vercel][]
+[MIT][file-license] © Compositor and [Vercel][]
 
-[backers-badge]: https://opencollective.com/unified/backers/badge.svg
+<!-- Definitions -->
 
-[build]: https://github.com/mdx-js/mdx/actions
+[badge-build-image]: https://github.com/mdx-js/mdx/workflows/main/badge.svg
 
-[build-badge]: https://github.com/mdx-js/mdx/workflows/main/badge.svg
+[badge-build-url]: https://github.com/mdx-js/mdx/actions
 
-[chat]: https://github.com/mdx-js/mdx/discussions
+[badge-coverage-image]: https://img.shields.io/codecov/c/github/mdx-js/mdx.svg
 
-[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
+[badge-coverage-url]: https://codecov.io/github/mdx-js/mdx
 
-[coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
-
-[collective]: https://opencollective.com/unified
-
-[contribute]: https://mdxjs.com/community/contribute/
-
-[coverage]: https://codecov.io/github/mdx-js/mdx
-
-[coverage-badge]: https://img.shields.io/codecov/c/github/mdx-js/mdx/main.svg
+[file-license]: license
 
 [githubusercontent-logo]: https://raw.githubusercontent.com/mdx-js/.github/5a63e56/image/cover.svg?sanitize=true
 
-[mit]: license
+[health-coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
 
-[security]: https://mdxjs.com/getting-started/#security
+[mdxjs]: https://mdxjs.com
 
-[sponsor]: https://mdxjs.com/community/sponsor/
+[mdxjs-contribute]: https://mdxjs.com/community/contribute/
 
-[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
+[mdxjs-getting-started]: https://mdxjs.com/docs/getting-started/
 
-[support]: https://mdxjs.com/community/support/
+[mdxjs-playground]: https://mdxjs.com/playground/
+
+[mdxjs-security]: https://mdxjs.com/docs/getting-started/#security
+
+[mdxjs-sponsor]: https://mdxjs.com/community/sponsor/
+
+[mdxjs-support]: https://mdxjs.com/community/support/
+
+[mdxjs-what-is-mdx]: https://mdxjs.com/docs/what-is-mdx/
 
 [vercel]: https://vercel.com
-
-[website]: https://mdxjs.com

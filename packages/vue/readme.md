@@ -1,12 +1,9 @@
 # `@mdx-js/vue`
 
-[![Build][build-badge]][build]
-[![Coverage][coverage-badge]][coverage]
-[![Downloads][downloads-badge]][downloads]
-[![Size][size-badge]][size]
-[![Sponsors][sponsors-badge]][collective]
-[![Backers][backers-badge]][collective]
-[![Chat][chat-badge]][chat]
+[![Build][badge-build-image]][badge-build-url]
+[![Coverage][badge-coverage-image]][badge-coverage-url]
+[![Downloads][badge-downloads-image]][badge-downloads-url]
+[![Size][badge-size-image]][badge-size-url]
 
 Vue context for MDX.
 
@@ -19,10 +16,9 @@ Vue context for MDX.
 * [Install](#install)
 * [Use](#use)
 * [API](#api)
-  * [`MDXProvider(properties?)`](#mdxproviderproperties)
-  * [`useMDXComponents(components?)`](#usemdxcomponentscomponents)
+  * [`MDXProvider`](#mdxprovider)
   * [`Props`](#props)
-* [Types](#types)
+  * [`useMDXComponents()`](#usemdxcomponents)
 * [Compatibility](#compatibility)
 * [Security](#security)
 * [Contribute](#contribute)
@@ -36,22 +32,17 @@ MDX.
 ## When should I use this?
 
 This package is **not needed** for MDX to work with Vue.
-See [¶ MDX provider in § Using MDX][use-provider] for when and how to use an MDX
-provider.
+See [¶ MDX provider in § Using MDX][mdxjs-mdx-provider] for when and how to use
+an MDX provider.
 
 ## Install
 
-This package is [ESM only][esm].
-In Node.js (version 16+), install with [npm][]:
+This package is [ESM only][github-gist-esm].
+In Node.js (version 16+),
+install with [npm][npmjs-install]:
 
 ```sh
 npm install @mdx-js/vue
-```
-
-In Deno with [`esm.sh`][esmsh]:
-
-```tsx
-import {MDXProvider} from 'https://esm.sh/@mdx-js/vue@3'
 ```
 
 In browsers with [`esm.sh`][esmsh]:
@@ -96,9 +87,9 @@ createApp({
 > +createApp(Post, {components: {h1: 'h2'}})
 > ```
 
-See [¶ Vue in § Getting started][start-vue] for how to get started with MDX and
+See [¶ Vue in § Getting started][mdxjs-vue] for how to get started with MDX and
 Vue.
-See [¶ MDX provider in § Using MDX][use-provider] for how to use an MDX
+See [¶ MDX provider in § Using MDX][mdxjs-mdx-provider] for how to use an MDX
 provider.
 
 ## API
@@ -106,12 +97,33 @@ provider.
 This package exports the identifiers [`MDXProvider`][api-mdx-provider] and
 [`useMDXComponents`][api-use-mdx-components].
 There is no default export.
+It exports the additional [TypeScript][] type
+[`Props`][api-props].
 
-### `MDXProvider(properties?)`
+For types to work,
+make sure the TypeScript `JSX` namespace is typed.
+This is done by installing and using the types of your framework,
+such as [`vue`][github-vue],
+then augmenting the `mdx/types.js` module.
+See [§ Types][mdxjs-types] on our website for information.
+
+### `MDXProvider`
 
 Provider for MDX context (`Component` from `vue`).
 
-### `useMDXComponents(components?)`
+Accepts [`Props`][api-props].
+
+### `Props`
+
+Configuration for [`MDXProvider`][api-mdx-provider] (TypeScript type).
+
+###### Fields
+
+* `components` ([`MDXComponents` from `mdx/types.js`][github-types-mdx],
+  optional)
+  — additional components to use
+
+### `useMDXComponents()`
 
 Get current components from the MDX Context.
 
@@ -122,108 +134,87 @@ There are no parameters.
 ###### Returns
 
 Current components ([`MDXComponents` from
-`mdx/types.js`][mdx-types-components]).
-
-### `Props`
-
-Configuration for `MDXProvider` (TypeScript type).
-
-###### Fields
-
-* `components` ([`MDXComponents` from `mdx/types.js`][mdx-types-components],
-  optional)
-  — additional components to use
-
-## Types
-
-This package is fully typed with [TypeScript][].
-It exports the additional type [`Props`][api-props].
-
-For types to work, make sure the TypeScript `JSX` namespace is typed.
-This is done by installing and using the types of your framework, as in
-[`vue`](https://github.com/vuejs/core).
+`mdx/types.js`][github-types-mdx]).
 
 ## Compatibility
 
 Projects maintained by the unified collective are compatible with maintained
 versions of Node.js.
 
-When we cut a new major release, we drop support for unmaintained versions of
-Node.
-This means we try to keep the current release line, `@mdx-js/vue@^3`,
+When we cut a new major release,
+we drop support for unmaintained versions of Node.
+This means we try to keep the current release line,
+`@mdx-js/vue@3`,
 compatible with Node.js 16.
 
 ## Security
 
-See [§ Security][security] on our website for information.
+See [§ Security][mdxjs-security] on our website for information.
 
 ## Contribute
 
-See [§ Contribute][contribute] on our website for ways to get started.
-See [§ Support][support] for ways to get help.
+See [§ Contribute][mdxjs-contribute] on our website for ways to get started.
+See [§ Support][mdxjs-support] for ways to get help.
 
-This project has a [code of conduct][coc].
-By interacting with this repository, organization, or community you agree to
-abide by its terms.
+This project has a [code of conduct][health-coc].
+By interacting with this repository,
+organization,
+or community you agree to abide by its terms.
 
 ## License
 
-[MIT][] © Compositor and [Vercel][]
+[MIT][file-license] © Compositor and [Vercel][]
 
-[api-mdx-provider]: #mdxproviderproperties
+<!-- Definitions -->
+
+[api-mdx-provider]: #mdxprovider
 
 [api-props]: #props
 
-[api-use-mdx-components]: #usemdxcomponentscomponents
+[api-use-mdx-components]: #usemdxcomponents
 
-[backers-badge]: https://opencollective.com/unified/backers/badge.svg
+[badge-build-image]: https://github.com/mdx-js/mdx/workflows/main/badge.svg
 
-[build]: https://github.com/mdx-js/mdx/actions
+[badge-build-url]: https://github.com/mdx-js/mdx/actions
 
-[build-badge]: https://github.com/mdx-js/mdx/workflows/main/badge.svg
+[badge-coverage-image]: https://img.shields.io/codecov/c/github/mdx-js/mdx.svg
 
-[chat]: https://github.com/mdx-js/mdx/discussions
+[badge-coverage-url]: https://codecov.io/github/mdx-js/mdx
 
-[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
+[badge-downloads-image]: https://img.shields.io/npm/dm/@mdx-js/vue.svg
 
-[coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
+[badge-downloads-url]: https://www.npmjs.com/package/@mdx-js/vue
 
-[collective]: https://opencollective.com/unified
+[badge-size-image]: https://img.shields.io/bundlejs/size/@mdx-js/vue
 
-[contribute]: https://mdxjs.com/community/contribute/
-
-[coverage]: https://codecov.io/github/mdx-js/mdx
-
-[coverage-badge]: https://img.shields.io/codecov/c/github/mdx-js/mdx/main.svg
-
-[downloads]: https://www.npmjs.com/package/@mdx-js/vue
-
-[downloads-badge]: https://img.shields.io/npm/dm/@mdx-js/vue.svg
-
-[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
+[badge-size-url]: https://bundlejs.com/?q=@mdx-js/vue
 
 [esmsh]: https://esm.sh
 
-[mdx-types-components]: https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/types/mdx/types.d.ts#L65
+[file-license]: https://github.com/mdx-js/mdx/blob/main/packages/vue/license
 
-[mit]: https://github.com/mdx-js/mdx/blob/main/packages/vue/license
+[github-gist-esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
-[npm]: https://docs.npmjs.com/cli/install
+[github-types-mdx]: https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/types/mdx/types.d.ts
 
-[security]: https://mdxjs.com/getting-started/#security
+[github-vue]: https://github.com/vuejs/core
 
-[size]: https://bundlejs.com/?q=@mdx-js/vue
+[health-coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
 
-[size-badge]: https://img.shields.io/bundlejs/size/@mdx-js/vue
+[mdxjs-contribute]: https://mdxjs.com/community/contribute/
 
-[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
+[mdxjs-mdx-provider]: https://mdxjs.com/docs/using-mdx/#mdx-provider
 
-[start-vue]: https://mdxjs.com/getting-started/#vue
+[mdxjs-security]: https://mdxjs.com/docs/getting-started/#security
 
-[support]: https://mdxjs.com/community/support/
+[mdxjs-support]: https://mdxjs.com/community/support/
+
+[mdxjs-types]: https://mdxjs.com/docs/getting-started/#types
+
+[mdxjs-vue]: https://mdxjs.com/docs/getting-started/#vue
+
+[npmjs-install]: https://docs.npmjs.com/cli/install
 
 [typescript]: https://www.typescriptlang.org
-
-[use-provider]: https://mdxjs.com/docs/using-mdx/#mdx-provider
 
 [vercel]: https://vercel.com

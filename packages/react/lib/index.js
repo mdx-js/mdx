@@ -57,7 +57,7 @@ export function useMDXComponents(components) {
  * Provider for MDX context.
  *
  * @param {Readonly<Props>} properties
- *   Properties.
+ *   Configuration.
  * @returns {ReactElement}
  *   Element.
  * @satisfies {Component}

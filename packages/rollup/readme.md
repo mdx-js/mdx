@@ -1,11 +1,8 @@
 # `@mdx-js/rollup`
 
-[![Build][build-badge]][build]
-[![Coverage][coverage-badge]][coverage]
-[![Downloads][downloads-badge]][downloads]
-[![Sponsors][sponsors-badge]][collective]
-[![Backers][backers-badge]][collective]
-[![Chat][chat-badge]][chat]
+[![Build][badge-build-image]][badge-build-url]
+[![Coverage][badge-coverage-image]][badge-coverage-url]
+[![Downloads][badge-downloads-image]][badge-downloads-url]
 
 Rollup (and Vite) plugin for MDX.
 
@@ -18,11 +15,10 @@ Rollup (and Vite) plugin for MDX.
 * [Install](#install)
 * [Use](#use)
 * [API](#api)
-  * [`mdx(options?)`](#mdxoptions)
   * [`Options`](#options)
+  * [`mdx(options?)`](#mdxoptions)
 * [Examples](#examples)
   * [Combine with Babel](#combine-with-babel)
-* [Types](#types)
 * [Compatibility](#compatibility)
 * [Security](#security)
 * [Contribute](#contribute)
@@ -45,8 +41,9 @@ can be used manually.
 
 ## Install
 
-This package is [ESM only][esm].
-In Node.js (version 16+), install with [npm][]:
+This package is [ESM only][github-gist-esm].
+In Node.js (version 16+),
+install with [npm][npmjs-install]:
 
 ```sh
 npm install @mdx-js/rollup
@@ -75,33 +72,24 @@ const config = {
 export default config
 ```
 
-See also [¶ Vite][vite] if you’re using Rollup through them for more info.
+See also [¶ Vite][mdxjs-vite] if you’re using Rollup through it for more info.
 
 ## API
 
 This package exports no identifiers.
 The default export is [`mdx`][api-mdx].
+It exports the additional [TypeScript][] type
+[`Options`][api-options].
 
-### `mdx(options?)`
-
-Plugin to compile MDX w/ [rollup][].
-
-###### Parameters
-
-* `options` ([`Options`][api-options], optional)
-  — configuration
-
-###### Returns
-
-Rollup (and Vite) plugin.
+See [§ Types][mdxjs-types] on our website for information on types.
 
 ### `Options`
 
 Configuration (TypeScript type).
 
-Options are the same as [`CompileOptions` from `@mdx-js/mdx`][compile-options]
-with the exception that the `SourceMapGenerator` option is supported based on
-how you configure Rollup.
+Options are the same as [`CompileOptions` from
+`@mdx-js/mdx`][mdxjs-compile-options] with the exception that the
+`SourceMapGenerator` option is supported based on how you configure Rollup.
 You cannot pass it manually.
 When using Vite, the `development` option is also supported based on how you
 configure Vite.
@@ -111,16 +99,30 @@ There are also two additional options:
 ###### Fields
 
 * `exclude` (`Array<RegExp | string>`, `RegExp`, or `string`, optional)
-  — [picomatch][] patterns to exclude
+  — [picomatch][github-picomatch] patterns to exclude
 * `include` (`Array<RegExp | string>`, `RegExp`, or `string`, optional)
-  — [picomatch][] patterns to include
+  — [picomatch][github-picomatch] patterns to include
+
+### `mdx(options?)`
+
+Create a [Rollup][] (and Vite) plugin to compile MDX to JS.
+
+###### Parameters
+
+* `options` ([`Options`][api-options], optional)
+  — configuration
+
+###### Returns
+
+Plugin that is compatible with both Rollup and Vite (`Plugin`).
 
 ## Examples
 
 ### Combine with Babel
 
 If you use modern JavaScript features you might want to use Babel through
-[`@rollup/plugin-babel`][rollup-plugin-babel] to compile to code that works:
+[`@rollup/plugin-babel`][github-rollup-plugin-babel] to compile to code that
+works:
 
 ```tsx
 /**
@@ -147,91 +149,79 @@ const config = {
 export default config
 ```
 
-## Types
-
-This package is fully typed with [TypeScript][].
-It exports the additional type [`Options`][api-options].
-See [§ Types][types] on our website for information.
-
 ## Compatibility
 
 Projects maintained by the unified collective are compatible with maintained
 versions of Node.js.
 
-When we cut a new major release, we drop support for unmaintained versions of
-Node.
-This means we try to keep the current release line, `@mdx-js/rollup@^3`,
+When we cut a new major release,
+we drop support for unmaintained versions of Node.
+This means we try to keep the current release line,
+`@mdx-js/rollup@3`,
 compatible with Node.js 16.
 
 ## Security
 
-See [§ Security][security] on our website for information.
+See [§ Security][mdxjs-security] on our website for information.
 
 ## Contribute
 
-See [§ Contribute][contribute] on our website for ways to get started.
-See [§ Support][support] for ways to get help.
+See [§ Contribute][mdxjs-contribute] on our website for ways to get started.
+See [§ Support][mdxjs-support] for ways to get help.
 
-This project has a [code of conduct][coc].
-By interacting with this repository, organization, or community you agree to
-abide by its terms.
+This project has a [code of conduct][health-coc].
+By interacting with this repository,
+organization,
+or community you agree to abide by its terms.
 
 ## License
 
-[MIT][] © [Titus Wormer][author]
+[MIT][file-license] © [Titus Wormer][wooorm]
+
+<!-- Definitions -->
 
 [api-mdx]: #mdxoptions
 
 [api-options]: #options
 
-[author]: https://wooorm.com
+[badge-build-image]: https://github.com/mdx-js/mdx/workflows/main/badge.svg
 
-[backers-badge]: https://opencollective.com/unified/backers/badge.svg
+[badge-build-url]: https://github.com/mdx-js/mdx/actions
 
-[build]: https://github.com/mdx-js/mdx/actions
+[badge-coverage-image]: https://img.shields.io/codecov/c/github/mdx-js/mdx.svg
 
-[build-badge]: https://github.com/mdx-js/mdx/workflows/main/badge.svg
+[badge-coverage-url]: https://codecov.io/github/mdx-js/mdx
 
-[chat]: https://github.com/mdx-js/mdx/discussions
+[badge-downloads-image]: https://img.shields.io/npm/dm/@mdx-js/rollup.svg
 
-[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
+[badge-downloads-url]: https://www.npmjs.com/package/@mdx-js/rollup
 
-[coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
+[file-license]: https://github.com/mdx-js/mdx/blob/main/packages/rollup/license
 
-[collective]: https://opencollective.com/unified
+[github-gist-esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
-[compile-options]: https://mdxjs.com/packages/mdx/#compileoptions
+[github-picomatch]: https://github.com/micromatch/picomatch#globbing-features
 
-[contribute]: https://mdxjs.com/community/contribute/
+[github-rollup-plugin-babel]: https://github.com/rollup/plugins/tree/HEAD/packages/babel
 
-[coverage]: https://codecov.io/github/mdx-js/mdx
+[health-coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
 
-[coverage-badge]: https://img.shields.io/codecov/c/github/mdx-js/mdx/main.svg
+[mdxjs-compile-options]: https://mdxjs.com/packages/mdx/#compileoptions
 
-[downloads]: https://www.npmjs.com/package/@mdx-js/rollup
+[mdxjs-contribute]: https://mdxjs.com/community/contribute/
 
-[downloads-badge]: https://img.shields.io/npm/dm/@mdx-js/rollup.svg
+[mdxjs-security]: https://mdxjs.com/docs/getting-started/#security
 
-[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
+[mdxjs-support]: https://mdxjs.com/community/support/
 
-[mit]: https://github.com/mdx-js/mdx/blob/main/packages/rollup/license
+[mdxjs-types]: https://mdxjs.com/docs/getting-started/#types
 
-[npm]: https://docs.npmjs.com/cli/install
+[mdxjs-vite]: https://mdxjs.com/docs/getting-started/#vite
 
-[picomatch]: https://github.com/micromatch/picomatch#globbing-features
+[npmjs-install]: https://docs.npmjs.com/cli/install
 
 [rollup]: https://rollupjs.org
 
-[rollup-plugin-babel]: https://github.com/rollup/plugins/tree/HEAD/packages/babel
-
-[security]: https://mdxjs.com/getting-started/#security
-
-[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
-
-[support]: https://mdxjs.com/community/support/
-
-[types]: https://mdxjs.com/getting-started/#types
-
 [typescript]: https://www.typescriptlang.org
 
-[vite]: https://mdxjs.com/getting-started/#vite
+[wooorm]: https://wooorm.com

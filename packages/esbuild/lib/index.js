@@ -22,7 +22,7 @@
  * @typedef {CompileOptions} Options
  *   Configuration.
  *
- *   Options are the same as `compile` from `@mdx-js/mdx`.
+ *   Options are the same as `CompileOptions` from `@mdx-js/mdx`.
  *
  * @typedef PluginData
  *   Extra data passed.
