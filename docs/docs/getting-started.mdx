@@ -421,9 +421,9 @@ You can lint your MDX code with [`remark-lint`][remark-lint] and other
    * @import {Plugin} from 'unified'
    */
 
-  import parser from '@babel/parser'
+  import {parse} from '@babel/parser'
   import {compileSync} from '@mdx-js/mdx'
-  import estreeToBabel from 'estree-to-babel'
+  import {estreeToBabel} from 'estree-to-babel'
 
   /**
    * Plugin that tells Babel to use a different parser.
@@ -454,7 +454,7 @@ You can lint your MDX code with [`remark-lint`][remark-lint] and other
       return /** @type {ParseResult<File>} */ (file.result)
     }
 
-    return parser.parse(value, options)
+    return parse(value, options)
   }
 
   /**
@@ -474,7 +474,7 @@ You can lint your MDX code with [`remark-lint`][remark-lint] and other
      * @returns {unknown}
      */
     function compiler(tree) {
-      // @ts-expect-error: TS2349: This expression *is* callable, `estreeToBabel` types are wrong.
+      // @ts-expect-error: `estreeToBabel` accepts estree, but is typed as accepting babel.
       return estreeToBabel(tree)
     }
   }
@@ -493,9 +493,9 @@ You can lint your MDX code with [`remark-lint`][remark-lint] and other
    * @import {Plugin} from 'unified'
    */
 
-  import parser from '@babel/parser'
+  import {parse} from '@babel/parser'
   import {compileSync} from '@mdx-js/mdx'
-  import estreeToBabel from 'estree-to-babel'
+  import {estreeToBabel} from 'estree-to-babel'
 
   /**
    * Plugin that tells Babel to use a different parser.
@@ -526,7 +526,7 @@ You can lint your MDX code with [`remark-lint`][remark-lint] and other
       return /** @type {ParseResult<File>} */ (file.result)
     }
 
-    return parser.parse(value, options)
+    return parse(value, options)
   }
 
   /**
@@ -546,19 +546,19 @@ You can lint your MDX code with [`remark-lint`][remark-lint] and other
      * @returns {unknown}
      */
     function compiler(tree) {
-      // @ts-expect-error: TS2349: This expression *is* callable, `estreeToBabel` types are wrong.
+      // @ts-expect-error: `estreeToBabel` accepts estree, but is typed as accepting babel.
       return estreeToBabel(tree)
     }
   }
   // @filename: example.js
   // ---cut---
-  import babel from '@babel/core'
+  import {transformAsync} from '@babel/core'
   import {babelPluginSyntaxMdx} from './plugin.js'
 
   const document = '# Hello, world!'
 
   // Note that a filename must be set for our plugin to know it’s MDX instead of JS.
-  const result = await babel.transformAsync(document, {
+  const result = await transformAsync(document, {
     filename: 'example.mdx',
     plugins: [babelPluginSyntaxMdx]
   })

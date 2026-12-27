@@ -176,7 +176,7 @@ test('@mdx-js/mdx: evaluate', async function (t) {
       const document = String(
         await compile('import "a"', {outputFormat: 'function-body'})
       )
-      assert.match(document, /const _importMetaUrl = arguments\[0]\.baseUrl/)
+      assert.match(document, /const _importMetaUrl = arguments\[0\]\.baseUrl/)
       assert.match(
         document,
         /await import\(_resolveDynamicMdxSpecifier\("a"\)\);/
@@ -190,7 +190,7 @@ test('@mdx-js/mdx: evaluate', async function (t) {
       const document = String(
         await compile('import {} from "a"', {outputFormat: 'function-body'})
       )
-      assert.match(document, /const _importMetaUrl = arguments\[0]\.baseUrl/)
+      assert.match(document, /const _importMetaUrl = arguments\[0\]\.baseUrl/)
       assert.match(
         document,
         /await import\(_resolveDynamicMdxSpecifier\("a"\)\);/

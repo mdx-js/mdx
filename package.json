@@ -29,12 +29,12 @@
   },
   "devDependencies": {
     "@babel/types": "^7.0.0",
-    "@docsearch/css": "^3.0.0",
-    "@docsearch/js": "^3.0.0",
+    "@docsearch/css": "^5.0.0",
+    "@docsearch/js": "^5.0.0",
     "@floating-ui/dom": "^1.0.0",
-    "@next/mdx": "^15.0.0",
-    "@rollup/plugin-babel": "^6.0.0",
-    "@sparticuz/chromium": "^138.0.0",
+    "@next/mdx": "^16.0.0",
+    "@rollup/plugin-babel": "^7.0.0",
+    "@sparticuz/chromium": "^158.0.0",
     "@types/babel__core": "^7.0.0",
     "@types/dlv": "^1.0.0",
     "@types/mdx": "^2.0.0",
@@ -42,43 +42,40 @@
     "@types/react-dom": "^19.0.0",
     "@types/ungap__structured-clone": "^1.0.0",
     "@ungap/structured-clone": "^1.0.0",
-    "@vitejs/plugin-react": "^5.0.0",
+    "@vitejs/plugin-react": "^6.0.0",
     "@vue/server-renderer": "^3.0.0",
     "@wooorm/starry-night": "^3.0.0",
     "acorn": "^8.0.0",
     "ap-style-title-case": "^2.0.0",
     "autoprefixer": "^10.0.0",
     "bun-types": "^1.0.0",
-    "c8": "^10.0.0",
-    "copy-to-clipboard": "^3.0.0",
-    "cssnano": "^7.0.0",
+    "c8": "^12.0.0",
+    "copy-to-clipboard": "^4.0.0",
+    "cssnano": "^10.0.0",
     "devlop": "^1.0.0",
     "dlv": "^1.0.0",
-    "esbuild": "^0.25.0",
-    "eslint-config-xo-react": "^0.28.0",
-    "eslint-plugin-es": "^4.0.0",
-    "eslint-plugin-react": "^7.0.0",
-    "eslint-plugin-react-hooks": "^5.0.0",
-    "estree-to-babel": "^11.0.0",
+    "esbuild": "^0.28.0",
+    "eslint-config-xo-react": "^0.35.0",
+    "estree-to-babel": "^12.0.0",
     "estree-util-value-to-estree": "^3.0.0",
-    "globby": "^14.0.0",
+    "globby": "^17.0.0",
     "hast-util-from-html": "^2.0.0",
     "hast-util-sanitize": "^5.0.0",
-    "hast-util-select": "^6.0.0",
+    "hast-util-select": "^7.0.0",
     "hast-util-to-html": "^9.0.0",
     "hast-util-to-jsx-runtime": "^2.0.0",
     "hast-util-to-text": "^4.0.0",
     "hastscript": "^9.0.0",
-    "ink": "^6.0.0",
+    "ink": "^8.0.0",
     "lz-string": "^1.0.0",
     "mdxlint": "^1.0.0",
     "p-all": "^5.0.0",
     "postcss": "^8.0.0",
-    "postcss-cli": "^11.0.0",
-    "preact": "^10.0.0",
+    "postcss-cli": "^12.0.0",
+    "preact": "^11.0.0",
     "preact-render-to-string": "^6.0.0",
     "prettier": "^3.0.0",
-    "puppeteer": "^25.0.0",
+    "puppeteer": "^26.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-error-boundary": "^6.0.0",
@@ -106,7 +103,7 @@
     "remark-gfm": "^4.0.0",
     "remark-github": "^12.0.0",
     "remark-math": "^6.0.0",
-    "remark-mdx-frontmatter": "^5.0.0",
+    "remark-mdx-frontmatter": "^6.0.0",
     "remark-parse": "^11.0.0",
     "remark-preset-wooorm": "^11.0.0",
     "remark-squeeze-paragraphs": "^6.0.0",
@@ -115,7 +112,7 @@
     "remark-toc": "^9.0.0",
     "rollup": "^4.0.0",
     "type-coverage": "^2.0.0",
-    "typescript": "^5.0.0",
+    "typescript": "^6.0.0",
     "unified": "^11.0.0",
     "unist-util-mdx-define": "^1.0.0",
     "unist-util-remove-position": "^5.0.0",
@@ -123,13 +120,13 @@
     "vfile": "^6.0.0",
     "vfile-matter": "^5.0.0",
     "vfile-message": "^4.0.0",
-    "vite": "^7.0.0",
+    "vite": "^8.0.0",
     "vue": "^3.0.0",
     "webpack": "^5.0.0",
     "xast-util-feed": "^2.0.0",
     "xast-util-sitemap": "^2.0.0",
     "xast-util-to-xml": "^4.0.0",
-    "xo": "^1.0.0"
+    "xo": "^5.0.0"
   },
   "scripts": {
     "build": "tsc --build --clean && tsc --build && type-coverage",
@@ -153,9 +150,7 @@
   "postcss": {
     "plugins": {
       "autoprefixer": true,
-      "cssnano": {
-        "preset": "default"
-      }
+      "cssnano": true
     }
   },
   "prettier": {
@@ -185,69 +180,5 @@
     "detail": true,
     "ignoreCatch": true,
     "strict": true
-  },
-  "xo": [
-    {
-      "files": [
-        "**/*.{cjs,jsx,js,ts}"
-      ],
-      "prettier": true,
-      "react": true,
-      "rules": {
-        "complexity": "off",
-        "import-x/no-extraneous-dependencies": "off",
-        "import-x/order": "off",
-        "logical-assignment-operators": "off",
-        "max-depth": "off",
-        "max-lines": "off",
-        "n/no-extraneous-import": "off",
-        "prefer-destructuring": "off",
-        "promise/prefer-await-to-then": "off",
-        "promise/prefer-catch": "off",
-        "unicorn/no-this-assignment": "off",
-        "unicorn/prefer-at": "off",
-        "unicorn/prefer-spread": "off",
-        "unicorn/prefer-string-raw": "off",
-        "react-hooks/rules-of-hooks": "off",
-        "react/jsx-no-bind": "off"
-      },
-      "space": true
-    },
-    {
-      "files": [
-        "docs/_asset/editor.jsx",
-        "docs/_asset/index.js"
-      ],
-      "languageOptions": {
-        "globals": {
-          "CSS": "readonly",
-          "HTMLButtonElement": "readonly",
-          "document": "readonly",
-          "window": "readonly"
-        }
-      }
-    },
-    {
-      "files": [
-        "**/*.jsx",
-        "docs/**/*.js"
-      ],
-      "rules": {
-        "react/react-in-jsx-scope": "off"
-      }
-    },
-    {
-      "files": [
-        "**/*.ts"
-      ],
-      "rules": {
-        "@typescript-eslint/array-type": "off",
-        "@typescript-eslint/no-restricted-types": "off",
-        "@typescript-eslint/consistent-type-definitions": [
-          "error",
-          "interface"
-        ]
-      }
-    }
-  ]
+  }
 }

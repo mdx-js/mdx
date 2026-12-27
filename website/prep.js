@@ -67,7 +67,6 @@ await pAll(
 console.log('✔ %d redirects', Object.keys(redirect).length)
 
 /**
- *
  * @param {string} to
  *   Redirect to.
  * @returns {Root}
@@ -83,7 +82,7 @@ function buildRedirect(to) {
         h('head', [
           h('meta', {charSet: 'utf8'}),
           h('title', 'Redirecting…'),
-          h('link', {href: String(abs), rel: 'canonical'}),
+          h('link', {href: abs.href, rel: 'canonical'}),
           h('script', 'location = ' + JSON.stringify(abs)),
           h('meta', {content: '0;url=' + abs, httpEquiv: 'refresh'}),
           h('meta', {content: 'noindex', name: 'robots'})
@@ -91,7 +90,7 @@ function buildRedirect(to) {
         h('body', [
           h('h1', 'Redirecting…'),
           h('p', [
-            h('a', {href: String(abs)}, 'Click here if you are not redirected.')
+            h('a', {href: abs.href}, 'Click here if you are not redirected.')
           ])
         ])
       ])

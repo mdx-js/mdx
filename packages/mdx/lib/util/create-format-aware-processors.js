@@ -18,7 +18,7 @@
  *   Smart processor.
  * @param {Compatible} vfileCompatible
  *   MDX or markdown document.
- * @return {Promise<VFile>}
+ * @returns {Promise<VFile>}
  *   File.
  */
 
@@ -31,7 +31,7 @@ import {resolveFileAndOptions} from './resolve-file-and-options.js'
  *
  * @param {Readonly<CompileOptions> | null | undefined} [compileOptions]
  *   Configuration (optional).
- * @return {FormatAwareProcessors}
+ * @returns {FormatAwareProcessors}
  *   Smart processor.
  */
 export function createFormatAwareProcessors(compileOptions) {
@@ -71,7 +71,7 @@ export function createFormatAwareProcessors(compileOptions) {
    *
    * @param {Compatible} vfileCompatible
    *   MDX or markdown document.
-   * @return {{file: VFile, processor: Processor<Root, Program, Program, Program, string>}}
+   * @returns {{file: VFile, processor: Processor<Root, Program, Program, Program, string>}}
    *   File and corresponding processor.
    */
   function split(vfileCompatible) {
