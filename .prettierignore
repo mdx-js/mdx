@@ -1,5 +1,5 @@
-node_modules/
-coverage/
-public/
 *.md
 *.mdx
+coverage/
+node_modules/
+public/

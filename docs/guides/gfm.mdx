@@ -11,13 +11,13 @@ export const navSortSelf = 1
 
 This guide explores how to support GFM features such as autolink literals,
 footnotes, strikethrough, tables, and task lists. {/* more */}
-MDX supports standard markdown syntax ([CommonMark][]).
-That means [GitHub flavored markdown (GFM)][gfm] extensions are not supported by
-default.
-They can be enabled by using a remark plugin: [`remark-gfm`][remark-gfm].
+MDX supports standard markdown syntax ([CommonMark][commonmark-spec]).
+That means [GitHub flavored markdown (GFM)][github-gfm] extensions are not
+supported by default.
+They can be enabled by using a remark plugin: [`remark-gfm`][github-remark-gfm].
 That plugin, like all remark plugins, can be passed in [`remarkPlugins` in
-`ProcessorOptions`][processor-options].
-More info on plugins is available in [§ Extending MDX][extend]
+`ProcessorOptions`][mdxjs-packages-mdx-processor-options].
+More info on plugins is available in [§ Extending MDX][mdxjs-docs-extending-mdx]
 
 Say we have an MDX file like this:
 
@@ -141,12 +141,14 @@ console.log(
   ```
 </details>
 
-[commonmark]: https://spec.commonmark.org/current/
+{/* Definitions */}
 
-[extend]: /docs/extending-mdx/
+[commonmark-spec]: https://spec.commonmark.org/current/
 
-[gfm]: https://github.github.com/gfm/
+[github-gfm]: https://github.github.com/gfm/
 
-[processor-options]: /packages/mdx/#processoroptions
+[github-remark-gfm]: https://github.com/remarkjs/remark-gfm
 
-[remark-gfm]: https://github.com/remarkjs/remark-gfm
+[mdxjs-docs-extending-mdx]: /docs/extending-mdx/
+
+[mdxjs-packages-mdx-processor-options]: /packages/mdx/#processoroptions

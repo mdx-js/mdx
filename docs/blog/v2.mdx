@@ -14,7 +14,7 @@ export const info = {
 
 <Note type="info">
   **Note**: Info on how to migrate is available in our
-  [Version 2 migration guide][migrating].
+  [Version 2 migration guide][mdxjs-migrating-v2].
 </Note>
 
 # MDX 2
@@ -158,7 +158,7 @@ If you’re using our bundler integration `@mdx-js/loader` (or `@mdx-js/rollup`,
 just work: import `readme.mdx` and it’s seen as the MDX format, import
 `readme.md` and it’s seen as markdown, based on their extensions.
 
-The MDX format is described in [§ What is MDX?][what]
+The MDX format is described in [§ What is MDX?][mdxjs-docs-what-is-mdx]
 
 ## Rollup, esbuild, and other integrations
 
@@ -175,20 +175,21 @@ You can even import MDX files directly in Node.js with our new
 
 On the runtime side, we can now compile JSX away to normal JavaScript and
 no longer need framework-specific code to glue them together with MDX.
-Now any JSX runtime, whether [classic or automatic][jsx-runtime], is supported.
+Now any JSX runtime, whether [classic or automatic][react-jsx-transform], is
+supported.
 This means MDX can be used with React, Preact, Vue, Emotion, Theme UI, Ink, you
 name it, plus anything that’s yet to be invented!
 
-See [§ Getting started][getting-started] for a quick start but also in-depth
-info on how to integrate MDX with many different tools.
+See [§ Getting started][mdxjs-docs-getting-started] for a quick start but also
+in-depth info on how to integrate MDX with many different tools.
 
 ## Architectural improvements
 
 To make the syntax of the MDX format better and to allow new integrations and
 arbitrary JSX runtimes, we’ve rewritten almost everything.
-Part of that effort was [micromark][], which is another story, but it means
-we’re fully CommonMark (and optionally GFM) compliant, while also understanding
-more about MDX files.
+Part of that effort was [micromark][github-micromark], which is another story,
+but it means we’re fully CommonMark (and optionally GFM) compliant, while also
+understanding more about MDX files.
 
 Now we can throw an early error when there’s a typo and point to exactly where
 it happened, instead of a later bundler like webpack complaining about an error
@@ -203,25 +204,26 @@ This new architecture results in **25% faster** compilation, generated code
 that runs twice as fast (**100% faster**), and that the bundle size of
 `@mdx-js/mdx` is more than three times as small (**250% smaller**).
 
-See [¶ Architecture in `@mdx-js/mdx`][architecture] for more on how our compiler
-works.
-See [§ Extending MDX][extending] for several plugins that use the new tree to
-enhance MDX, how to use them and other plugins, and how to create plugins.
+See [¶ Architecture in `@mdx-js/mdx`][mdxjs-packages-mdx-architecture] for more
+on how our compiler works.
+See [§ Extending MDX][mdxjs-docs-extending-mdx] for several plugins that use the
+new tree to enhance MDX, how to use them and other plugins, and how to create
+plugins.
 
 ## TypeScript
 
-All [`@mdx-js/*` packages][packages] are now fully typed with [TypeScript][]
-through JSDoc comments.
+All [`@mdx-js/*` packages][mdxjs-packages] are now fully typed with
+[TypeScript][] through JSDoc comments.
 That means our APIs are exposed as TypeScript types but also that our projects
 are type safe internally.
 
-We’ve published [`@types/mdx`][types-mdx], a types-only package that can be used
-with any (community) integration.
+We’ve published [`@types/mdx`][github-types-mdx], a types-only package that can
+be used with any (community) integration.
 You can use it, if you’re importing MDX files, to type those imported
 components.
 
-See [¶ TypeScript in § Getting started][ts] for more on how to use configure
-TypeScript.
+See [¶ TypeScript in § Getting started][mdxjs-docs-getting-started-types] for
+more on how to use configure TypeScript.
 
 ## Docs & site
 
@@ -242,7 +244,7 @@ anyone in between.
 
 We also made a new website.
 It’s built on MDX of course, [unified][] itself, and [React Server Components
-(RSC)][rsc].
+(RSC)][react-server-components].
 While we dogfood the former two as they’re projects we maintain, and the
 latter is extremely experimental, we think compiling things ahead of time and
 betting on hybrid models, compared to completely server-side sites or completely
@@ -252,12 +254,12 @@ Our new site is heavily optimized and fast, gorgeous (subjective but hey), has
 rich metadata, and scores very well in performance and accessibility review
 tools such as Lighthouse and axe.
 
-See [§ Contribute][contribute] for more on how to help.
+See [§ Contribute][mdxjs-community-contribute] for more on how to help.
 
 ## Breaking changes
 
 When you’re ready to migrate, please see the
-[Version 2 migration guide][migrating].
+[Version 2 migration guide][mdxjs-migrating-v2].
 
 ## Thanks
 
@@ -321,30 +323,32 @@ Emmie Päivärinta ([**@emmiep**](https://github.com/emmiep)),
 Eugene Ghanizadeh ([**@loreanvictor**](https://github.com/loreanvictor)),
 and anyone we may have forgotten.
 
-[architecture]: /packages/mdx/#architecture
+{/* Definitions */}
 
-[contribute]: /community/contribute/
+[github-micromark]: https://github.com/micromark/micromark
 
-[extending]: /docs/extending-mdx/
+[github-types-mdx]: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/mdx
 
-[getting-started]: /docs/getting-started/
+[mdxjs-community-contribute]: /community/contribute/
 
-[jsx-runtime]: https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html
+[mdxjs-docs-extending-mdx]: /docs/extending-mdx/
 
-[micromark]: https://github.com/micromark/micromark
+[mdxjs-docs-getting-started]: /docs/getting-started/
 
-[migrating]: /migrating/v2/
+[mdxjs-docs-getting-started-types]: /docs/getting-started/#types
 
-[packages]: /packages/
+[mdxjs-docs-what-is-mdx]: /docs/what-is-mdx/
 
-[rsc]: https://reactjs.org/blog/2020/12/21/data-fetching-with-react-server-components.html
+[mdxjs-migrating-v2]: /migrating/v2/
 
-[ts]: /docs/getting-started/#types
+[mdxjs-packages]: /packages/
 
-[types-mdx]: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/mdx
+[mdxjs-packages-mdx-architecture]: /packages/mdx/#architecture
+
+[react-jsx-transform]: https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html
+
+[react-server-components]: https://reactjs.org/blog/2020/12/21/data-fetching-with-react-server-components.html
 
 [typescript]: https://www.typescriptlang.org
 
 [unified]: https://unifiedjs.com
-
-[what]: /docs/what-is-mdx/

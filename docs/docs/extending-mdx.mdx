@@ -13,8 +13,10 @@ export const navSortSelf = 4
 
 This article explains how to extend MDX content—specifically, how to *transform*
 content with plugins. {/* more */}
-See [§ Using MDX][use] for how to pass components, props, and the layout.
-See [§ Getting started][start] for how to integrate MDX into your project.
+See [§ Using MDX][mdxjs-docs-using-mdx] for how to pass components, props, and
+the layout.
+See [§ Getting started][mdxjs-docs-getting-started] for how to integrate MDX
+into your project.
 
 ## Contents
 
@@ -29,17 +31,19 @@ See [§ Getting started][start] for how to integrate MDX into your project.
 There are three extension points when using `@mdx-js/mdx` or one of its
 integrations:
 
-* Options passed to the compiler (see [¶ API in `@mdx-js/mdx`][api])
+* Options passed to the compiler (see [¶ API in
+  `@mdx-js/mdx`][mdxjs-packages-mdx-api])
 * Plugins that hook into several stages of compilation (see [remark
-  plugins][remark-plugins], [rehype plugins][rehype-plugins], and
-  [recma plugins][recma-plugins])
-* Components passed, defined, or imported at runtime (see [§ Using MDX][use])
+  plugins][github-remark-plugins], [rehype plugins][github-rehype-plugins], and
+  [recma plugins][github-recma-plugins])
+* Components passed, defined, or imported at runtime (see [§ Using
+  MDX][mdxjs-docs-using-mdx])
 
 Most of the time, these components and plugins are not coupled to MDX.
 For example, if you’re using React, then you can use
-[`<ReactConfetti />`][react-confetti] with MDX.
-Or, you can use the plugin [`remark-gfm`][remark-gfm] to turn on GFM features in
-MDX.
+[`<ReactConfetti />`][github-react-confetti] with MDX.
+Or, you can use the plugin [`remark-gfm`][github-remark-gfm] to turn on GFM
+features in MDX.
 Sometimes, we need specific components or specific plugins to work with MDX.
 We’re compiling those here on this page.
 
@@ -83,7 +87,7 @@ We’re compiling those here on this page.
 * [`remark-mdx-remove-expressions`](https://github.com/ipikuka/remark-mdx-remove-expressions)
   — remove MDX expressions within curlybraces {} in MDX content
 
-See also the [list of remark plugins][remark-plugins].
+See also the [list of remark plugins][github-remark-plugins].
 
 #### MDX-specific rehype plugins
 
@@ -96,7 +100,7 @@ See also the [list of remark plugins][remark-plugins].
 * [`rehype-mdx-toc`](https://github.com/boning-w/rehype-mdx-toc)
   — export the table of contents data into MDX module
 
-See also the [list of rehype plugins][rehype-plugins].
+See also the [list of rehype plugins][github-rehype-plugins].
 
 #### MDX-specific recma plugins
 
@@ -118,7 +122,7 @@ See also the [list of rehype plugins][rehype-plugins].
 * [`recma-module-to-function`](https://github.com/remcohaszing/recma-module-to-function)
   — convert a module into a function body
 
-See also the [list of recma plugins][recma-plugins].
+See also the [list of recma plugins][github-recma-plugins].
 
 {/*
   * Please use alpha sorting on **package** name!
@@ -141,7 +145,7 @@ Where to pass plugins is encoded in their name:
 remark plugins go in `remarkPlugins`,
 rehype plugins go in `rehypePlugins`,
 and recma plugins go in `recmaPlugins` of
-[`ProcessorOptions`][processor-options].
+[`ProcessorOptions`][mdxjs-packages-mdx-processor-options].
 Those fields expect lists of plugins and/or of `[plugin, options]`:
 
 ```tsx twoslash
@@ -181,36 +185,39 @@ await compile(file, {
 Creating a plugin for MDX is mostly the same as creating a plugin for remark,
 rehype, or recma.
 There are several guides and recipes on that in [§ Learn on
-`unifiedjs.com`][learn].
+`unifiedjs.com`][unified-learn].
 
 For the MDX specific parts of plugins, it’s recommended to read
-[¶ Architecture][architecture] to learn how `@mdx-js/mdx` works.
+[¶ Architecture][mdxjs-packages-mdx-architecture] to learn how `@mdx-js/mdx`
+works.
 For info on the node types that represent MDX specific features, see
-[¶ Syntax tree in `remark-mdx`][syntax-tree] and use our interactive
-[§ Playground][playground].
+[¶ Syntax tree in `remark-mdx`][mdxjs-packages-remark-mdx-syntax-tree] and use
+our interactive [§ Playground][mdxjs-playground].
 
-[api]: /packages/mdx/#api
+{/* Definitions */}
 
-[architecture]: /packages/mdx/#architecture
+[github-react-confetti]: https://github.com/alampros/react-confetti
 
-[learn]: https://unifiedjs.com/learn/
+[github-recma-plugins]: https://github.com/mdx-js/recma/blob/main/doc/plugins.md#list-of-plugins
 
-[playground]: /playground/
+[github-rehype-plugins]: https://github.com/rehypejs/rehype/blob/main/doc/plugins.md#list-of-plugins
 
-[processor-options]: /packages/mdx/#processoroptions
+[github-remark-gfm]: https://github.com/remarkjs/remark-gfm
 
-[react-confetti]: https://github.com/alampros/react-confetti
+[github-remark-plugins]: https://github.com/remarkjs/remark/blob/main/doc/plugins.md#list-of-plugins
 
-[recma-plugins]: https://github.com/mdx-js/recma/blob/main/doc/plugins.md#list-of-plugins
+[mdxjs-docs-getting-started]: /docs/getting-started/
 
-[rehype-plugins]: https://github.com/rehypejs/rehype/blob/main/doc/plugins.md#list-of-plugins
+[mdxjs-docs-using-mdx]: /docs/using-mdx/
 
-[remark-gfm]: https://github.com/remarkjs/remark-gfm
+[mdxjs-packages-mdx-api]: /packages/mdx/#api
 
-[remark-plugins]: https://github.com/remarkjs/remark/blob/main/doc/plugins.md#list-of-plugins
+[mdxjs-packages-mdx-architecture]: /packages/mdx/#architecture
 
-[start]: /docs/getting-started/
+[mdxjs-packages-mdx-processor-options]: /packages/mdx/#processoroptions
 
-[syntax-tree]: /packages/remark-mdx/#syntax-tree
+[mdxjs-packages-remark-mdx-syntax-tree]: /packages/remark-mdx/#syntax-tree
 
-[use]: /docs/using-mdx/
+[mdxjs-playground]: /playground/
+
+[unified-learn]: https://unifiedjs.com/learn/

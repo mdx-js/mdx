@@ -62,6 +62,6 @@ export const redirect = {
   '/plugins/index.html': '/docs/extending-mdx/#using-plugins',
   '/projects/index.html': '/community/projects/',
   '/support/index.html': '/community/support/',
-  '/syntax/index.html': '/docs/getting-started/#syntax',
+  '/syntax/index.html': '/docs/what-is-mdx/#mdx-syntax',
   '/vue/index.html': '/docs/getting-started/#vue'
 }

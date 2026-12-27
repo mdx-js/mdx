@@ -1,13 +1,10 @@
 # `@mdx-js/node-loader`
 
-[![Build][build-badge]][build]
-[![Coverage][coverage-badge]][coverage]
-[![Downloads][downloads-badge]][downloads]
-[![Sponsors][sponsors-badge]][collective]
-[![Backers][backers-badge]][collective]
-[![Chat][chat-badge]][chat]
+[![Build][badge-build-image]][badge-build-url]
+[![Coverage][badge-coverage-image]][badge-coverage-url]
+[![Downloads][badge-downloads-image]][badge-downloads-url]
 
-Node.js hooks (also knows as loaders) for MDX.
+Node.js hooks (also known as loaders) for MDX.
 
 <!-- more -->
 
@@ -18,10 +15,10 @@ Node.js hooks (also knows as loaders) for MDX.
 * [Install](#install)
 * [Use](#use)
 * [API](#api)
-  * [`createLoader(options?)`](#createloaderoptions)
-  * [`load`](#load)
   * [`Options`](#options)
-* [Types](#types)
+  * [`createLoader(options?)`](#createloaderoptions)
+  * [`initialize`](#initialize)
+  * [`load`](#load)
 * [Compatibility](#compatibility)
 * [Security](#security)
 * [Contribute](#contribute)
@@ -30,7 +27,9 @@ Node.js hooks (also knows as loaders) for MDX.
 ## What is this?
 
 This package contains Node.js hooks to add support for importing MDX files.
-Node *Customization Hooks* are currently a release candidate.
+It uses asynchronous customization hooks (see
+[`module.register`][nodejs-register]),
+which Node.js 26 deprecates but still supports.
 
 ## When should I use this?
 
@@ -39,12 +38,14 @@ from the file system.
 
 If you’re using a bundler (webpack, Rollup, esbuild), or a site builder
 (Next.js) or build system (Vite) which comes with a bundler, you can instead
-another integration: see [§ Integrations][integrations].
+use another integration: see [§
+Integrations][mdxjs-docs-getting-started-integrations].
 
 ## Install
 
-This package is [ESM only][esm].
-In Node.js (version 16+), install with [npm][]:
+This package is [ESM only][github-gist-esm].
+In Node.js (version 16+),
+install with [npm][npmjs-install]:
 
 ```sh
 npm install @mdx-js/node-loader
@@ -72,10 +73,18 @@ import Content from './example.mdx'
 console.log(renderToStaticMarkup(React.createElement(Content)))
 ```
 
+…and a module `register.js` to register our hooks:
+
+```tsx
+import {register} from 'node:module'
+
+register('@mdx-js/node-loader', import.meta.url)
+```
+
 …then running with:
 
 ```sh
-node --loader=@mdx-js/node-loader example.js
+node --import ./register.js example.js
 ```
 
 …yields:
@@ -84,36 +93,51 @@ node --loader=@mdx-js/node-loader example.js
 <h1>Hello, World!</h1>
 ```
 
-> **Note**: if you use Node 18 and lower, then you can ignore the following
-> warning:
+To pass options,
+use the `data` field:
+
+```tsx
+import {register} from 'node:module'
+
+register('@mdx-js/node-loader', import.meta.url, {
+  data: {/* jsxImportSource: …, otherOptions… */}
+})
+```
+
+> 👉 **Note**: in Node.js 26 and higher,
+> you get the following warning,
+> which you can ignore:
 >
 > ```text
-> (node:20718) ExperimentalWarning: Custom ESM Loaders is an experimental feature and might change at any > time
-> (Use `node --trace-warnings ...` to show where the warning was created)
+> (node:95170) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
 > ```
 
-> **Note**: if you use Node 20 and higher, then you get the following warning:
->
-> ```text
-> (node:20908) ExperimentalWarning: `--experimental-loader` may be removed in the future; instead use > `register()`:
-> --import 'data:text/javascript,import { register } from "node:module"; import { pathToFileURL } from > "node:url"; register("%40mdx-js/node-loader", pathToFileURL("./"));'
-> ```
->
-> You can solve that by adding a `register.js` file:
->
-> ```tsx
-> import {register} from 'node:module'
->
-> register('@mdx-js/node-loader', import.meta.url)
-> ```
->
-> …and running `node --import ./register.js example.js` instead.
+> 👉 **Note**: `register` was added in Node.js 18.19 and 20.6.
+> In older versions,
+> use `node --loader=@mdx-js/node-loader example.js` instead.
 
 ## API
 
-This package export the identifiers [`createLoader`][api-create-loader] and
+This package exports the identifiers
+[`createLoader`][api-create-loader],
+[`initialize`][api-initialize], and
 [`load`][api-load].
 There is no default export.
+It exports the additional [TypeScript][] type
+[`Options`][api-options].
+
+See [§ Types][mdxjs-docs-getting-started-types] on our website for information
+on types.
+
+### `Options`
+
+Configuration (TypeScript type).
+
+Options are the same as [`CompileOptions` from
+`@mdx-js/mdx`][mdxjs-packages-mdx-compile-options] with the exception that the
+`development` option is supported based on whether you run Node with
+`--conditions development`.
+You cannot pass it manually.
 
 ### `createLoader(options?)`
 
@@ -126,106 +150,100 @@ Create Node.js hooks to handle markdown and MDX.
 
 ###### Returns
 
-Node.js hooks ([`{load}`][api-load]).
+Node.js hooks
+([`initialize`][api-initialize] and [`load`][api-load]).
+
+### `initialize`
+
+Pass options to the loader.
+
+Node.js calls this with the `data` given to
+[`module.register`][nodejs-register],
+which must be [`Options`][api-options] (optional).
 
 ### `load`
 
 Load `file:` URLs to MD(X) files.
 
-See [`load` in Node.js docs][node-load] for more info.
-
-### `Options`
-
-Configuration (TypeScript type).
-
-Options are the same as [`CompileOptions` from `@mdx-js/mdx`][compile-options]
-exception that the `development` option is supported based on whether you
-run Node with `--conditions development`.
-You cannot pass it manually.
-
-## Types
-
-This package is fully typed with [TypeScript][].
-It exports the additional type [`Options`][api-options].
-See [§ Types][types] on our website for information.
+See [`load` in the Node.js docs][nodejs-load] for more info.
 
 ## Compatibility
 
 Projects maintained by the unified collective are compatible with maintained
 versions of Node.js.
 
-When we cut a new major release, we drop support for unmaintained versions of
-Node.
-This means we try to keep the current release line, `@mdx-js/node-loader@^3`,
+When we cut a new major release,
+we drop support for unmaintained versions of Node.
+This means we try to keep the current release line,
+`@mdx-js/node-loader@3`,
 compatible with Node.js 16.
 
 ## Security
 
-See [§ Security][security] on our website for information.
+See [§ Security][mdxjs-docs-getting-started-security] on our website for
+information.
 
 ## Contribute
 
-See [§ Contribute][contribute] on our website for ways to get started.
-See [§ Support][support] for ways to get help.
+See [§ Contribute][mdxjs-community-contribute] on our website for ways to get
+started.
+See [§ Support][mdxjs-community-support] for ways to get help.
 
-This project has a [code of conduct][coc].
-By interacting with this repository, organization, or community you agree to
-abide by its terms.
+This project has a [code of conduct][health-coc].
+By interacting with this repository,
+organization,
+or community you agree to abide by its terms.
 
 ## License
 
-[MIT][] © [Titus Wormer][author]
+[MIT][file-license] © [Titus Wormer][wooorm]
+
+<!-- Definitions -->
 
 [api-create-loader]: #createloaderoptions
+
+[api-initialize]: #initialize
 
 [api-load]: #load
 
 [api-options]: #options
 
-[author]: https://wooorm.com
+[badge-build-image]: https://github.com/mdx-js/mdx/workflows/main/badge.svg
 
-[backers-badge]: https://opencollective.com/unified/backers/badge.svg
+[badge-build-url]: https://github.com/mdx-js/mdx/actions
 
-[build]: https://github.com/mdx-js/mdx/actions
+[badge-coverage-image]: https://img.shields.io/codecov/c/github/mdx-js/mdx.svg
 
-[build-badge]: https://github.com/mdx-js/mdx/workflows/main/badge.svg
+[badge-coverage-url]: https://codecov.io/github/mdx-js/mdx
 
-[chat]: https://github.com/mdx-js/mdx/discussions
+[badge-downloads-image]: https://img.shields.io/npm/dm/@mdx-js/node-loader.svg
 
-[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
+[badge-downloads-url]: https://www.npmjs.com/package/@mdx-js/node-loader
 
-[coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
+[file-license]: https://github.com/mdx-js/mdx/blob/main/packages/node-loader/license
 
-[collective]: https://opencollective.com/unified
+[github-gist-esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
-[compile-options]: https://mdxjs.com/packages/mdx/#compileoptions
+[health-coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
 
-[contribute]: https://mdxjs.com/community/contribute/
+[mdxjs-community-contribute]: https://mdxjs.com/community/contribute/
 
-[coverage]: https://codecov.io/github/mdx-js/mdx
+[mdxjs-community-support]: https://mdxjs.com/community/support/
 
-[coverage-badge]: https://img.shields.io/codecov/c/github/mdx-js/mdx/main.svg
+[mdxjs-docs-getting-started-integrations]: https://mdxjs.com/docs/getting-started/#integrations
 
-[downloads]: https://www.npmjs.com/package/@mdx-js/node-loader
+[mdxjs-docs-getting-started-security]: https://mdxjs.com/docs/getting-started/#security
 
-[downloads-badge]: https://img.shields.io/npm/dm/@mdx-js/node-loader.svg
+[mdxjs-docs-getting-started-types]: https://mdxjs.com/docs/getting-started/#types
 
-[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
+[mdxjs-packages-mdx-compile-options]: https://mdxjs.com/packages/mdx/#compileoptions
 
-[integrations]: https://mdxjs.com/getting-started/#integrations
+[nodejs-load]: https://nodejs.org/api/module.html#loadurl-context-nextload
 
-[mit]: https://github.com/mdx-js/mdx/blob/main/packages/node-loader/license
+[nodejs-register]: https://nodejs.org/api/module.html#moduleregisterspecifier-parenturl-options
 
-[node-load]: https://nodejs.org/api/module.html#loadurl-context-nextload
-
-[npm]: https://docs.npmjs.com/cli/install
-
-[security]: https://mdxjs.com/getting-started/#security
-
-[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
-
-[support]: https://mdxjs.com/community/support/
-
-[types]: https://mdxjs.com/getting-started/#types
+[npmjs-install]: https://docs.npmjs.com/cli/install
 
 [typescript]: https://www.typescriptlang.org
+
+[wooorm]: https://wooorm.com

@@ -9,7 +9,7 @@ export const info = {
 
 <Note type="info">
   **Note**: Info on how to migrate is available in our
-  [Version 3 migration guide][migrating].
+  [Version 3 migration guide][mdxjs-migrating-v3].
 </Note>
 
 # MDX 3
@@ -41,8 +41,8 @@ You can update all plugins now.
 If you ran into problems before, it should work now.
 
 We also removed some infrequently used deprecated APIs.
-You’re likely fine but gloss over the [v3 migration guide][migrating] if you
-get errors.
+You’re likely fine but gloss over the [v3 migration guide][mdxjs-migrating-v3]
+if you get errors.
 
 Important to note when you use your lesser-known but powerful `evaluate`, `run`,
 or `outputFormat: 'function-body'` APIs, please pass the `baseUrl` option.
@@ -95,13 +95,13 @@ Acorn, used internally, is now instructed to use ES2024.
 I refactored all the docs.
 Updating every use example where needed.
 I also wrote a guide on how to inject components from anywhere:
-[§ Injecting components][injecting-components].
+[§ Injecting components][mdxjs-guides-injecting-components].
 
 The site is a lot faster.
-There’s a nice improved playground too: [try it out! »][playground].
+There’s a nice improved playground too: [try it out! »][mdxjs-playground].
 We also have proper syntax highlighting here, thanks to
-[`wooorm/markdown-tm-language`][markdown-tm-language]
-and [`wooorm/starry-night`][starry-night].
+[`wooorm/markdown-tm-language`][github-markdown-tm-language]
+and [`wooorm/starry-night`][github-starry-night].
 
 The generated JS code is a little cleaner (the JSX pragma comment is removed
 and objects are sorted where needed), it also uses spreads instead of
@@ -123,12 +123,14 @@ Víctor Fernández ([**@victor23k**](https://github.com/victor23k)),
 Titus Wormer ([**@wooorm**](https://github.com/wooorm)),
 and anyone we may have forgotten.
 
-[injecting-components]: /guides/injecting-components/
+{/* Definitions */}
 
-[markdown-tm-language]: https://github.com/wooorm/markdown-tm-language
+[github-markdown-tm-language]: https://github.com/wooorm/markdown-tm-language
 
-[migrating]: /migrating/v3/
+[github-starry-night]: https://github.com/wooorm/starry-night
 
-[playground]: /playground/
+[mdxjs-guides-injecting-components]: /guides/injecting-components/
 
-[starry-night]: https://github.com/wooorm/starry-night
+[mdxjs-migrating-v3]: /migrating/v3/
+
+[mdxjs-playground]: /playground/

@@ -12,7 +12,7 @@ export const navSortSelf = 7
 This guide shows how to inject arbitrary components into MDX when it
 runs. {/* more */}
 It shows how the underlying features used by our providers (`@mdx-js/react`,
-`@mdx-js/preact`) and the [`mdx-components.tsx`][next-mdx-components] file
+`@mdx-js/preact`) and the [`mdx-components.tsx`][nextjs-mdx] file
 supported by Next.js work,
 and how you can take advantage of that functionality yourself.
 
@@ -132,4 +132,6 @@ such as with `import.meta.resolve('./mdx-components.js')`:
 
 Now our locally defined components will be used in all MDX files!
 
-[next-mdx-components]: https://nextjs.org/docs/pages/building-your-application/configuring/mdx
+{/* Definitions */}
+
+[nextjs-mdx]: https://nextjs.org/docs/pages/building-your-application/configuring/mdx

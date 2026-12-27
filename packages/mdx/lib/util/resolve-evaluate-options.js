@@ -8,6 +8,11 @@
  * @typedef {EvaluateProcessorOptions & RunOptions} EvaluateOptions
  *   Configuration for `evaluate`.
  *
+ *   `EvaluateOptions` is the same as `CompileOptions`, except that the options
+ *   `baseUrl`, `jsx`, `jsxImportSource`, `jsxRuntime`, `outputFormat`,
+ *   `pragma`, `pragmaFrag`, `pragmaImportSource`, and `providerImportSource`
+ *   are not allowed, and that `RunOptions` are also used.
+ *
  * @typedef {Omit<CompileOptions, 'baseUrl' | 'jsx' | 'jsxImportSource' | 'jsxRuntime' | 'outputFormat' | 'pragma' | 'pragmaFrag' | 'pragmaImportSource' | 'providerImportSource'> } EvaluateProcessorOptions
  *   Compile configuration without JSX options for evaluation.
  *
@@ -30,13 +35,15 @@
  * @property {Fragment} Fragment
  *   Symbol to use for fragments (**required**).
  * @property {Jsx | null | undefined} [jsx]
- *   Function to generate an element with static children in production mode.
+ *   Function to generate an element with dynamic children in production mode
+ *   (optional).
  * @property {JsxDev | null | undefined} [jsxDEV]
- *   Function to generate an element in development mode.
+ *   Function to generate an element in development mode (optional).
  * @property {Jsx | null | undefined} [jsxs]
- *   Function to generate an element with dynamic children in production mode.
+ *   Function to generate an element with static children in production mode
+ *   (optional).
  * @property {UseMdxComponents | null | undefined} [useMDXComponents]
- *   Function to get components from context.
+ *   Function to get components from context (optional).
  *
  * @callback UseMdxComponents
  *   Get components from context.

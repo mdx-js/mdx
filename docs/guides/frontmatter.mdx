@@ -10,7 +10,7 @@ export const navSortSelf = 2
 # Frontmatter
 
 This guide explores how to support YAML frontmatter in MDX. {/* more */}
-MDX supports standard markdown syntax ([CommonMark][]).
+MDX supports standard markdown syntax ([CommonMark][commonmark-spec]).
 That means frontmatter is not supported by default.
 
 MDX comes with a powerful and dynamic alternative to frontmatter, namely ESM
@@ -69,7 +69,7 @@ console.log(file.data.matter)
 
 Our compiler, `@mdx-js/mdx`, doesn’t understand YAML frontmatter by default but
 it can be enabled by using a remark plugin,
-[`remark-frontmatter`][remark-frontmatter]:
+[`remark-frontmatter`][github-remark-frontmatter]:
 
 ```js twoslash path="example.js"
 // @filename: example.js
@@ -101,18 +101,20 @@ title: Hi, World!
 ```
 
 That’s exactly what the remark plugin
-[`remark-mdx-frontmatter`][remark-mdx-frontmatter] does.
+[`remark-mdx-frontmatter`][github-remark-mdx-frontmatter] does.
 
 That plugin, like all remark plugins, can be passed as
-[`remarkPlugins` in `ProcessorOptions`][processor-options].
-More info on plugins is available in [§ Extending MDX][extend]
+[`remarkPlugins` in `ProcessorOptions`][mdxjs-packages-mdx-processor-options].
+More info on plugins is available in [§ Extending MDX][mdxjs-docs-extending-mdx]
 
-[commonmark]: https://spec.commonmark.org/current/
+{/* Definitions */}
 
-[extend]: /docs/extending-mdx/
+[commonmark-spec]: https://spec.commonmark.org/current/
 
-[processor-options]: /packages/mdx/#processoroptions
+[github-remark-frontmatter]: https://github.com/remarkjs/remark-frontmatter
 
-[remark-frontmatter]: https://github.com/remarkjs/remark-frontmatter
+[github-remark-mdx-frontmatter]: https://github.com/remcohaszing/remark-mdx-frontmatter
 
-[remark-mdx-frontmatter]: https://github.com/remcohaszing/remark-mdx-frontmatter
+[mdxjs-docs-extending-mdx]: /docs/extending-mdx/
+
+[mdxjs-packages-mdx-processor-options]: /packages/mdx/#processoroptions

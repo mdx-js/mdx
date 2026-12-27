@@ -1,12 +1,9 @@
 # `@mdx-js/mdx`
 
-[![Build][build-badge]][build]
-[![Coverage][coverage-badge]][coverage]
-[![Downloads][downloads-badge]][downloads]
-[![Size][size-badge]][size]
-[![Sponsors][sponsors-badge]][collective]
-[![Backers][backers-badge]][collective]
-[![Chat][chat-badge]][chat]
+[![Build][badge-build-image]][badge-build-url]
+[![Coverage][badge-coverage-image]][badge-coverage-url]
+[![Downloads][badge-downloads-image]][badge-downloads-url]
+[![Size][badge-size-image]][badge-size-url]
 
 MDX compiler.
 
@@ -19,14 +16,6 @@ MDX compiler.
 * [Install](#install)
 * [Use](#use)
 * [API](#api)
-  * [`compile(file, options?)`](#compilefile-options)
-  * [`compileSync(file, options?)`](#compilesyncfile-options)
-  * [`createProcessor(options?)`](#createprocessoroptions)
-  * [`evaluate(file, options)`](#evaluatefile-options)
-  * [`evaluateSync(file, options)`](#evaluatesyncfile-options)
-  * [`nodeTypes`](#nodetypes)
-  * [`run(code, options)`](#runcode-options)
-  * [`runSync(code, options)`](#runsynccode-options)
   * [`CompileOptions`](#compileoptions)
   * [`EvaluateOptions`](#evaluateoptions)
   * [`Fragment`](#fragment)
@@ -35,7 +24,14 @@ MDX compiler.
   * [`ProcessorOptions`](#processoroptions)
   * [`RunOptions`](#runoptions)
   * [`UseMdxComponents`](#usemdxcomponents)
-* [Types](#types)
+  * [`compile(file, options?)`](#compilefile-options)
+  * [`compileSync(file, options?)`](#compilesyncfile-options)
+  * [`createProcessor(options?)`](#createprocessoroptions)
+  * [`evaluate(file, options)`](#evaluatefile-options)
+  * [`evaluateSync(file, options)`](#evaluatesyncfile-options)
+  * [`nodeTypes`](#nodetypes)
+  * [`run(code, options)`](#runcode-options)
+  * [`runSync(code, options)`](#runsynccode-options)
 * [Architecture](#architecture)
 * [Compatibility](#compatibility)
 * [Security](#security)
@@ -53,21 +49,16 @@ This is the core compiler for turning MDX into JavaScript which gives you the
 most control.
 If you’re using a bundler (Rollup, esbuild, webpack), a site builder (Next.js),
 or build system (Vite) which comes with a bundler, you’re better off using an
-integration: see [§ Integrations][integrations].
+integration: see [§ Integrations][mdxjs-docs-getting-started-integrations].
 
 ## Install
 
-This package is [ESM only][esm].
-In Node.js (version 16+), install with [npm][]:
+This package is [ESM only][github-gist-esm].
+In Node.js (version 16+),
+install with [npm][npmjs-install]:
 
 ```sh
 npm install @mdx-js/mdx
-```
-
-In Deno with [`esm.sh`][esmsh]:
-
-```tsx
-import {compile} from 'https://esm.sh/@mdx-js/mdx@3'
 ```
 
 In browsers with [`esm.sh`][esmsh]:
@@ -123,11 +114,12 @@ export default function MDXContent(props = {}) {
 }
 ```
 
-See [§ Using MDX][using-mdx] for more on how MDX work and how to use the result.
+See [§ Using MDX][mdxjs-docs-using-mdx] for more on how MDX works and how to use
+the result.
 
 ## API
 
-This package exports the following identifiers:
+This package exports the identifiers
 [`compile`][api-compile],
 [`compileSync`][api-compile-sync],
 [`createProcessor`][api-create-processor],
@@ -137,243 +129,26 @@ This package exports the following identifiers:
 [`run`][api-run], and
 [`runSync`][api-run-sync].
 There is no default export.
-
-### `compile(file, options?)`
-
-Compile MDX to JS.
-
-###### Parameters
-
-* `file` ([`Compatible` from `vfile`][vfile-compatible])
-  — MDX document to parse
-* `options` ([`CompileOptions`][api-compile-options], optional)
-  — compile configuration
-
-###### Returns
-
-Promise to compiled file ([`Promise<VFile>`][vfile]).
-
-###### Examples
-
-The input value for `file` can be many different things.
-You can pass a `string`, `Uint8Array` in UTF-8, [`VFile`][vfile], or anything
-that can be given to `new VFile`.
-
-```tsx
-import {compile} from '@mdx-js/mdx'
-import {VFile} from 'vfile'
-
-await compile(':)')
-await compile(Buffer.from(':-)'))
-await compile({path: 'path/to/file.mdx', value: '🥳'})
-await compile(new VFile({path: 'path/to/file.mdx', value: '🤭'}))
-```
-
-The output `VFile` can be used to access more than the generated code:
-
-```tsx
-import {compile} from '@mdx-js/mdx'
-import remarkPresetLintConsistent from 'remark-preset-lint-consistent' // Lint rules to check for consistent markdown.
-import {reporter} from 'vfile-reporter'
-
-const file = await compile('*like this* or _like this_?', {remarkPlugins: [remarkPresetLintConsistent]})
-
-console.error(reporter(file))
-```
-
-Yields:
-
-```text
-  1:16-1:27  warning  Emphasis should use `*` as a marker  emphasis-marker  remark-lint
-
-⚠ 1 warning
-```
-
-### `compileSync(file, options?)`
-
-Synchronously compile MDX to JS.
-
-When possible please use the async [`compile`][api-compile].
-
-###### Parameters
-
-* `file` ([`Compatible` from `vfile`][vfile-compatible])
-  — MDX document to parse
-* `options` ([`CompileOptions`][api-compile-options], optional)
-  — compile configuration
-
-###### Returns
-
-Compiled file ([`VFile`][vfile]).
-
-### `createProcessor(options?)`
-
-Create a processor to compile markdown or MDX to JavaScript.
-
-> **Note**: `format: 'detect'` is not allowed in `ProcessorOptions`.
-
-###### Parameters
-
-* `options` ([`ProcessorOptions`][api-processor-options], optional)
-  — process configuration
-
-###### Returns
-
-Processor ([`Processor` from `unified`][unified-processor]).
-
-### `evaluate(file, options)`
-
-[Compile][api-compile] and [run][api-run] MDX.
-
-When you trust your content, `evaluate` can work.
-When possible, use [`compile`][api-compile], write to a file, and then run with
-Node or use one of the [§ Integrations][integrations].
-
-> ☢️ **Danger**: it’s called **evaluate** because it `eval`s JavaScript.
-
-###### Parameters
-
-* `file` ([`Compatible` from `vfile`][vfile-compatible])
-  — MDX document to parse
-* `options` ([`EvaluateOptions`][api-evaluate-options], **required**)
-  — configuration
-
-###### Returns
-
-Promise to a module ([`Promise<MDXModule>` from
-`mdx/types.js`][mdx-types-module]).
-
-The result is an object with a `default` field set to the component;
-anything else that was exported is available too.
-For example, assuming the contents of `example.mdx` from [§ Use][use] was in
-`file`, then:
-
-```tsx
-import {evaluate} from '@mdx-js/mdx'
-import * as runtime from 'react/jsx-runtime'
-
-console.log(await evaluate(file, runtime))
-```
-
-…yields:
-
-```tsx
-{Thing: [Function: Thing], default: [Function: MDXContent]}
-```
-
-###### Notes
-
-Compiling (and running) MDX takes time.
-
-If you are live-rendering a string of MDX that often changes using a virtual DOM
-based framework (such as React), one performance improvement is to call the
-`MDXContent` component yourself.
-The reason is that the `evaluate` creates a new function each time, which cannot
-be diffed:
-
-```diff
- const {default: MDXContent} = await evaluate('…')
-
--<MDXContent {...props} />
-+MDXContent(props)
-```
-
-### `evaluateSync(file, options)`
-
-Compile and run MDX, synchronously.
-
-When possible please use the async [`evaluate`][api-evaluate].
-
-> ☢️ **Danger**: it’s called **evaluate** because it `eval`s JavaScript.
-
-###### Parameters
-
-* `file` ([`Compatible` from `vfile`][vfile-compatible])
-  — MDX document to parse
-* `options` ([`EvaluateOptions`][api-evaluate-options], **required**)
-  — configuration
-
-###### Returns
-
-Module ([`MDXModule` from `mdx/types.js`][mdx-types-module]).
-
-### `nodeTypes`
-
-List of node types made by `mdast-util-mdx`, which have to be passed
-through untouched from the mdast tree to the hast tree (`Array<string>`).
-
-### `run(code, options)`
-
-Run code compiled with `outputFormat: 'function-body'`.
-
-> ☢️ **Danger**: this `eval`s JavaScript.
-
-###### Parameters
-
-* `code` ([`VFile`][vfile] or `string`)
-  — JavaScript function body to run
-* `options` ([`RunOptions`][api-run-options], **required**)
-  — configuration
-
-###### Returns
-
-Promise to a module ([`Promise<MDXModule>` from
-`mdx/types.js`][mdx-types-module]);
-the result is an object with a `default` field set to the component;
-anything else that was exported is available too.
-
-###### Example
-
-On the server:
-
-```tsx
-import {compile} from '@mdx-js/mdx'
-
-const code = String(await compile('# hi', {outputFormat: 'function-body'}))
-// To do: send `code` to the client somehow.
-```
-
-On the client:
-
-```tsx
-import {run} from '@mdx-js/mdx'
-import * as runtime from 'react/jsx-runtime'
-
-const code = '' // To do: get `code` from server somehow.
-
-const {default: Content} = await run(code, {...runtime, baseUrl: import.meta.url})
-
-console.log(Content)
-```
-
-…yields:
-
-```tsx
-[Function: MDXContent]
-```
-
-### `runSync(code, options)`
-
-Run code, synchronously.
-
-When possible please use the async [`run`][api-run].
-
-> ☢️ **Danger**: this `eval`s JavaScript.
-
-###### Parameters
-
-* `code` ([`VFile`][vfile] or `string`)
-  — JavaScript function body to run
-* `options` ([`RunOptions`][api-run-options], **required**)
-  — configuration
-
-###### Returns
-
-Module ([`MDXModule` from `mdx/types.js`][mdx-types-module]).
+It exports the additional [TypeScript][] types
+[`CompileOptions`][api-compile-options],
+[`EvaluateOptions`][api-evaluate-options],
+[`Fragment`][api-fragment],
+[`Jsx`][api-jsx],
+[`JsxDev`][api-jsx-dev],
+[`ProcessorOptions`][api-processor-options],
+[`RunOptions`][api-run-options], and
+[`UseMdxComponents`][api-use-mdx-components].
+
+For types of evaluated MDX to work,
+make sure the TypeScript `JSX` namespace is typed.
+This is done by installing and using the types of your framework,
+such as [`@types/react`][github-types-react],
+then augmenting the `mdx/types.js` module.
+See [§ Types][mdxjs-docs-getting-started-types] on our website for information.
 
 ### `CompileOptions`
 
-Configuration for `compile` (TypeScript type).
+Configuration for [`compile`][api-compile] (TypeScript type).
 
 `CompileOptions` is the same as [`ProcessorOptions`][api-processor-options]
 with the exception that the `format` option supports a `'detect'` value,
@@ -397,7 +172,7 @@ type CompileOptions = Omit<ProcessorOptions, 'format'> & {
 
 ### `EvaluateOptions`
 
-Configuration for `evaluate` (TypeScript type).
+Configuration for [`evaluate`][api-evaluate] (TypeScript type).
 
 `EvaluateOptions` is the same as [`CompileOptions`][api-compile-options],
 except that the options `baseUrl`, `jsx`, `jsxImportSource`, `jsxRuntime`,
@@ -473,19 +248,23 @@ Create a development element (TypeScript type).
 * `self` (`unknown`)
   — context object (`this`)
 
+###### Returns
+
+Element from your framework (`JSX.Element`).
+
 ### `ProcessorOptions`
 
-Configuration for `createProcessor` (TypeScript type).
+Configuration for [`createProcessor`][api-create-processor] (TypeScript type).
 
 ###### Fields
 
-* `SourceMapGenerator` (`SourceMapGenerator` from [`source-map`][source-map],
-  optional)
+* `SourceMapGenerator` (`SourceMapGenerator` from
+  [`source-map`][github-source-map], optional)
   — add a source map (object form) as the `map` field on the resulting file
 
   <details><summary>Expand example</summary>
 
-  Assuming `example.mdx` from [§ Use][use] exists, then:
+  Assuming `example.mdx` from [§ Use][section-use] exists, then:
 
   ```tsx
   import fs from 'node:fs/promises'
@@ -605,7 +384,6 @@ Configuration for `createProcessor` (TypeScript type).
   ```text
   Error: Expected component `NoteIcon` to be defined: you likely forgot to import, pass, or provide it.
   It’s referenced in your code at `1:9-1:21` in `example.mdx`
-  provide it.
       at _missingMdxReference (eval at run (…/@mdx-js/mdx/lib/run.js:18:10), <anonymous>:27:9)
       at _createMdxContent (eval at run (…/@mdx-js/mdx/lib/run.js:18:10), <anonymous>:15:20)
       at MDXContent (eval at run (…/@mdx-js/mdx/lib/run.js:18:10), <anonymous>:9:9)
@@ -614,7 +392,7 @@ Configuration for `createProcessor` (TypeScript type).
 
   </details>
 
-* `elementAttributeNameCase` (`'html'` or `'react`, default: `'react'`)
+* `elementAttributeNameCase` (`'html'` or `'react'`, default: `'react'`)
   — casing to use for attribute names;
   HTML casing is for example `class`, `stroke-linecap`, `xml:lang`;
   React casing is for example `className`, `strokeLinecap`, `xmlLang`;
@@ -624,7 +402,8 @@ Configuration for `createProcessor` (TypeScript type).
 
 * `format` (`'md'` or `'mdx'`, default: `'mdx'`)
   — format of the file;
-  `'md'` means treat as markdown and `'mdx'` means treat as [MDX][mdx-syntax]
+  `'md'` means treat as markdown and `'mdx'` means treat as
+  [MDX][mdxjs-docs-what-is-mdx-syntax]
 
   <details><summary>Expand example</summary>
 
@@ -643,7 +422,7 @@ Configuration for `createProcessor` (TypeScript type).
 
   <details><summary>Expand example</summary>
 
-  If `file` is the contents of `example.mdx` from [§ Use][use], then:
+  If `file` is the contents of `example.mdx` from [§ Use][section-use], then:
 
   ```tsx
   compile(file, {jsx: true})
@@ -680,7 +459,6 @@ Configuration for `createProcessor` (TypeScript type).
   +    ? <MDXLayout {...props}><_createMdxContent {...props} /></MDXLayout>
       : _createMdxContent(props)
   }
-  }
   ```
 
   </details>
@@ -692,7 +470,7 @@ Configuration for `createProcessor` (TypeScript type).
 
   <details><summary>Expand example</summary>
 
-  If `file` is the contents of `example.mdx` from [§ Use][use], then:
+  If `file` is the contents of `example.mdx` from [§ Use][section-use], then:
 
   ```tsx
   compile(file, {jsxImportSource: 'preact'})
@@ -718,7 +496,7 @@ Configuration for `createProcessor` (TypeScript type).
 
   <details><summary>Expand example</summary>
 
-  If `file` is the contents of `example.mdx` from [§ Use][use], then:
+  If `file` is the contents of `example.mdx` from [§ Use][section-use], then:
 
   ```tsx
   compile(file, {jsxRuntime: 'classic'})
@@ -790,25 +568,25 @@ Configuration for `createProcessor` (TypeScript type).
 
 * `mdExtensions` (`Array<string>`, default: `['.md', '.markdown', '.mdown',
   '.mkdn', '.mkd', '.mdwn', '.mkdown', '.ron']`)
-  — list of markdown extensions, with dot
-  affects [§ Integrations][integrations]
+  — list of markdown extensions, with dot;
+  affects [§ Integrations][mdxjs-docs-getting-started-integrations]
 
 * `mdxExtensions` (`Array<string>`, default: `['.mdx']`)
   — list of MDX extensions, with dot;
-  affects [§ Integrations][integrations]
+  affects [§ Integrations][mdxjs-docs-getting-started-integrations]
 
 * `pragma` (`string`, default: `'React.createElement'`)
   — pragma for JSX, used in the classic runtime as an identifier for function
   calls: `<x />` to `React.createElement('x')`;
   when changing this, you should also define `pragmaFrag` and
-  `pragmaImportSource` too
+  `pragmaImportSource`
 
   > 👉 **Note**: support for the classic runtime is deprecated and will
   > likely be removed in the next major version.
 
   <details><summary>Expand example</summary>
 
-  If `file` is the contents of `example.mdx` from [§ Use][use], then:
+  If `file` is the contents of `example.mdx` from [§ Use][section-use], then:
 
   ```tsx
   compile(file, {
@@ -838,7 +616,6 @@ Configuration for `createProcessor` (TypeScript type).
   — pragma for fragment symbol, used in the classic runtime as an identifier
   for unnamed calls: `<>` to `React.createElement(React.Fragment)`;
   when changing this, you should also define `pragma` and `pragmaImportSource`
-  too
 
   > 👉 **Note**: support for the classic runtime is deprecated and will
   > likely be removed in the next major version.
@@ -849,7 +626,7 @@ Configuration for `createProcessor` (TypeScript type).
   to illustrate, when `pragma` is `'a.b'` and `pragmaImportSource` is `'c'`
   the following will be generated: `import a from 'c'` and things such as
   `a.b('h1', {})`;
-  when changing this, you should also define `pragma` and `pragmaFrag` too
+  when changing this, you should also define `pragma` and `pragmaFrag`
 
   > 👉 **Note**: support for the classic runtime is deprecated and will
   > likely be removed in the next major version.
@@ -858,13 +635,13 @@ Configuration for `createProcessor` (TypeScript type).
   — place to import a provider from;
   normally it’s used for runtimes that support context (React, Preact), but
   it can be used to inject components into the compiled code;
-  the module must export and identifier `useMDXComponents` which is called
+  the module must export an identifier `useMDXComponents` which is called
   without arguments to get an object of components (see
   [`UseMdxComponents`][api-use-mdx-components])
 
   <details><summary>Expand example</summary>
 
-  If `file` is the contents of `example.mdx` from [§ Use][use], then:
+  If `file` is the contents of `example.mdx` from [§ Use][section-use], then:
 
   ```tsx
   compile(file, {providerImportSource: '@mdx-js/react'})
@@ -903,9 +680,9 @@ Configuration for `createProcessor` (TypeScript type).
 
   </details>
 
-* `recmaPlugins` ([`PluggableList` from `unified`][unified-pluggable-list],
-  optional)
-  — list of [recma plugins][recma-plugins]
+* `recmaPlugins` ([`PluggableList` from
+  `unified`][github-unified-pluggable-list], optional)
+  — list of [recma plugins][github-recma-plugins]
 
   <details><summary>Expand example</summary>
 
@@ -917,9 +694,9 @@ Configuration for `createProcessor` (TypeScript type).
 
   </details>
 
-* `rehypePlugins` ([`PluggableList` from `unified`][unified-pluggable-list],
-  optional)
-  — list of [rehype plugins][rehype-plugins]
+* `rehypePlugins` ([`PluggableList` from
+  `unified`][github-unified-pluggable-list], optional)
+  — list of [rehype plugins][github-rehype-plugins]
 
   <details><summary>Expand example</summary>
 
@@ -938,9 +715,9 @@ Configuration for `createProcessor` (TypeScript type).
 
   </details>
 
-* `remarkPlugins` ([`PluggableList` from `unified`][unified-pluggable-list],
-  optional)
-  — list of [remark plugins][remark-plugins]
+* `remarkPlugins` ([`PluggableList` from
+  `unified`][github-unified-pluggable-list], optional)
+  — list of [remark plugins][github-remark-plugins]
 
   <details><summary>Expand example</summary>
 
@@ -957,7 +734,7 @@ Configuration for `createProcessor` (TypeScript type).
   </details>
 
 * `remarkRehypeOptions` ([`Options` from
-  `remark-rehype`][remark-rehype-options], optional)
+  `remark-rehype`][github-remark-rehype-options], optional)
   — options to pass through to `remark-rehype`;
   in particular, you might want to pass configuration for footnotes if your
   content is not in English;
@@ -972,7 +749,7 @@ Configuration for `createProcessor` (TypeScript type).
 
   </details>
 
-* `stylePropertyNameCase` (`'css'` or `'dom`, default: `'dom'`)
+* `stylePropertyNameCase` (`'css'` or `'dom'`, default: `'dom'`)
   — casing to use for property names in `style` objects;
   CSS casing is for example `background-color` and `-webkit-line-clamp`;
   DOM casing is for example `backgroundColor` and `WebkitLineClamp`;
@@ -986,7 +763,7 @@ Configuration for `createProcessor` (TypeScript type).
 
 ### `RunOptions`
 
-Configuration to run compiled code (TypeScript type).
+Configuration to [run][api-run] compiled code (TypeScript type).
 
 `Fragment`, `jsx`, and `jsxs` are used when the code is compiled in production
 mode (`development: false`).
@@ -1007,13 +784,13 @@ matter).
   you should pass this (likely at runtime), as you might get runtime errors
   when using `import.meta.url` / `import` / `export … from ` otherwise
 * `jsx` ([`Jsx`][api-jsx], optional)
-  — function to generate an element with static children in production mode
+  — function to generate an element with dynamic children in production mode
 * `jsxDEV` ([`JsxDev`][api-jsx-dev], optional)
   — function to generate an element in development mode
 * `jsxs` ([`Jsx`][api-jsx], optional)
-  — function to generate an element with dynamic children in production mode
+  — function to generate an element with static children in production mode
 * `useMDXComponents` ([`UseMdxComponents`][api-use-mdx-components], optional)
-  — function to get components to use
+  — function to get components from context
 
 ###### Examples
 
@@ -1023,7 +800,6 @@ A `/jsx-runtime` module will expose `Fragment`, `jsx`, and `jsxs`:
 import * as runtime from 'react/jsx-runtime'
 
 const {default: Content} = await evaluate('# hi', {...runtime, baseUrl: import.meta.url, ...otherOptions})
-
 ```
 
 A `/jsx-dev-runtime` module will expose `Fragment` and `jsxDEV`:
@@ -1045,7 +821,7 @@ const {default: Content} = await evaluate('# hi', {...provider, ...runtime, base
 
 ### `UseMdxComponents`
 
-Get components (TypeScript type).
+Get components from context (TypeScript type).
 
 ###### Parameters
 
@@ -1053,32 +829,247 @@ There are no parameters.
 
 ###### Returns
 
-Components ([`MDXComponents` from `mdx/types.js`][mdx-types-components]).
+Current components ([`MDXComponents` from `mdx/types.js`][github-types-mdx]).
 
-## Types
+### `compile(file, options?)`
 
-This package is fully typed with [TypeScript][].
-It exports the additional types
-[`CompileOptions`][api-compile-options],
-[`EvaluateOptions`][api-evaluate-options],
-[`Fragment`][api-fragment],
-[`Jsx`][api-jsx],
-[`JsxDev`][api-jsx-dev],
-[`ProcessorOptions`][api-processor-options],
-[`RunOptions`][api-run-options], and
-[`UseMdxComponents`][api-use-mdx-components].
+Compile MDX to JS.
 
-For types of evaluated MDX to work, make sure the TypeScript `JSX` namespace is
-typed.
-This is done by installing and using the types of your framework, such as
-[`@types/react`](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/react).
-See [§ Types][types] on our website for information.
+###### Parameters
+
+* `file` ([`Compatible` from `vfile`][github-vfile-compatible])
+  — MDX document to parse
+* `options` ([`CompileOptions`][api-compile-options], optional)
+  — compile configuration
+
+###### Returns
+
+Promise to compiled file ([`Promise<VFile>`][github-vfile]).
+
+###### Examples
+
+The input value for `file` can be many different things.
+You can pass a `string`, `Uint8Array` in UTF-8, [`VFile`][github-vfile], or
+anything that can be given to `new VFile`.
+
+```tsx
+import {compile} from '@mdx-js/mdx'
+import {VFile} from 'vfile'
+
+await compile(':)')
+await compile(Buffer.from(':-)'))
+await compile({path: 'path/to/file.mdx', value: '🥳'})
+await compile(new VFile({path: 'path/to/file.mdx', value: '🤭'}))
+```
+
+The output `VFile` can be used to access more than the generated code:
+
+```tsx
+import {compile} from '@mdx-js/mdx'
+import remarkPresetLintConsistent from 'remark-preset-lint-consistent' // Lint rules to check for consistent markdown.
+import {reporter} from 'vfile-reporter'
+
+const file = await compile('*like this* or _like this_?', {remarkPlugins: [remarkPresetLintConsistent]})
+
+console.error(reporter(file))
+```
+
+Yields:
+
+```text
+  1:16-1:27  warning  Emphasis should use `*` as a marker  emphasis-marker  remark-lint
+
+⚠ 1 warning
+```
+
+### `compileSync(file, options?)`
+
+Synchronously compile MDX to JS.
+
+When possible please use the async [`compile`][api-compile].
+
+###### Parameters
+
+* `file` ([`Compatible` from `vfile`][github-vfile-compatible])
+  — MDX document to parse
+* `options` ([`CompileOptions`][api-compile-options], optional)
+  — compile configuration
+
+###### Returns
+
+Compiled file ([`VFile`][github-vfile]).
+
+### `createProcessor(options?)`
+
+Create a processor to compile markdown or MDX to JavaScript.
+
+> **Note**: `format: 'detect'` is not allowed in `ProcessorOptions`.
+
+###### Parameters
+
+* `options` ([`ProcessorOptions`][api-processor-options], optional)
+  — process configuration
+
+###### Returns
+
+Processor ([`Processor` from `unified`][github-unified-processor]).
+
+### `evaluate(file, options)`
+
+[Compile][api-compile] and [run][api-run] MDX.
+
+When you trust your content, `evaluate` can work.
+When possible, use [`compile`][api-compile], write to a file, and then run with
+Node or use one of the [§
+Integrations][mdxjs-docs-getting-started-integrations].
+
+> ☢️ **Danger**: it’s called **evaluate** because it `eval`s JavaScript.
+
+###### Parameters
+
+* `file` ([`Compatible` from `vfile`][github-vfile-compatible])
+  — MDX document to parse
+* `options` ([`EvaluateOptions`][api-evaluate-options], **required**)
+  — configuration
+
+###### Returns
+
+Promise to a module ([`Promise<MDXModule>` from
+`mdx/types.js`][github-types-mdx]).
+
+The result is an object with a `default` field set to the component;
+anything else that was exported is available too.
+For example, assuming the contents of `example.mdx` from [§ Use][section-use]
+was in `file`, then:
+
+```tsx
+import {evaluate} from '@mdx-js/mdx'
+import * as runtime from 'react/jsx-runtime'
+
+console.log(await evaluate(file, runtime))
+```
+
+…yields:
+
+```tsx
+{Thing: [Function: Thing], default: [Function: MDXContent]}
+```
+
+###### Notes
+
+Compiling (and running) MDX takes time.
+
+If you are live-rendering a string of MDX that often changes using a virtual DOM
+based framework (such as React), one performance improvement is to call the
+`MDXContent` component yourself.
+The reason is that the `evaluate` creates a new function each time, which cannot
+be diffed:
+
+```diff
+ const {default: MDXContent} = await evaluate('…')
+
+-<MDXContent {...props} />
++MDXContent(props)
+```
+
+### `evaluateSync(file, options)`
+
+Compile and run MDX, synchronously.
+
+When possible please use the async [`evaluate`][api-evaluate].
+
+> ☢️ **Danger**: it’s called **evaluate** because it `eval`s JavaScript.
+
+###### Parameters
+
+* `file` ([`Compatible` from `vfile`][github-vfile-compatible])
+  — MDX document to parse
+* `options` ([`EvaluateOptions`][api-evaluate-options], **required**)
+  — configuration
+
+###### Returns
+
+Module ([`MDXModule` from `mdx/types.js`][github-types-mdx]).
+
+### `nodeTypes`
+
+List of node types made by `mdast-util-mdx`, which have to be passed
+through untouched from the mdast tree to the hast tree (`Array<string>`).
+
+### `run(code, options)`
+
+Run code compiled with `outputFormat: 'function-body'`.
+
+> ☢️ **Danger**: this `eval`s JavaScript.
+
+###### Parameters
+
+* `code` ([`VFile`][github-vfile] or `string`)
+  — JavaScript function body to run
+* `options` ([`RunOptions`][api-run-options], **required**)
+  — configuration
+
+###### Returns
+
+Promise to a module ([`Promise<MDXModule>` from
+`mdx/types.js`][github-types-mdx]);
+the result is an object with a `default` field set to the component;
+anything else that was exported is available too.
+
+###### Example
+
+On the server:
+
+```tsx
+import {compile} from '@mdx-js/mdx'
+
+const code = String(await compile('# hi', {outputFormat: 'function-body'}))
+// To do: send `code` to the client somehow.
+```
+
+On the client:
+
+```tsx
+import {run} from '@mdx-js/mdx'
+import * as runtime from 'react/jsx-runtime'
+
+const code = '' // To do: get `code` from server somehow.
+
+const {default: Content} = await run(code, {...runtime, baseUrl: import.meta.url})
+
+console.log(Content)
+```
+
+…yields:
+
+```tsx
+[Function: MDXContent]
+```
+
+### `runSync(code, options)`
+
+Run code, synchronously.
+
+When possible please use the async [`run`][api-run].
+
+> ☢️ **Danger**: this `eval`s JavaScript.
+
+###### Parameters
+
+* `code` ([`VFile`][github-vfile] or `string`)
+  — JavaScript function body to run
+* `options` ([`RunOptions`][api-run-options], **required**)
+  — configuration
+
+###### Returns
+
+Module ([`MDXModule` from `mdx/types.js`][github-types-mdx]).
 
 ## Architecture
 
 To understand what this project does, it’s very important to first understand
-what unified does: please read through the [`unifiedjs/unified`][unified] readme
-(the part until you hit the API section is required reading).
+what unified does: please read through the [`unifiedjs/unified`][github-unified]
+readme (the part until you hit the API section is required reading).
 
 `@mdx-js/mdx` is a unified pipeline — wrapped so that most folks don’t need to
 know about unified.
@@ -1098,24 +1089,24 @@ The *input* is MDX.
 That’s serialized markdown with embedded JSX, ESM, and expressions.
 In the case of JSX,
 the tags are *intertwined* with markdown.
-The markdown is parsed with [`micromark/micromark`][micromark] and the embedded
-JS with one of its extensions
-[`micromark/micromark-extension-mdxjs`][micromark-extension-mdxjs] (which in
-turn uses [acorn][]).
-Then [`syntax-tree/mdast-util-from-markdown`][mdast-util-from-markdown] and its
-extension [`syntax-tree/mdast-util-mdx`][mdast-util-mdx] are used to turn the
-results from the parser into a syntax tree: [mdast][].
+The markdown is parsed with [`micromark/micromark`][github-micromark] and the
+embedded JS with one of its extensions
+[`micromark/micromark-extension-mdxjs`][github-micromark-extension-mdxjs] (which
+in turn uses [acorn][github-acorn]).
+Then [`syntax-tree/mdast-util-from-markdown`][github-mdast-util-from-markdown]
+and its extension [`syntax-tree/mdast-util-mdx`][github-mdast-util-mdx] are used
+to turn the results from the parser into a syntax tree: [mdast][github-mdast].
 
 Markdown is closest to the source format.
-This is where [remark plugins][remark-plugins] come in.
+This is where [remark plugins][github-remark-plugins] come in.
 Typically, there shouldn’t be much going on here.
 But perhaps you want to support GFM (tables and such) or frontmatter?
 Then you can add a plugin here: `remark-gfm` or `remark-frontmatter`,
 respectively.
 
-After markdown, we go to [hast][] (HTML).
+After markdown, we go to [hast][github-hast] (HTML).
 This transformation is done by
-[`syntax-tree/mdast-util-to-hast`][mdast-util-to-hast].
+[`syntax-tree/mdast-util-to-hast`][github-mdast-util-to-hast].
 Wait, what, why is HTML needed?
 Part of the reason is that we care about HTML semantics: we want to know that
 something is an `<a>`, not whether it’s a link with a resource (`[text](url)`)
@@ -1125,24 +1116,25 @@ Another reason is that there are many things folks need when they go MDX -> JS,
 markdown -> HTML, or even folks who only process their HTML -> HTML: use cases
 other than MDX.
 By having a single AST in these cases and writing a plugin that works on that
-AST, that plugin can supports *all* these use cases (for example,
-[`rehypejs/rehype-highlight`][rehype-highlight] for syntax highlighting or
-[`rehypejs/rehype-katex`][rehype-katex] for math).
-So, this is where [rehype plugins][rehype-plugins] come in: most of the plugins,
+AST, that plugin can support *all* these use cases (for example,
+[`rehypejs/rehype-highlight`][github-rehype-highlight] for syntax highlighting
+or [`rehypejs/rehype-katex`][github-rehype-katex] for math).
+So, this is where [rehype plugins][github-rehype-plugins] come in: most of the
+plugins,
 probably.
 
-Then we go to JavaScript: [esast][] (JS; an
+Then we go to JavaScript: [esast][github-esast] (JS; an
 AST which is compatible with estree but looks a bit more like other unist ASTs).
 This transformation is done by
-[`rehype-recma`][rehype-recma].
+[`rehype-recma`][github-rehype-recma].
 This is a newer ecosystem.
-There are some [recma plugins][recma-plugins] already.
+There are some [recma plugins][github-recma-plugins] already.
 It’s where `@mdx-js/mdx` does its thing: where it adds imports/exports,
 where it compiles JSX away into `_jsx()` calls, and where it does the other cool
 things that it provides.
 
-Finally, The output is serialized JavaScript.
-That final step is done by [astring][], a
+Finally, the output is serialized JavaScript.
+That final step is done by [astring][github-astring], a
 small and fast JS generator.
 
 ## Compatibility
@@ -1150,29 +1142,33 @@ small and fast JS generator.
 Projects maintained by the unified collective are compatible with maintained
 versions of Node.js.
 
-When we cut a new major release, we drop support for unmaintained versions of
-Node.
-This means we try to keep the current release line, `@mdx-js/mdx@^3`,
+When we cut a new major release,
+we drop support for unmaintained versions of Node.
+This means we try to keep the current release line,
+`@mdx-js/mdx@3`,
 compatible with Node.js 16.
 
 ## Security
 
-See [§ Security][security] on our website for information.
+See [§ Security][mdxjs-docs-getting-started-security] on our website for
+information.
 
 ## Contribute
 
-See [§ Contribute][contribute] on our website for ways to get started.
-See [§ Support][support] for ways to get help.
+See [§ Contribute][mdxjs-community-contribute] on our website for ways to get
+started.
+See [§ Support][mdxjs-community-support] for ways to get help.
 
-This project has a [code of conduct][coc].
-By interacting with this repository, organization, or community you agree to
-abide by its terms.
+This project has a [code of conduct][health-coc].
+By interacting with this repository,
+organization,
+or community you agree to abide by its terms.
 
 ## License
 
-[MIT][] © Compositor and [Vercel][]
+[MIT][file-license] © Compositor and [Vercel][]
 
-[acorn]: https://github.com/acornjs/acorn
+<!-- Definitions -->
 
 [api-compile]: #compilefile-options
 
@@ -1206,106 +1202,98 @@ abide by its terms.
 
 [api-use-mdx-components]: #usemdxcomponents
 
-[astring]: https://github.com/davidbonnet/astring
+[badge-build-image]: https://github.com/mdx-js/mdx/workflows/main/badge.svg
 
-[backers-badge]: https://opencollective.com/unified/backers/badge.svg
+[badge-build-url]: https://github.com/mdx-js/mdx/actions
 
-[build]: https://github.com/mdx-js/mdx/actions
+[badge-coverage-image]: https://img.shields.io/codecov/c/github/mdx-js/mdx.svg
 
-[build-badge]: https://github.com/mdx-js/mdx/workflows/main/badge.svg
+[badge-coverage-url]: https://codecov.io/github/mdx-js/mdx
 
-[chat]: https://github.com/mdx-js/mdx/discussions
+[badge-downloads-image]: https://img.shields.io/npm/dm/@mdx-js/mdx.svg
 
-[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
+[badge-downloads-url]: https://www.npmjs.com/package/@mdx-js/mdx
 
-[coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
+[badge-size-image]: https://img.shields.io/bundlejs/size/@mdx-js/mdx
 
-[collective]: https://opencollective.com/unified
-
-[contribute]: https://mdxjs.com/community/contribute/
-
-[coverage]: https://codecov.io/github/mdx-js/mdx
-
-[coverage-badge]: https://img.shields.io/codecov/c/github/mdx-js/mdx/main.svg
-
-[downloads]: https://www.npmjs.com/package/@mdx-js/mdx
-
-[downloads-badge]: https://img.shields.io/npm/dm/@mdx-js/mdx.svg
-
-[esast]: https://github.com/syntax-tree/esast
-
-[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
+[badge-size-url]: https://bundlejs.com/?q=@mdx-js/mdx
 
 [esmsh]: https://esm.sh
 
-[hast]: https://github.com/syntax-tree/hast
+[file-license]: https://github.com/mdx-js/mdx/blob/main/packages/mdx/license
 
-[integrations]: https://mdxjs.com/getting-started/#integrations
+[github-acorn]: https://github.com/acornjs/acorn
 
-[mdast]: https://github.com/syntax-tree/mdast
+[github-astring]: https://github.com/davidbonnet/astring
 
-[mdast-util-from-markdown]: https://github.com/syntax-tree/mdast-util-from-markdown
+[github-esast]: https://github.com/syntax-tree/esast
 
-[mdast-util-mdx]: https://github.com/syntax-tree/mdast-util-mdx
+[github-gist-esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
-[mdast-util-to-hast]: https://github.com/syntax-tree/mdast-util-to-hast
+[github-hast]: https://github.com/syntax-tree/hast
 
-[mdx-syntax]: https://mdxjs.com/docs/what-is-mdx/#mdx-syntax
+[github-mdast]: https://github.com/syntax-tree/mdast
 
-[mdx-types-components]: https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/types/mdx/types.d.ts#L65
+[github-mdast-util-from-markdown]: https://github.com/syntax-tree/mdast-util-from-markdown
 
-[mdx-types-module]: https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/types/mdx/types.d.ts#L101
+[github-mdast-util-mdx]: https://github.com/syntax-tree/mdast-util-mdx
 
-[micromark]: https://github.com/micromark/micromark
+[github-mdast-util-to-hast]: https://github.com/syntax-tree/mdast-util-to-hast
 
-[micromark-extension-mdxjs]: https://github.com/micromark/micromark-extension-mdxjs
+[github-micromark]: https://github.com/micromark/micromark
 
-[mit]: https://github.com/mdx-js/mdx/blob/main/packages/mdx/license
+[github-micromark-extension-mdxjs]: https://github.com/micromark/micromark-extension-mdxjs
 
-[npm]: https://docs.npmjs.com/cli/install
+[github-recma-plugins]: https://github.com/mdx-js/recma/blob/main/doc/plugins.md#list-of-plugins
 
-[recma-plugins]: https://github.com/mdx-js/recma/blob/main/doc/plugins.md#list-of-plugins
+[github-rehype-highlight]: https://github.com/rehypejs/rehype-highlight
 
-[rehype-highlight]: https://github.com/rehypejs/rehype-highlight
+[github-rehype-katex]: https://github.com/remarkjs/remark-math/tree/main/packages/rehype-katex
 
-[rehype-katex]: https://github.com/remarkjs/remark-math/tree/main/packages/rehype-katex
+[github-rehype-plugins]: https://github.com/rehypejs/rehype/blob/main/doc/plugins.md#list-of-plugins
 
-[rehype-plugins]: https://github.com/rehypejs/rehype/blob/main/doc/plugins.md#list-of-plugins
+[github-rehype-recma]: https://github.com/mdx-js/recma/tree/main/packages/rehype-recma
 
-[rehype-recma]: https://github.com/mdx-js/recma/tree/main/packages/rehype-recma
+[github-remark-plugins]: https://github.com/remarkjs/remark/blob/main/doc/plugins.md#list-of-plugins
 
-[remark-plugins]: https://github.com/remarkjs/remark/blob/main/doc/plugins.md#list-of-plugins
+[github-remark-rehype-options]: https://github.com/remarkjs/remark-rehype#options
 
-[remark-rehype-options]: https://github.com/remarkjs/remark-rehype#options
+[github-source-map]: https://github.com/mozilla/source-map
 
-[security]: https://mdxjs.com/getting-started/#security
+[github-types-mdx]: https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/types/mdx/types.d.ts
 
-[size]: https://bundlejs.com/?q=@mdx-js/mdx
+[github-types-react]: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/react
 
-[size-badge]: https://img.shields.io/bundlejs/size/@mdx-js/mdx
+[github-unified]: https://github.com/unifiedjs/unified
 
-[source-map]: https://github.com/mozilla/source-map
+[github-unified-pluggable-list]: https://github.com/unifiedjs/unified#pluggablelist
 
-[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
+[github-unified-processor]: https://github.com/unifiedjs/unified#processor
 
-[support]: https://mdxjs.com/community/support/
+[github-vfile]: https://github.com/vfile/vfile
 
-[types]: https://mdxjs.com/getting-started/#types
+[github-vfile-compatible]: https://github.com/vfile/vfile#compatible
+
+[health-coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
+
+[mdxjs-community-contribute]: https://mdxjs.com/community/contribute/
+
+[mdxjs-community-support]: https://mdxjs.com/community/support/
+
+[mdxjs-docs-getting-started-integrations]: https://mdxjs.com/docs/getting-started/#integrations
+
+[mdxjs-docs-getting-started-security]: https://mdxjs.com/docs/getting-started/#security
+
+[mdxjs-docs-getting-started-types]: https://mdxjs.com/docs/getting-started/#types
+
+[mdxjs-docs-using-mdx]: https://mdxjs.com/docs/using-mdx/
+
+[mdxjs-docs-what-is-mdx-syntax]: https://mdxjs.com/docs/what-is-mdx/#mdx-syntax
+
+[npmjs-install]: https://docs.npmjs.com/cli/install
+
+[section-use]: #use
 
 [typescript]: https://www.typescriptlang.org
 
-[unified]: https://github.com/unifiedjs/unified
-
-[unified-pluggable-list]: https://github.com/unifiedjs/unified#pluggablelist
-
-[unified-processor]: https://github.com/unifiedjs/unified#processor
-
-[use]: #use
-
-[using-mdx]: https://mdxjs.com/docs/using-mdx/
-
 [vercel]: https://vercel.com
-
-[vfile]: https://github.com/vfile/vfile
-
-[vfile-compatible]: https://github.com/vfile/vfile#compatible

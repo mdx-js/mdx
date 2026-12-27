@@ -12,15 +12,17 @@ export const navSortSelf = 3
 # Math
 
 This guide explores how to support math (LaTeX) in MDX. {/* more */}
-MDX supports standard markdown syntax ([CommonMark][]).
+MDX supports standard markdown syntax ([CommonMark][commonmark-spec]).
 That means math is not supported by default.
-Math can be enabled by using a remark plugin: [`remark-math`][remark-math],
+Math can be enabled by using a remark plugin:
+[`remark-math`][github-remark-math],
 combined with a rehype plugin: either
-[`rehype-katex`][rehype-katex] (KaTeX) or [`rehype-mathjax`][rehype-mathjax]
-(MathJax).
+[`rehype-katex`][github-rehype-katex] (KaTeX) or
+[`rehype-mathjax`][github-rehype-mathjax] (MathJax).
 Like other remark and rehype plugins, they can be passed in [`remarkPlugins`
-and `rehypePlugins`, respectively, in `ProcessorOptions`][processor-options].
-More info on plugins is available in [§ Extending MDX][extend]
+and `rehypePlugins`, respectively, in
+`ProcessorOptions`][mdxjs-packages-mdx-processor-options].
+More info on plugins is available in [§ Extending MDX][mdxjs-docs-extending-mdx]
 
 Say we have an MDX file like this:
 
@@ -90,16 +92,18 @@ console.log(
   access properties or to make calculations)
 </Note>
 
-[commonmark]: https://spec.commonmark.org/current/
+{/* Definitions */}
 
-[extend]: /docs/extending-mdx/
+[commonmark-spec]: https://spec.commonmark.org/current/
+
+[github-rehype-katex]: https://github.com/remarkjs/remark-math/tree/main/packages/rehype-katex
+
+[github-rehype-mathjax]: https://github.com/remarkjs/remark-math/tree/main/packages/rehype-mathjax
+
+[github-remark-math]: https://github.com/remarkjs/remark-math/tree/main/packages/remark-math
 
 [katex-browser]: https://katex.org/docs/browser#loading-as-global
 
-[processor-options]: /packages/mdx/#processoroptions
+[mdxjs-docs-extending-mdx]: /docs/extending-mdx/
 
-[rehype-katex]: https://github.com/remarkjs/remark-math/tree/main/packages/rehype-katex
-
-[rehype-mathjax]: https://github.com/remarkjs/remark-math/tree/main/packages/rehype-mathjax
-
-[remark-math]: https://github.com/remarkjs/remark-math/tree/main/packages/remark-math
+[mdxjs-packages-mdx-processor-options]: /packages/mdx/#processoroptions

@@ -19,7 +19,7 @@ It also gives thanks to the people who’ve helped make it and inspired it.
 ## What is MDX?
 
 MDX is the combination of markdown with JSX.
-See [§ What is MDX?][what] for more info.
+See [§ What is MDX?][mdxjs-docs-what-is-mdx] for more info.
 
 ## Why MDX?
 
@@ -30,7 +30,8 @@ There are many languages objectively better than markdown, however, markdown is
 great because:
 
 * It looks like what it means and is relatively easy to read
-* Although images are [confusing][], most stuff is relatively simple to write
+* Although images are [confusing][twitter-gruber], most stuff is relatively
+  simple to write
 * It’s loose and ambiguous: it may not work but you won’t get an error (great
   for someone posting a comment to a forum if they forgot an asterisk)
 
@@ -55,45 +56,49 @@ JSX is great, amongst other things, because:
 ## Who governs MDX?
 
 The project is governed by the
-[unified collective][governance].
+[unified collective][github-collective].
 
 ## Who created MDX?
 
-The idea of combining [markdown][commonmark], [JavaScript][], and [JSX][] was a
-collaborative effort by
-[Guillermo Rauch][mdx-rauchg] (**[@rauchg][rauchg]**),
-[James K. Nelson][mdx-jamesknelson] (**[@jamesknelson][jamesknelson]**),
-[John Otander][mdx-johno] (**[@johno][johno]**),
-Tim Neutkens (**[@timneutkens][timneutkens]**),
-Brent Jackson (**[@jxnblk][jxnblk]**),
-Jessica Stokes (**[@ticky][ticky]**), and more.
+The idea of combining [markdown][commonmark-spec], [JavaScript][tc39-ecma262],
+and [JSX][react-jsx-spec] was a collaborative effort by
+[Guillermo Rauch][spectrum-mdx-proposal] (**[@rauchg][github-rauchg]**),
+[James K. Nelson][github-mdx-util] (**[@jamesknelson][github-jamesknelson]**),
+[John Otander][github-mdx-initial] (**[@johno][github-johno]**),
+Tim Neutkens (**[@timneutkens][github-timneutkens]**),
+Brent Jackson (**[@jxnblk][github-jxnblk]**),
+Jessica Stokes (**[@ticky][github-ticky]**), and more.
 
 While everyone above was key to MDX, we want to stress the involvement of
-[John Otander][mdx-johno] (**[@johno][johno]**).
+[John Otander][github-mdx-initial] (**[@johno][github-johno]**).
 John wrote most of the code for the first alpha and later stable version 1 of
 this project!
 
 ## Who designed the logo?
 
-[Logo designs][design] were created by [Evil Rabbit][] of [Vercel][].
+[Logo designs][github-design] were created by [Evil Rabbit][evilrabbit] of
+[Vercel][].
 
 ## What projects inspired MDX?
 
 The following projects, languages, and articles helped shape MDX either in
 implementation or inspiration.
 
-The [markdown][] and [JSX][] languages inspired MDX.
-Markdown was [created by John Gruber][markdown] (**[@gruber][gruber]**).
-[CommonMark][], the most popular markdown variant, by John McFarlane
-(**[@jgm][jgm]**) et al.
-JSX was created by Sebastian Markbåge (**[@sebmarkbage][sebmarkbage]**) et
-al. at Facebook, Inc.
+The [markdown][daringfireball-markdown] and [JSX][react-jsx-spec] languages
+inspired MDX.
+Markdown was [created by John Gruber][daringfireball-markdown]
+(**[@gruber][github-gruber]**).
+[CommonMark][commonmark-spec], the most popular markdown variant, by John
+McFarlane (**[@jgm][github-jgm]**) et al.
+JSX was created by Sebastian Markbåge (**[@sebmarkbage][github-sebmarkbage]**)
+et al. at Facebook, Inc.
 
 The `@mdx-js/*` projects currently make heavy use of [unified][] (specifically
-[micromark][], [remark][] and [rehype][]) and [Acorn][].
+[micromark][github-micromark], [remark][github-remark] and
+[rehype][github-rehype]) and [Acorn][github-acorn].
 unified, remark, rehype, and related tools were created by Titus Wormer
-(**[@wooorm][wooorm]**) et al.
-Acorn by Marijn Haverbeke (**[@marijnh][marijnh]**) et al.
+(**[@wooorm][github-wooorm]**) et al.
+Acorn by Marijn Haverbeke (**[@marijnh][github-marijnh]**) et al.
 
 The following projects inspired `@mdx-js/*` originally:
 
@@ -111,60 +116,62 @@ The following articles inspired `@mdx-js/*` originally:
 * [IA Markdown Content Blocks](https://github.com/iainc/Markdown-Content-Blocks)
 * [Idyll: Markup language for interactive documents](https://idyll-lang.org)
 
-[acorn]: https://github.com/acornjs/acorn
+{/* Definitions */}
 
-[commonmark]: https://spec.commonmark.org/current/
+[commonmark-spec]: https://spec.commonmark.org/current/
 
-[confusing]: https://twitter.com/gruber/status/1246489863932821512
+[daringfireball-markdown]: https://daringfireball.net/2004/03/introducing_markdown
 
-[design]: https://github.com/mdx-js/design
+[evilrabbit]: https://evilrabb.it
 
-[evil rabbit]: https://evilrabb.it
+[github-acorn]: https://github.com/acornjs/acorn
 
-[governance]: https://github.com/unifiedjs/collective
+[github-collective]: https://github.com/unifiedjs/collective
 
-[gruber]: https://github.com/gruber
+[github-design]: https://github.com/mdx-js/design
 
-[jamesknelson]: https://github.com/jamesknelson
+[github-gruber]: https://github.com/gruber
 
-[javascript]: https://tc39.es/ecma262/
+[github-jamesknelson]: https://github.com/jamesknelson
 
-[jgm]: https://github.com/jgm
+[github-jgm]: https://github.com/jgm
 
-[johno]: https://github.com/johno
+[github-johno]: https://github.com/johno
 
-[jsx]: https://react.github.io/jsx/
+[github-jxnblk]: https://github.com/jxnblk
 
-[jxnblk]: https://github.com/jxnblk
+[github-marijnh]: https://github.com/marijnh
 
-[marijnh]: https://github.com/marijnh
+[github-mdx-initial]: https://github.com/mdx-js/mdx/tree/a96ede2c104084ae21efa8bd95319011e558ec9d
 
-[markdown]: https://daringfireball.net/2004/03/introducing_markdown
+[github-mdx-util]: https://github.com/frontarm/mdx-util/tree/0f5f6d62bac4b83edc4bc3890dde3011079fa318
 
-[mdx-jamesknelson]: https://github.com/frontarm/mdx-util/tree/0f5f6d62bac4b83edc4bc3890dde3011079fa318
+[github-micromark]: https://github.com/micromark/micromark
 
-[mdx-johno]: https://github.com/mdx-js/mdx/tree/a96ede2c104084ae21efa8bd95319011e558ec9d
+[github-rauchg]: https://github.com/rauchg
 
-[mdx-rauchg]: https://web.archive.org/web/20191210172631/https://spectrum.chat/frontend/general/mdx-proposal~1021be59-2738-4511-aceb-c66921050b9a
+[github-rehype]: https://github.com/rehypejs/rehype
 
-[micromark]: https://github.com/micromark/micromark
+[github-remark]: https://github.com/remarkjs/remark
 
-[rauchg]: https://github.com/rauchg
+[github-sebmarkbage]: https://github.com/sebmarkbage
 
-[rehype]: https://github.com/rehypejs/rehype
+[github-ticky]: https://github.com/ticky
 
-[remark]: https://github.com/remarkjs/remark
+[github-timneutkens]: https://github.com/timneutkens
 
-[sebmarkbage]: https://github.com/sebmarkbage
+[github-wooorm]: https://github.com/wooorm
 
-[ticky]: https://github.com/ticky
+[mdxjs-docs-what-is-mdx]: /docs/what-is-mdx/
 
-[timneutkens]: https://github.com/timneutkens
+[react-jsx-spec]: https://react.github.io/jsx/
+
+[spectrum-mdx-proposal]: https://web.archive.org/web/20191210172631/https://spectrum.chat/frontend/general/mdx-proposal~1021be59-2738-4511-aceb-c66921050b9a
+
+[tc39-ecma262]: https://tc39.es/ecma262/
+
+[twitter-gruber]: https://twitter.com/gruber/status/1246489863932821512
 
 [unified]: https://unifiedjs.com
 
 [vercel]: https://vercel.com
-
-[what]: /docs/what-is-mdx/
-
-[wooorm]: https://github.com/wooorm

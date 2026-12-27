@@ -13,7 +13,7 @@ export const navSortSelf = 4
 
 This guide explores how to apply syntax highlighting to code
 blocks. {/* more */}
-MDX supports standard markdown syntax ([CommonMark][]).
+MDX supports standard markdown syntax ([CommonMark][commonmark-spec]).
 It does not apply syntax highlighting to code blocks by default.
 
 There are two ways to accomplish syntax highlighting: at compile time or at
@@ -28,9 +28,10 @@ Vue, etc.)
 
 ## Syntax highlighting at compile time
 
-Use for example [`rehype-starry-night`][rehype-starry-night] (`starry-night`),
-[`rehype-highlight`][rehype-highlight] (`lowlight`, `highlight.js`),
-or [`@mapbox/rehype-prism`][rehype-prism] (`refractor`, `prism`)
+Use for example [`rehype-starry-night`][github-rehype-starry-night]
+(`starry-night`),
+[`rehype-highlight`][github-rehype-highlight] (`lowlight`, `highlight.js`),
+or [`@mapbox/rehype-prism`][github-rehype-prism] (`refractor`, `prism`)
 by doing something like this:
 
 ```js twoslash path="example.js"
@@ -70,7 +71,7 @@ console.log(
 ## Syntax highlighting at run time
 
 Use for example
-[`react-syntax-highlighter`][react-syntax-highlighter],
+[`react-syntax-highlighter`][github-react-syntax-highlighter],
 by doing something like this:
 
 {/* Note: `react-syntax-highlighter` doesn’t seem actively maintained so no twoslash to check this example. */}
@@ -138,26 +139,28 @@ the format of that meta string is, so it defaults to how markdown handles it:
 
 But what if you want to access `meta` at runtime?
 That’s exactly what the rehype plugin
-[`rehype-mdx-code-props`][rehype-mdx-code-props] does.
+[`rehype-mdx-code-props`][github-rehype-mdx-code-props] does.
 It lets you type JSX attributes in the `meta` part which you can access by
 with a component for `pre`.
 
 That plugin, like all rehype plugins, can be passed as
-[`rehypePlugins` in `ProcessorOptions`][processor-options].
-More info on plugins is available in [§ Extending MDX][extend]
+[`rehypePlugins` in `ProcessorOptions`][mdxjs-packages-mdx-processor-options].
+More info on plugins is available in [§ Extending MDX][mdxjs-docs-extending-mdx]
 
-[commonmark]: https://spec.commonmark.org/current/
+{/* Definitions */}
 
-[extend]: /docs/extending-mdx/
+[commonmark-spec]: https://spec.commonmark.org/current/
 
-[processor-options]: /packages/mdx/#processoroptions
+[github-react-syntax-highlighter]: https://github.com/react-syntax-highlighter/react-syntax-highlighter
 
-[react-syntax-highlighter]: https://github.com/react-syntax-highlighter/react-syntax-highlighter
+[github-rehype-highlight]: https://github.com/rehypejs/rehype-highlight
 
-[rehype-highlight]: https://github.com/rehypejs/rehype-highlight
+[github-rehype-mdx-code-props]: https://github.com/remcohaszing/rehype-mdx-code-props
 
-[rehype-mdx-code-props]: https://github.com/remcohaszing/rehype-mdx-code-props
+[github-rehype-prism]: https://github.com/mapbox/rehype-prism
 
-[rehype-prism]: https://github.com/mapbox/rehype-prism
+[github-rehype-starry-night]: https://github.com/rehypejs/rehype-starry-night
 
-[rehype-starry-night]: https://github.com/rehypejs/rehype-starry-night
+[mdxjs-docs-extending-mdx]: /docs/extending-mdx/
+
+[mdxjs-packages-mdx-processor-options]: /packages/mdx/#processoroptions
