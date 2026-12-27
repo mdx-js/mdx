@@ -356,9 +356,11 @@ hr {
   height: calc(0.25 * (1em + 1ex));
 }
 
+/* Note: `overflow` does not work on `display: table`. */
 table {
   border-collapse: collapse;
   border-spacing: 0;
+  display: block;
   overflow: auto;
   width: 100%;
   font-variant-numeric: lining-nums;
@@ -1344,6 +1346,13 @@ details[open] {
     width: calc(15 * (1em + 1ex));
     flex: 1;
     margin: 0 calc(1em + 1ex);
+  }
+}
+
+@media (min-width: 84em) {
+  /* All tables fit; let them fill the page. */
+  table {
+    display: table;
   }
 }
 
