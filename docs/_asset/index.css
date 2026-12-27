@@ -787,7 +787,7 @@ button.success {
       rgb(252 180 45 / 0%) 80%
     ),
     /* purple */
-      radial-gradient(
+    radial-gradient(
         ellipse at 0% 100%,
         rgb(130 80 223 / 5%) 20%,
         rgb(130 80 223 / 0%) 80%

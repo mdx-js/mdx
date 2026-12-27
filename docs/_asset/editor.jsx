@@ -579,7 +579,6 @@ function Playground() {
  *   Element.
  */
 function ErrorFallback(properties) {
-  // type-coverage:ignore-next-line
   const error = /** @type {Error} */ (properties.error)
   return (
     <div role="alert">

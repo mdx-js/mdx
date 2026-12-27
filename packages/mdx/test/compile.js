@@ -1487,7 +1487,7 @@ test('@mdx-js/mdx: compile (JSX)', async function (t) {
             type: 'element',
             tagName: 'a',
             properties: {
-              className: 'b',
+              className: ['b'],
               style: '-webkit-box-shadow: 0 0 1px 0 red'
             },
             children: []
@@ -1524,7 +1524,7 @@ test('@mdx-js/mdx: compile (JSX)', async function (t) {
             type: 'element',
             tagName: 'a',
             properties: {
-              className: 'b',
+              className: ['b'],
               style: '-webkit-box-shadow: 0 0 1px 0 red'
             },
             children: []

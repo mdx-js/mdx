@@ -21,7 +21,7 @@
 export function isDeclaration(node) {
   return Boolean(
     node.type === 'FunctionDeclaration' ||
-      node.type === 'ClassDeclaration' ||
-      node.type === 'VariableDeclaration'
+    node.type === 'ClassDeclaration' ||
+    node.type === 'VariableDeclaration'
   )
 }

@@ -43,7 +43,7 @@ test('@mdx-js/rollup', async function (t) {
     // Source map.
     assert.equal(
       chunk.map?.mappings,
-      ';;AAAO,SAAA,OAAA,GAAA;;AAA8B,IAAA,QAAA,EAAA;;;;;;;;;AAEnC,IAAA,QAAA,EAAA,CAAA,SAAA,EAAAA,GAAA,CAAA,OAAA,EAAA,EAAA,CAAA;;;;;;;;;;;;;;;'
+      ';;AAAO,SAAA,OAAA,GAAA;;AAA8B,IAAA,QAAA,EAAA;;;;;;;;;AAEnC,IAAA,QAAA,EAAA,CAAA,SAAA,EAAAA,GAAA,CAAA,OAAA,EAAA,EAAA,CAAA;;;;;;;;;;;;;'
     )
 
     await fs.writeFile(jsUrl, chunk.code)
@@ -192,6 +192,7 @@ test('@mdx-js/rollup', async function (t) {
         },
         message:
           '[plugin @mdx-js/rollup] test/vite-entry.mdx (1:1): info with location',
+        originalMessage: 'info with location',
         plugin: '@mdx-js/rollup'
       },
       {
@@ -201,6 +202,7 @@ test('@mdx-js/rollup', async function (t) {
         id: input,
         message:
           '[plugin @mdx-js/rollup] test/vite-entry.mdx: warning with source',
+        originalMessage: 'warning with source',
         plugin: '@mdx-js/rollup',
         pluginCode: 'source'
       },
@@ -211,6 +213,7 @@ test('@mdx-js/rollup', async function (t) {
         id: input,
         message:
           '[plugin @mdx-js/rollup] test/vite-entry.mdx: warning with ruleId',
+        originalMessage: 'warning with ruleId',
         plugin: '@mdx-js/rollup',
         pluginCode: 'rule-id'
       },
@@ -221,6 +224,7 @@ test('@mdx-js/rollup', async function (t) {
         id: input,
         message:
           '[plugin @mdx-js/rollup] test/vite-entry.mdx: warning with source and ruleId',
+        originalMessage: 'warning with source and ruleId',
         plugin: '@mdx-js/rollup',
         pluginCode: 'source:rule-id'
       }
