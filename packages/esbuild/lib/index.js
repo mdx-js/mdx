@@ -64,7 +64,7 @@ const name = '@mdx-js/esbuild'
  *
  * @param {Readonly<Options> | null | undefined} [options]
  *   Configuration (optional).
- * @return {Plugin}
+ * @returns {Plugin}
  *   Plugin.
  */
 export function esbuild(options) {

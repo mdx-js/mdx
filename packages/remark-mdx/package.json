@@ -44,18 +44,9 @@
     "mdast-util-mdx": "^3.0.0",
     "micromark-extension-mdxjs": "^3.0.0"
   },
-  "devDependencies": {},
   "scripts": {
     "test": "npm run test-coverage",
     "test-api": "node --conditions development test/index.js",
     "test-coverage": "c8 --100 --reporter lcov npm run test-api"
-  },
-  "xo": {
-    "prettier": true,
-    "rules": {
-      "logical-assignment-operators": "off",
-      "n/file-extension-in-import": "off",
-      "unicorn/no-this-assignment": "off"
-    }
   }
 }

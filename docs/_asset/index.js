@@ -1,7 +1,7 @@
-/* eslint-disable unicorn/prefer-query-selector */
+/* eslint-disable unicorn/prefer-query-selector -- IDs do not need escaping. */
 /// <reference lib="dom" />
 
-import docsearch_ from '@docsearch/js'
+import docsearch_ from '@docsearch/js/docsearch'
 import {computePosition, shift} from '@floating-ui/dom'
 import copyToClipboard from 'copy-to-clipboard'
 import {ok as assert} from 'devlop'
@@ -138,6 +138,7 @@ function popoverShow(popoverTarget) {
   }).then(
     /**
      * @param {{x: number, y: number}} value
+     *   Position.
      */
     function (value) {
       popover.style.left = value.x + 'px'
@@ -148,7 +149,7 @@ function popoverShow(popoverTarget) {
 
 // Docsearch.
 // Note: types are wrong.
-const docsearch = /** @type {import('@docsearch/js')['default']} */ (
+const docsearch = /** @type {import('@docsearch/js/docsearch')['default']} */ (
   /** @type {unknown} */ (docsearch_)
 )
 
@@ -156,5 +157,5 @@ docsearch({
   appId: 'B0O9AAZ9L2',
   apiKey: '71f38eae605e3e6d500368617e32c19f',
   container: '#docsearch',
-  indexName: 'mdxjs'
+  indices: ['mdxjs']
 })
