@@ -1,12 +1,9 @@
 # remark-mdx
 
-[![Build][build-badge]][build]
-[![Coverage][coverage-badge]][coverage]
-[![Downloads][downloads-badge]][downloads]
-[![Size][size-badge]][size]
-[![Sponsors][sponsors-badge]][collective]
-[![Backers][backers-badge]][collective]
-[![Chat][chat-badge]][chat]
+[![Build][badge-build-image]][badge-build-url]
+[![Coverage][badge-coverage-image]][badge-coverage-url]
+[![Downloads][badge-downloads-image]][badge-downloads-url]
+[![Size][badge-size-image]][badge-size-url]
 
 remark plugin to support the MDX syntax (JSX, export/import, expressions).
 
@@ -19,14 +16,13 @@ remark plugin to support the MDX syntax (JSX, export/import, expressions).
 * [Install](#install)
 * [Use](#use)
 * [API](#api)
-  * [`unified().use(remarkMdx[, options])`](#unifieduseremarkmdx-options)
   * [`Options`](#options)
+  * [`unified().use(remarkMdx[, options])`](#unifieduseremarkmdx-options)
 * [Authoring](#authoring)
 * [HTML](#html)
 * [Syntax](#syntax)
 * [Syntax tree](#syntax-tree)
 * [Errors](#errors)
-* [Types](#types)
 * [Compatibility](#compatibility)
 * [Security](#security)
 * [Contribute](#contribute)
@@ -34,46 +30,42 @@ remark plugin to support the MDX syntax (JSX, export/import, expressions).
 
 ## What is this?
 
-This package is a [unified][] ([remark][]) plugin to enable the extensions to
-markdown that MDX adds: JSX (`<x/>`), export/import (`export x from 'y'`), and
-expression {`{1 + 1}`}.
+This package is a [unified][github-unified] ([remark][github-remark]) plugin to
+enable the extensions to markdown that MDX adds: JSX (`<x/>`), export/import
+(`export x from 'y'`), and expressions (`{1 + 1}`).
 You can use this plugin to add support for parsing and serializing them.
 
 This plugin does not handle how MDX is compiled to JavaScript or evaluated and
 rendered to HTML.
-That’s done by [`@mdx-js/mdx`][mdx].
+That’s done by [`@mdx-js/mdx`][mdxjs-packages-mdx].
 
 ## When should I use this?
 
 This plugin is useful if you’re dealing with the MDX syntax and integrating
 with remark, rehype, and the rest of unified.
 Some example use cases are when you want to lint the syntax or compile it to
-something other that JavaScript.
+something other than JavaScript.
 
 If you don’t use plugins and want to access the syntax tree, you can use
-[`mdast-util-from-markdown`][mdast-util-from-markdown] with
-[`mdast-util-mdx`][mdast-util-mdx].
+[`mdast-util-from-markdown`][github-mdast-util-from-markdown] with
+[`mdast-util-mdx`][github-mdast-util-mdx].
 
 Typically though, you’d want to move a layer up: `@mdx-js/mdx`.
 That package is the core compiler for turning MDX into JavaScript which
 gives you the most control.
 Or even higher: if you’re using a bundler (Rollup, esbuild, webpack), or a site
 builder (Next.js) or build system (Vite) which comes with a bundler, you’re
-better off using an integration: see [§ Integrations][integrations].
+better off using an integration: see [§
+Integrations][mdxjs-docs-getting-started-integrations].
 
 ## Install
 
-This package is [ESM only][esm].
-In Node.js (version 16+), install with [npm][]:
+This package is [ESM only][github-gist-esm].
+In Node.js (version 16+),
+install with [npm][npmjs-install]:
 
 ```sh
 npm install remark-mdx
-```
-
-In Deno with [`esm.sh`][esmsh]:
-
-```tsx
-import remarkMdx from 'https://esm.sh/remark-mdx@3'
 ```
 
 In browsers with [`esm.sh`][esmsh]:
@@ -109,20 +101,8 @@ a <b/> c {1 + 1} d
 
 This package exports no identifiers.
 The default export is [`remarkMdx`][api-remark-mdx].
-
-### `unified().use(remarkMdx[, options])`
-
-Add support for MDX (JSX: `<Video id={123} />`, export/imports: `export {x}
-from 'y'`; and expressions: `{1 + 1}`).
-
-###### Parameters
-
-* `options` ([`Options`][api-options], optional)
-  — configuration
-
-###### Returns
-
-Nothing (`undefined`).
+It exports the additional [TypeScript][] type
+[`Options`][api-options].
 
 ### `Options`
 
@@ -130,7 +110,7 @@ Configuration (TypeScript type).
 
 ###### Fields
 
-* `acornOptions` ([`AcornOptions`][acorn-options], default:
+* `acornOptions` ([`AcornOptions`][github-acorn-options], default:
   `{ecmaVersion: 2024, locations: true, sourceType: 'module'}`)
   — configuration for acorn; all fields except `locations` can be set
 * `printWidth` (`number`, default: `Infinity`)
@@ -149,6 +129,20 @@ Configuration (TypeScript type).
 
 <!-- Note: `acorn`, `addResult`, `allowEmpty`, and `spread` are intentionally not documented. -->
 
+### `unified().use(remarkMdx[, options])`
+
+Add support for MDX (JSX: `<Video id={123} />`, export/imports: `export {x}
+from 'y'`; and expressions: `{1 + 1}`).
+
+###### Parameters
+
+* `options` ([`Options`][api-options], optional)
+  — configuration
+
+###### Returns
+
+Nothing (`undefined`).
+
 ## Authoring
 
 For recommendations on how to author MDX, see each corresponding readme:
@@ -163,8 +157,9 @@ For recommendations on how to author MDX, see each corresponding readme:
 MDX has no representation in HTML.
 Though, when you are dealing with MDX, you will likely go *through* hast.
 You can enable passing MDX through to hast by configuring
-[`remark-rehype`][remark-rehype] with `passThrough: ['mdxjsEsm',
-'mdxFlowExpression', 'mdxJsxFlowElement', 'mdxJsxTextElement', 'mdxTextExpression']`.
+[`remark-rehype`][github-remark-rehype] with `passThrough: ['mdxjsEsm',
+'mdxFlowExpression', 'mdxJsxFlowElement', 'mdxJsxTextElement',
+'mdxTextExpression']`.
 
 ## Syntax
 
@@ -184,22 +179,8 @@ For info on the syntax tree of these features, see each corresponding readme:
 * [expressions](https://github.com/syntax-tree/mdast-util-mdx-expression#syntax-tree)
 * CommonMark features not in MDX: n/a
 
-## Errors
-
-For info on what errors are thrown, see each corresponding readme:
-
-* [ESM](https://github.com/micromark/micromark-extension-mdxjs-esm#errors)
-* [JSX](https://github.com/micromark/micromark-extension-mdx-jsx#errors)
-* [expressions](https://github.com/micromark/micromark-extension-mdx-expression/tree/main/packages/micromark-extension-mdx-expression#errors)
-* CommonMark features not in MDX: n/a
-
-## Types
-
-This package is fully typed with [TypeScript][].
-It exports the additional type [`Options`][api-options].
-
-If you’re working with the syntax tree, you can register the new node types
-with `@types/mdast` by adding a reference:
+If you’re working with the syntax tree,
+you can register the new node types with `@types/mdast` by adding a reference:
 
 ```tsx
 // Register MDX nodes in mdast:
@@ -226,95 +207,100 @@ function myRemarkPlugin() {
 }
 ```
 
+## Errors
+
+For info on what errors are thrown, see each corresponding readme:
+
+* [ESM](https://github.com/micromark/micromark-extension-mdxjs-esm#errors)
+* [JSX](https://github.com/micromark/micromark-extension-mdx-jsx#errors)
+* [expressions](https://github.com/micromark/micromark-extension-mdx-expression/tree/main/packages/micromark-extension-mdx-expression#errors)
+* CommonMark features not in MDX: n/a
+
 ## Compatibility
 
 Projects maintained by the unified collective are compatible with maintained
 versions of Node.js.
 
-When we cut a new major release, we drop support for unmaintained versions of
-Node.
-This means we try to keep the current release line, `remark-mdx@^3`, compatible
-with Node.js 16.
+When we cut a new major release,
+we drop support for unmaintained versions of Node.
+This means we try to keep the current release line,
+`remark-mdx@3`,
+compatible with Node.js 16.
 
 ## Security
 
-See [§ Security][security] on our website for information.
+See [§ Security][mdxjs-docs-getting-started-security] on our website for
+information.
 
 ## Contribute
 
-See [§ Contribute][contribute] on our website for ways to get started.
-See [§ Support][support] for ways to get help.
+See [§ Contribute][mdxjs-community-contribute] on our website for ways to get
+started.
+See [§ Support][mdxjs-community-support] for ways to get help.
 
-This project has a [code of conduct][coc].
-By interacting with this repository, organization, or community you agree to
-abide by its terms.
+This project has a [code of conduct][health-coc].
+By interacting with this repository,
+organization,
+or community you agree to abide by its terms.
 
 ## License
 
-[MIT][] © [Titus Wormer][author]
+[MIT][file-license] © [Titus Wormer][wooorm]
 
-[acorn-options]: https://github.com/acornjs/acorn/blob/520547b/acorn/src/acorn.d.ts#L578
+<!-- Definitions -->
 
 [api-options]: #options
 
 [api-remark-mdx]: #unifieduseremarkmdx-options
 
-[author]: https://wooorm.com
+[badge-build-image]: https://github.com/mdx-js/mdx/workflows/main/badge.svg
 
-[backers-badge]: https://opencollective.com/unified/backers/badge.svg
+[badge-build-url]: https://github.com/mdx-js/mdx/actions
 
-[build]: https://github.com/mdx-js/mdx/actions
+[badge-coverage-image]: https://img.shields.io/codecov/c/github/mdx-js/mdx.svg
 
-[build-badge]: https://github.com/mdx-js/mdx/workflows/main/badge.svg
+[badge-coverage-url]: https://codecov.io/github/mdx-js/mdx
 
-[chat]: https://github.com/mdx-js/mdx/discussions
+[badge-downloads-image]: https://img.shields.io/npm/dm/remark-mdx.svg
 
-[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
+[badge-downloads-url]: https://www.npmjs.com/package/remark-mdx
 
-[coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
+[badge-size-image]: https://img.shields.io/bundlejs/size/remark-mdx
 
-[collective]: https://opencollective.com/unified
-
-[contribute]: https://mdxjs.com/community/contribute/
-
-[coverage]: https://codecov.io/github/mdx-js/mdx
-
-[coverage-badge]: https://img.shields.io/codecov/c/github/mdx-js/mdx/main.svg
-
-[downloads]: https://www.npmjs.com/package/remark-mdx
-
-[downloads-badge]: https://img.shields.io/npm/dm/remark-mdx.svg
-
-[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
+[badge-size-url]: https://bundlejs.com/?q=remark-mdx
 
 [esmsh]: https://esm.sh
 
-[integrations]: https://mdxjs.com/getting-started/#integrations
+[file-license]: https://github.com/mdx-js/mdx/blob/main/packages/remark-mdx/license
 
-[mdast-util-from-markdown]: https://github.com/syntax-tree/mdast-util-from-markdown
+[github-acorn-options]: https://github.com/acornjs/acorn/blob/520547b/acorn/src/acorn.d.ts#L578
 
-[mdast-util-mdx]: https://github.com/syntax-tree/mdast-util-mdx
+[github-gist-esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
-[mdx]: https://mdxjs.com/packages/mdx/
+[github-mdast-util-from-markdown]: https://github.com/syntax-tree/mdast-util-from-markdown
 
-[mit]: https://github.com/mdx-js/mdx/blob/main/packages/remark-mdx/license
+[github-mdast-util-mdx]: https://github.com/syntax-tree/mdast-util-mdx
 
-[npm]: https://docs.npmjs.com/cli/install
+[github-remark]: https://github.com/remarkjs/remark
 
-[remark]: https://github.com/remarkjs/remark
+[github-remark-rehype]: https://github.com/remarkjs/remark-rehype
 
-[remark-rehype]: https://github.com/remarkjs/remark-rehype
+[github-unified]: https://github.com/unifiedjs/unified
 
-[security]: https://mdxjs.com/getting-started/#security
+[health-coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
 
-[size]: https://bundlephobia.com/result?p=remark-mdx
+[mdxjs-community-contribute]: https://mdxjs.com/community/contribute/
 
-[size-badge]: https://img.shields.io/bundlephobia/minzip/remark-mdx.svg
+[mdxjs-community-support]: https://mdxjs.com/community/support/
 
-[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
+[mdxjs-docs-getting-started-integrations]: https://mdxjs.com/docs/getting-started/#integrations
 
-[support]: https://mdxjs.com/community/support/
+[mdxjs-docs-getting-started-security]: https://mdxjs.com/docs/getting-started/#security
+
+[mdxjs-packages-mdx]: https://mdxjs.com/packages/mdx/
+
+[npmjs-install]: https://docs.npmjs.com/cli/install
 
 [typescript]: https://www.typescriptlang.org
 
-[unified]: https://github.com/unifiedjs/unified
+[wooorm]: https://wooorm.com

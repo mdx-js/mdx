@@ -52,7 +52,7 @@ export function useMDXComponents(components) {
  * Provider for MDX context.
  *
  * @param {Readonly<Props>} properties
- *   Properties.
+ *   Configuration.
  * @returns {VNode}
  *   Element.
  * @satisfies {Component}

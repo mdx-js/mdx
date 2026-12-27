@@ -14,7 +14,7 @@
 module.exports = loader
 
 /**
- * Webpack loader
+ * Compile MDX to JS with webpack (5+).
  *
  * @todo once webpack supports ESM loaders, remove this wrapper.
  *

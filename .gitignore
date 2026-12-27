@@ -1,10 +1,10 @@
 .DS_Store
-coverage/
-node_modules/
 *.d.cts
 *.d.ts
 *.map
 *.tsbuildinfo
 /public/
+coverage/
+node_modules/
 !/packages/mdx/lib/types.d.ts
 !/website/types.d.ts

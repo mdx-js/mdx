@@ -3,6 +3,7 @@
  */
 
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import fs from 'node:fs/promises'
 import * as module from 'node:module'
 import {test} from 'node:test'
@@ -105,75 +106,105 @@ test('@mdx-js/node-loader', async function (t) {
   })
 })
 
-test(
-  'createLoaderSync loads MDX and supports synchronous configuration',
-  {skip: typeof module.registerHooks !== 'function'},
-  async function () {
-    const mdxUrl = new URL('sync-loader.mdx', import.meta.url)
-    const mdUrl = new URL('sync-loader.note', import.meta.url)
-    const jsUrl = new URL('sync-loader-fixture.js', import.meta.url)
-    let transformations = 0
-    const hooks = module.registerHooks(
-      createLoaderSync({
-        mdExtensions: ['.note'],
-        remarkPlugins: [
-          () => () => {
-            transformations++
-          }
-        ]
-      })
+test('createLoaderSync loads MDX and supports synchronous configuration', async function () {
+  const mdxUrl = new URL('sync-loader.mdx', import.meta.url)
+  const mdUrl = new URL('sync-loader.note', import.meta.url)
+  const jsUrl = new URL('sync-loader-fixture.js', import.meta.url)
+  let transformations = 0
+  const loader = createLoaderSync({
+    mdExtensions: ['.note'],
+    remarkPlugins: [
+      () => () => {
+        transformations++
+      }
+    ]
+  })
+
+  try {
+    await fs.writeFile(
+      mdxUrl,
+      'export function Message() { return <>World!</> }\n\n# Hello, <Message />'
+    )
+    await fs.writeFile(mdUrl, '# Hello, markdown!')
+    await fs.writeFile(jsUrl, 'export const value = 42')
+    const mdx = /** @type {MDXModule} */ (
+      await importSyncFixture(mdxUrl, loader)
+    )
+    const markdown = /** @type {MDXModule} */ (
+      await importSyncFixture(mdUrl, loader)
     )
 
-    try {
-      await fs.writeFile(
-        mdxUrl,
-        'export function Message() { return <>World!</> }\n\n# Hello, <Message />'
-      )
-      await fs.writeFile(mdUrl, '# Hello, markdown!')
-      await fs.writeFile(jsUrl, 'export const value = 42')
-      /** @type {MDXModule} */
-      const mdx = await import(mdxUrl.href)
-      /** @type {MDXModule} */
-      const markdown = await import(mdUrl.href)
-
-      assert.equal(
-        renderToStaticMarkup(React.createElement(mdx.default)),
-        '<h1>Hello, World!</h1>'
-      )
-      assert.equal(
-        renderToStaticMarkup(React.createElement(markdown.default)),
-        '<h1>Hello, markdown!</h1>'
-      )
-      /** @type {{value: number}} */
-      const javascript = await import(jsUrl.href)
-      assert.equal(javascript.value, 42)
-      assert.equal(transformations, 2)
-    } finally {
-      hooks.deregister()
-      await Promise.all(
-        [mdxUrl, mdUrl, jsUrl].map((url) => fs.rm(url, {force: true}))
-      )
-    }
-  }
-)
-
-test(
-  'createLoaderSync rejects asynchronous plugins',
-  {skip: typeof module.registerHooks !== 'function'},
-  async function () {
-    const mdxUrl = new URL('sync-loader-async.mdx', import.meta.url)
-    const hooks = module.registerHooks(
-      createLoaderSync({
-        remarkPlugins: [() => async () => {}]
-      })
+    assert.equal(
+      renderToStaticMarkup(React.createElement(mdx.default)),
+      '<h1>Hello, World!</h1>'
     )
+    assert.equal(
+      renderToStaticMarkup(React.createElement(markdown.default)),
+      '<h1>Hello, markdown!</h1>'
+    )
+    const javascript = /** @type {{value: number}} */ (
+      await importSyncFixture(jsUrl, loader)
+    )
+    assert.equal(javascript.value, 42)
+    assert.equal(transformations, 2)
+  } finally {
+    await Promise.all(
+      [mdxUrl, mdUrl, jsUrl].map((url) => fs.rm(url, {force: true}))
+    )
+  }
+})
 
+test('createLoaderSync rejects asynchronous plugins', async function () {
+  const mdxUrl = new URL('sync-loader-async.mdx', import.meta.url)
+  const loader = createLoaderSync({
+    remarkPlugins: [() => async () => {}]
+  })
+
+  try {
+    await fs.writeFile(mdxUrl, '# Hello!')
+    await assert.rejects(importSyncFixture(mdxUrl, loader), /finished async/)
+  } finally {
+    await fs.rm(mdxUrl, {force: true})
+  }
+})
+
+/**
+ * Import through native synchronous hooks when available, otherwise exercise
+ * the hook directly on older Node versions and import its returned source.
+ *
+ * @param {URL} url
+ *   Fixture URL.
+ * @param {ReturnType<typeof createLoaderSync>} loader
+ *   Hooks to test.
+ * @returns {Promise<unknown>}
+ *   Imported module.
+ */
+async function importSyncFixture(url, loader) {
+  if (typeof module.registerHooks === 'function') {
+    const hooks = module.registerHooks(loader)
     try {
-      await fs.writeFile(mdxUrl, '# Hello!')
-      await assert.rejects(import(mdxUrl.href), /finished async/)
+      return await import(url.href)
     } finally {
       hooks.deregister()
-      await fs.rm(mdxUrl, {force: true})
     }
   }
-)
+
+  const result = loader.load(
+    url.href,
+    {conditions: ['node', 'import'], format: undefined, importAttributes: {}},
+    function (href) {
+      assert.equal(href, url.href)
+      assert.equal(url.pathname.endsWith('.js'), true)
+      return {format: 'module', source: readFileSync(url, 'utf8')}
+    }
+  )
+  assert.equal(result.format, 'module')
+  assert.equal(typeof result.source, 'string')
+  const compiledUrl = new URL(url.href + '.mjs')
+  try {
+    await fs.writeFile(compiledUrl, /** @type {string} */ (result.source))
+    return await import(compiledUrl.href)
+  } finally {
+    await fs.rm(compiledUrl, {force: true})
+  }
+}

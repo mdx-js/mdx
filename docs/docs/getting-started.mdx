@@ -14,8 +14,9 @@ export const navSortSelf = 2
 This article explains how to integrate MDX into your project.
 It shows how to use MDX with your bundler and JSX runtime of choice. {/* more */}
 To understand how the MDX format works,
-we recommend that you start with [§ What is MDX][what].
-See [§ Using MDX][use] when you’re all set up and ready to use MDX.
+we recommend that you start with [§ What is MDX][mdxjs-docs-what-is-mdx].
+See [§ Using MDX][mdxjs-docs-using-mdx] when you’re all set up and ready to use
+MDX.
 
 ## Contents
 
@@ -45,12 +46,12 @@ Note that we do compile JSX to JavaScript for you so you don’t have to set tha
 up.
 
 All `@mdx-js/*` packages are written in modern JavaScript.
-A [Node.js][node-js] version of 16 or later is needed to use them.
+A [Node.js][nodejs] version of 16 or later is needed to use them.
 Our packages are also [ESM only][github-gist-esm].
 
 <Note type="info">
   **Note**: Using Rust instead of Node.js?
-  Try [`mdxjs-rs`][mdxjs-rs]!
+  Try [`mdxjs-rs`][github-mdxjs-rs]!
 </Note>
 
 ## Quick start
@@ -63,28 +64,29 @@ The easiest way to get started is to use an integration for your bundler if you
 have one:
 
 * if you use **esbuild** (or Bun),
-  install and configure [`@mdx-js/esbuild`][mdx-esbuild]
+  install and configure [`@mdx-js/esbuild`][mdxjs-packages-esbuild]
 * if you use **Rollup** (or Vite),
-  install and configure [`@mdx-js/rollup`][mdx-rollup]
+  install and configure [`@mdx-js/rollup`][mdxjs-packages-rollup]
 * if you use **webpack** (or Next.js),
-  install and configure [`@mdx-js/loader`][mdx-loader]
+  install and configure [`@mdx-js/loader`][mdxjs-packages-loader]
 
 You can also use MDX without bundlers:
 
 * you can import MDX files in **Node.js** with
-  [`@mdx-js/node-loader`][mdx-node-loader]
-* you can use our core compiler [`@mdx-js/mdx`][mdx-mdx] to compile MDX files
-* you can use our core compiler [`@mdx-js/mdx`][mdx-mdx] to
-  [evaluate][api-evaluate] (compile *and run*) MDX files
+  [`@mdx-js/node-loader`][mdxjs-packages-node-loader]
+* you can use our core compiler [`@mdx-js/mdx`][mdxjs-packages-mdx] to compile
+  MDX files
+* you can use our core compiler [`@mdx-js/mdx`][mdxjs-packages-mdx] to
+  [evaluate][mdxjs-packages-mdx-evaluate] (compile *and run*) MDX files
 
 For more info on these tools,
 see their dedicated sections:
-[¶ Next.js][site-generator-next],
-[¶ Node.js][js-engine-node],
-[¶ Rollup][bundler-rollup],
-[¶ Vite][build-system-vite],
-[¶ esbuild][bundler-esbuild], and
-[¶ webpack][bundler-webpack].
+[¶ Next.js][section-nextjs],
+[¶ Node.js][section-nodejs],
+[¶ Rollup][section-rollup],
+[¶ Vite][section-vite],
+[¶ esbuild][section-esbuild], and
+[¶ webpack][section-webpack].
 
 ### JSX
 
@@ -93,41 +95,42 @@ it’s time to configure your JSX runtime.
 
 * if you use **React**,
   that’s the default;
-  optionally install and configure [`@mdx-js/react`][mdx-react]
+  optionally install and configure [`@mdx-js/react`][mdxjs-packages-react]
 * if you use **Preact**,
-  set [`jsxImportSource` in `ProcessorOptions`][api-processor-options] to
-  `'preact'`;
-  optionally install and configure [`@mdx-js/preact`][mdx-preact]
+  set [`jsxImportSource` in
+  `ProcessorOptions`][mdxjs-packages-mdx-processor-options] to `'preact'`;
+  optionally install and configure [`@mdx-js/preact`][mdxjs-packages-preact]
 * if you use **Svelte**,
-  install [`svelte-jsx`][svelte-jsx],
-  and set [`jsxImportSource` in `ProcessorOptions`][api-processor-options] to
-  `'svelte-jsx'`
+  install [`svelte-jsx`][github-svelte-jsx],
+  and set [`jsxImportSource` in
+  `ProcessorOptions`][mdxjs-packages-mdx-processor-options] to `'svelte-jsx'`
 * if you use **Vue**,
-  set [`jsxImportSource` in `ProcessorOptions`][api-processor-options] to
-  `'vue'`;
-  optionally install and configure [`@mdx-js/vue`][mdx-vue]
+  set [`jsxImportSource` in
+  `ProcessorOptions`][mdxjs-packages-mdx-processor-options] to `'vue'`;
+  optionally install and configure [`@mdx-js/vue`][mdxjs-packages-vue]
 * if you use **Solid**,
-  set [`jsxImportSource` in `ProcessorOptions`][api-processor-options] to
-  `'solid-js/h'`
+  set [`jsxImportSource` in
+  `ProcessorOptions`][mdxjs-packages-mdx-processor-options] to `'solid-js/h'`
 * if you use **Emotion**,
-  set [`jsxImportSource` in `ProcessorOptions`][api-processor-options] to
+  set [`jsxImportSource` in
+  `ProcessorOptions`][mdxjs-packages-mdx-processor-options] to
   `'@emotion/react'`
 * if you use **Theme UI**,
-  install and configure [`@mdx-js/react`][mdx-react],
+  install and configure [`@mdx-js/react`][mdxjs-packages-react],
   then wrap your MDX content in a `<ThemeProvider />`
 
 Other JSX runtimes are supported by setting
-[`jsxImportSource` in `ProcessorOptions`][api-processor-options].
+[`jsxImportSource` in `ProcessorOptions`][mdxjs-packages-mdx-processor-options].
 
 For more info on these tools,
 see their dedicated sections:
-[¶ Emotion][jsx-runtime-emotion],
-[¶ Preact][jsx-runtime-preact],
-[¶ React][jsx-runtime-react],
-[¶ Solid][jsx-runtime-solid],
-[¶ Svelte][jsx-runtime-svelte],
-[¶ Theme UI][jsx-runtime-theme-ui], and
-[¶ Vue][jsx-runtime-vue].
+[¶ Emotion][section-emotion],
+[¶ Preact][section-preact],
+[¶ React][section-react],
+[¶ Solid][section-solid],
+[¶ Svelte][section-svelte],
+[¶ Theme UI][section-theme-ui], and
+[¶ Vue][section-vue].
 
 ### Editor
 
@@ -135,17 +138,17 @@ You can enhance the experience of using MDX by adding support of it to your
 editor:
 
 * if you use **VS Code**,
-  try [`mdx-js/mdx-analyzer`][mdx-analyzer]
+  try [`mdx-js/mdx-analyzer`][github-mdx-analyzer]
 * if you use **Vim**,
-  try [`jxnblk/vim-mdx-js`][vim-mdx-js]
+  try [`jxnblk/vim-mdx-js`][github-vim-mdx-js]
 * if you use **Sublime Text**,
-  try [`jonsuh/mdx-sublime`][mdx-sublime]
+  try [`jonsuh/mdx-sublime`][github-mdx-sublime]
 * if you use **JetBrains IntelliJ/WebStorm**,
-  try [`JetBrains/mdx-intellij-plugin`][mdx-intellij-plugin]
+  try [`JetBrains/mdx-intellij-plugin`][github-mdx-intellij-plugin]
 
 The syntax highlighting that powers our VS Code extension and that is used
 to highlight code blocks on GitHub is maintained at
-[`wooorm/markdown-tm-language`][markdown-tm-language].
+[`wooorm/markdown-tm-language`][github-markdown-tm-language].
 
 ### Types
 
@@ -173,7 +176,7 @@ Our packages are typed with [TypeScript][].
 For types to work,
 the `JSX` namespace must be typed.
 This is done by installing and using the types of your framework,
-such as [`@types/react`][definitely-typed-react],
+such as [`@types/react`][github-types-react],
 then augmenting the `mdx/types.js` module.
 
 ```ts twoslash path="example.ts"
@@ -185,7 +188,7 @@ declare module 'mdx/types.js' {
 ```
 
 To enable types for imported `.mdx`, `.md`, etc.,
-install and use [`@types/mdx`][definitely-typed-mdx].
+install and use [`@types/mdx`][github-types-mdx].
 This package also exports several useful types,
 such as `MDXComponents` which represents the `components` prop.
 You can import them like so:
@@ -208,7 +211,7 @@ you might want to look into using `<iframe>`s with `sandbox`,
 but security is hard,
 and that doesn’t seem to be 100%.
 For Node.js,
-[vm2][] sounds interesting.
+[vm2][github-vm2] sounds interesting.
 But you should probably also sandbox the whole OS using Docker or similar,
 perform rate limiting,
 and make sure processes can be killed when taking too long.
@@ -236,14 +239,16 @@ and make sure processes can be killed when taking too long.
 </details>
 
 We support [esbuild][].
-Install and configure the esbuild plugin [`@mdx-js/esbuild`][mdx-esbuild].
-[Configure your JSX runtime][jsx] depending on which one (React, Preact, Vue,
+Install and configure the esbuild plugin
+[`@mdx-js/esbuild`][mdxjs-packages-esbuild].
+[Configure your JSX runtime][section-jsx] depending on which one (React, Preact,
+Vue,
 etc.) you use.
 
 To use more modern JavaScript features than what your users support,
 [configure esbuild’s `target`][esbuild-target].
 
-See also [¶ Bun][javascript-engines-bun],
+See also [¶ Bun][section-bun],
 which you might be using,
 for more info.
 
@@ -280,14 +285,17 @@ for more info.
 </details>
 
 We support [Rollup][].
-Install and configure the Rollup plugin [`@mdx-js/rollup`][mdx-rollup].
-[Configure your JSX runtime][jsx] depending on which one (React, Preact, Vue,
+Install and configure the Rollup plugin
+[`@mdx-js/rollup`][mdxjs-packages-rollup].
+[Configure your JSX runtime][section-jsx] depending on which one (React, Preact,
+Vue,
 etc.) you use.
 
 To use more modern JavaScript features than what your users support,
-[install and configure `@rollup/plugin-babel`][mdx-rollup-babel].
+[install and configure
+`@rollup/plugin-babel`][mdxjs-packages-rollup-combine-with-babel].
 
-See also [¶ Vite][build-system-vite],
+See also [¶ Vite][section-vite],
 if you use Rollup through it,
 for more info.
 
@@ -329,14 +337,17 @@ for more info.
 </details>
 
 We support [webpack][].
-Install and configure the webpack loader [`@mdx-js/loader`][mdx-loader].
-[Configure your JSX runtime][jsx] depending on which one (React, Preact, Vue,
+Install and configure the webpack loader
+[`@mdx-js/loader`][mdxjs-packages-loader].
+[Configure your JSX runtime][section-jsx] depending on which one (React, Preact,
+Vue,
 etc.) you use.
 
 To use more modern JavaScript features than what your users support,
-[install and configure `babel-loader`][mdx-loader-babel].
+[install and configure
+`babel-loader`][mdxjs-packages-loader-combine-with-babel].
 
-See also [¶ Next.js][site-generator-next],
+See also [¶ Next.js][section-nextjs],
 if you use webpack through it,
 for more info.
 
@@ -362,8 +373,10 @@ for more info.
 </details>
 
 We support [Vite][].
-Install and configure the Rollup plugin [`@mdx-js/rollup`][mdx-rollup].
-[Configure your JSX runtime][jsx] depending on which one (React, Preact, Vue,
+Install and configure the Rollup plugin
+[`@mdx-js/rollup`][mdxjs-packages-rollup].
+[Configure your JSX runtime][section-jsx] depending on which one (React, Preact,
+Vue,
 etc.) you use.
 
 To use more modern JavaScript features than what your users support,
@@ -389,20 +402,21 @@ To use more modern JavaScript features than what your users support,
   ```
 </Note>
 
-See also [¶ Rollup][bundler-rollup] which is used in Vite and see
-[¶ Vue][jsx-runtime-vue] if you’re using that,
+See also [¶ Rollup][section-rollup] which is used in Vite and see
+[¶ Vue][section-vue] if you’re using that,
 for more info.
 
 ### Linters
 
 #### ESLint
 
-You can lint your MDX code with [ESLint][] using [`eslint-mdx`][eslint-mdx].
+You can lint your MDX code with [ESLint][] using
+[`eslint-mdx`][github-eslint-mdx].
 
 #### mdxlint
 
-You can lint your MDX code with [`remark-lint`][remark-lint] and other
-[remark plugins][] using [`mdxlint`][mdxlint].
+You can lint your MDX code with [`remark-lint`][github-remark-lint] and other
+[remark plugins][github-remark-plugins] using [`mdxlint`][github-mdxlint].
 
 ### Compilers
 
@@ -627,13 +641,13 @@ See [`gatsby-plugin-mdx`][gatsby-plugin-mdx] on how to use MDX with Gatsby.
   ```
 </details>
 
-[Next.js][next] has its own MDX integration.
-Install and configure [`@next/mdx`][next-mdx].
+[Next.js][nextjs] has its own MDX integration.
+Install and configure [`@next/mdx`][github-next-mdx].
 
 Do not use `providerImportSource` and `@mdx-js/react` with Next to inject
 components.
 Add an `mdx-components.tsx` (in `src/` or `/`) file instead.
-See [Configuring MDX on `nextjs.org`][next-configuring-mdx] for more info.
+See [Configuring MDX on `nextjs.org`][nextjs-mdx] for more info.
 
 #### Parcel
 
@@ -644,7 +658,7 @@ on how to use MDX with Parcel.
 <Note type="info">
   **Note**: the official Parcel plugin is currently not maintained.
   For a maintained alternative,
-  try [`parcel-transformer-mdx`][parcel-transformer-mdx].
+  try [`parcel-transformer-mdx`][github-parcel-transformer-mdx].
 </Note>
 
 ### JSX runtimes
@@ -662,14 +676,14 @@ on how to use MDX with Parcel.
 </details>
 
 [Emotion][] is supported when
-[`jsxImportSource` in `ProcessorOptions`][api-processor-options] is set to
-`'@emotion/react'`.
-You can optionally install and configure [`@mdx-js/react`][mdx-react] to
-support context based component passing.
+[`jsxImportSource` in `ProcessorOptions`][mdxjs-packages-mdx-processor-options]
+is set to `'@emotion/react'`.
+You can optionally install and configure [`@mdx-js/react`][mdxjs-packages-react]
+to support context based component passing.
 
-See also [¶ React][jsx-runtime-react],
+See also [¶ React][section-react],
 which is used in Emotion,
-and see [¶ Rollup][bundler-rollup] and [¶ webpack][bundler-webpack],
+and see [¶ Rollup][section-rollup] and [¶ webpack][section-webpack],
 which you might be using,
 for more info.
 
@@ -704,20 +718,28 @@ for more info.
   )
   ```
 
-  Can be used with:
+  Can be used with a module to register our Node.js hooks:
+
+  ```js path="register.js"
+  import {register} from 'node:module'
+
+  register('@mdx-js/node-loader', import.meta.url)
+  ```
+
+  …and running:
 
   ```sh
-  node --loader=@mdx-js/node-loader example.js
+  node --import ./register.js example.js
   ```
 </details>
 
-[Ink][] uses the React JSX runtime,
+[Ink][github-ink] uses the React JSX runtime,
 so set that up.
 You will need to swap HTML elements out for Ink’s components.
-See [§ Table of components][table-of-components] for what those are and Ink’s
-docs on what they can be replaced with.
+See [§ Table of components][mdxjs-table-of-components] for what those are and
+Ink’s docs on what they can be replaced with.
 
-See also [¶ Node.js][js-engine-node] and [¶ React][jsx-runtime-react] for more
+See also [¶ Node.js][section-nodejs] and [¶ React][section-react] for more
 info.
 
 #### Preact
@@ -733,23 +755,24 @@ info.
 </details>
 
 Preact is supported when [`jsxImportSource` in
-`ProcessorOptions`][api-processor-options] is set to `'preact'`.
-You can optionally install and configure [`@mdx-js/preact`][mdx-preact] to
-support context based component passing.
+`ProcessorOptions`][mdxjs-packages-mdx-processor-options] is set to `'preact'`.
+You can optionally install and configure
+[`@mdx-js/preact`][mdxjs-packages-preact] to support context based component
+passing.
 
-See also [¶ Rollup][bundler-rollup], [¶ esbuild][bundler-esbuild], and
-[¶ webpack][bundler-webpack],
+See also [¶ Rollup][section-rollup], [¶ esbuild][section-esbuild], and
+[¶ webpack][section-webpack],
 which you might be using,
 for more info.
 
 #### React
 
 React is supported by default.
-You can optionally install and configure [`@mdx-js/react`][mdx-react] to
-support context based component passing.
+You can optionally install and configure [`@mdx-js/react`][mdxjs-packages-react]
+to support context based component passing.
 
-See also [¶ Rollup][bundler-rollup], [¶ esbuild][bundler-esbuild], and
-[¶ webpack][bundler-webpack],
+See also [¶ Rollup][section-rollup], [¶ esbuild][section-esbuild], and
+[¶ webpack][section-webpack],
 which you might be using,
 for more info.
 
@@ -771,11 +794,11 @@ See [`@theme-ui/mdx`][theme-ui-mdx] on how to use MDX with Theme UI.
 </details>
 
 Svelte is supported when [`jsxImportSource` in
-`ProcessorOptions`][api-processor-options] is set to
-[`'svelte-jsx'`][svelte-jsx].
+`ProcessorOptions`][mdxjs-packages-mdx-processor-options] is set to
+[`'svelte-jsx'`][github-svelte-jsx].
 
-See also [¶ Rollup][bundler-rollup], [¶ esbuild][bundler-esbuild], and
-[¶ webpack][bundler-webpack],
+See also [¶ Rollup][section-rollup], [¶ esbuild][section-esbuild], and
+[¶ webpack][section-webpack],
 which you might be using,
 for more info.
 
@@ -792,11 +815,11 @@ for more info.
 </details>
 
 Vue is supported when [`jsxImportSource` in
-`ProcessorOptions`][api-processor-options] is set to `'vue'`.
-You can optionally install and configure [`@mdx-js/vue`][mdx-vue] to
+`ProcessorOptions`][mdxjs-packages-mdx-processor-options] is set to `'vue'`.
+You can optionally install and configure [`@mdx-js/vue`][mdxjs-packages-vue] to
 support context based component passing.
 
-See also [¶ Vite][build-system-vite],
+See also [¶ Vite][section-vite],
 which you might be using,
 for more info.
 
@@ -813,9 +836,10 @@ for more info.
 </details>
 
 Solid is supported when [`jsxImportSource` in
-`ProcessorOptions`][api-processor-options] is set to `'solid-js/h'`.
+`ProcessorOptions`][mdxjs-packages-mdx-processor-options] is set to
+`'solid-js/h'`.
 
-See also [¶ Rollup][bundler-rollup] and [¶ Vite][build-system-vite],
+See also [¶ Rollup][section-rollup] and [¶ Vite][section-vite],
 which you might be using,
 for more info.
 
@@ -824,13 +848,13 @@ for more info.
 #### Node.js
 
 MDX files can be imported in Node by using
-[`@mdx-js/node-loader`][mdx-node-loader].
+[`@mdx-js/node-loader`][mdxjs-packages-node-loader].
 See its readme on how to configure it.
 
 #### Bun
 
 MDX files can be imported in [Bun][] by using
-[`@mdx-js/esbuild`][mdx-esbuild].
+[`@mdx-js/esbuild`][mdxjs-packages-esbuild].
 
 <details>
   <summary>Expand example</summary>
@@ -852,13 +876,12 @@ MDX files can be imported in [Bun][] by using
 ## Further reading
 
 * If you want to use MDX content in your project,
-  see [§ Using MDX][use]
+  see [§ Using MDX][mdxjs-docs-using-mdx]
 * If you’re getting errors integrating MDX,
-  see [§ Troubleshooting MDX][trouble] or [§ Support][support]
+  see [§ Troubleshooting MDX][mdxjs-docs-troubleshooting-mdx] or [§
+  Support][mdxjs-community-support]
 
-[api-evaluate]: /packages/mdx/#evaluatefile-options
-
-[api-processor-options]: /packages/mdx/#processoroptions
+{/* Definitions */}
 
 [astro]: https://astro.build/
 
@@ -866,19 +889,7 @@ MDX files can be imported in [Bun][] by using
 
 [astro-mdx]: https://docs.astro.build/en/guides/integrations-guide/mdx/
 
-[build-system-vite]: #vite
-
 [bun]: https://bun.sh
-
-[bundler-esbuild]: #esbuild
-
-[bundler-rollup]: #rollup
-
-[bundler-webpack]: #webpack
-
-[definitely-typed-mdx]: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/mdx
-
-[definitely-typed-react]: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/react
 
 [docusaurus]: https://docusaurus.io
 
@@ -892,114 +903,130 @@ MDX files can be imported in [Bun][] by using
 
 [eslint]: https://eslint.org
 
-[eslint-mdx]: https://github.com/mdx-js/eslint-mdx
-
 [gatsby]: https://www.gatsbyjs.com
 
 [gatsby-plugin-mdx]: https://www.gatsbyjs.com/plugins/gatsby-plugin-mdx/
 
+[github-eslint-mdx]: https://github.com/mdx-js/eslint-mdx
+
 [github-gist-esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
-[ink]: https://github.com/vadimdemedes/ink
+[github-ink]: https://github.com/vadimdemedes/ink
 
-[javascript-engines-bun]: #bun
+[github-markdown-tm-language]: https://github.com/wooorm/markdown-tm-language
 
-[js-engine-node]: #nodejs
+[github-mdx-analyzer]: https://github.com/mdx-js/mdx-analyzer
 
-[jsx]: #jsx
+[github-mdx-intellij-plugin]: https://github.com/JetBrains/intellij-plugins/tree/master/mdx
 
-[jsx-runtime-emotion]: #emotion
+[github-mdx-sublime]: https://github.com/jonsuh/mdx-sublime
 
-[jsx-runtime-preact]: #preact
+[github-mdxjs-rs]: https://github.com/wooorm/mdxjs-rs
 
-[jsx-runtime-react]: #react
+[github-mdxlint]: https://github.com/remcohaszing/mdxlint
 
-[jsx-runtime-solid]: #solid
+[github-next-mdx]: https://github.com/vercel/next.js/tree/canary/packages/next-mdx
 
-[jsx-runtime-svelte]: #svelte
+[github-parcel-transformer-mdx]: https://github.com/EasyWebApp/Parcel-transformer-MDX
 
-[jsx-runtime-theme-ui]: #theme-ui
+[github-remark-lint]: https://github.com/remarkjs/remark-lint
 
-[jsx-runtime-vue]: #vue
+[github-remark-plugins]: https://github.com/remarkjs/remark/blob/main/doc/plugins.md
 
-[markdown-tm-language]: https://github.com/wooorm/markdown-tm-language
+[github-svelte-jsx]: https://github.com/kenoxa/svelte-jsx
 
-[mdx-analyzer]: https://github.com/mdx-js/mdx-analyzer
+[github-types-mdx]: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/mdx
 
-[mdx-esbuild]: /packages/esbuild/
+[github-types-react]: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/react
 
-[mdx-intellij-plugin]: https://github.com/JetBrains/intellij-plugins/tree/master/mdx
+[github-vim-mdx-js]: https://github.com/jxnblk/vim-mdx-js
 
-[mdx-loader]: /packages/loader/
+[github-vm2]: https://github.com/patriksimek/vm2
 
-[mdx-loader-babel]: /packages/loader/#combine-with-babel
+[mdxjs-community-support]: /community/support/
 
-[mdx-mdx]: /packages/mdx/
+[mdxjs-docs-troubleshooting-mdx]: /docs/troubleshooting-mdx/
 
-[mdx-node-loader]: /packages/node-loader/
+[mdxjs-docs-using-mdx]: /docs/using-mdx/
 
-[mdx-preact]: /packages/preact/
+[mdxjs-docs-what-is-mdx]: /docs/what-is-mdx/
 
-[mdx-react]: /packages/react/
+[mdxjs-packages-esbuild]: /packages/esbuild/
 
-[mdx-rollup]: /packages/rollup/
+[mdxjs-packages-loader]: /packages/loader/
 
-[mdx-rollup-babel]: /packages/rollup/#combine-with-babel
+[mdxjs-packages-loader-combine-with-babel]: /packages/loader/#combine-with-babel
 
-[mdx-sublime]: https://github.com/jonsuh/mdx-sublime
+[mdxjs-packages-mdx]: /packages/mdx/
 
-[mdx-vue]: /packages/vue/
+[mdxjs-packages-mdx-evaluate]: /packages/mdx/#evaluatefile-options
 
-[mdxjs-rs]: https://github.com/wooorm/mdxjs-rs
+[mdxjs-packages-mdx-processor-options]: /packages/mdx/#processoroptions
 
-[mdxlint]: https://github.com/remcohaszing/mdxlint
+[mdxjs-packages-node-loader]: /packages/node-loader/
 
-[next]: https://nextjs.org
+[mdxjs-packages-preact]: /packages/preact/
 
-[next-configuring-mdx]: https://nextjs.org/docs/pages/building-your-application/configuring/mdx
+[mdxjs-packages-react]: /packages/react/
 
-[next-mdx]: https://github.com/vercel/next.js/tree/canary/packages/next-mdx
+[mdxjs-packages-rollup]: /packages/rollup/
 
-[node-js]: https://nodejs.org
+[mdxjs-packages-rollup-combine-with-babel]: /packages/rollup/#combine-with-babel
+
+[mdxjs-packages-vue]: /packages/vue/
+
+[mdxjs-table-of-components]: /table-of-components/
+
+[nextjs]: https://nextjs.org
+
+[nextjs-mdx]: https://nextjs.org/docs/pages/building-your-application/configuring/mdx
+
+[nodejs]: https://nodejs.org
 
 [parcel]: https://parceljs.org
 
 [parcel-mdx]: https://parceljs.org/languages/mdx/
 
-[parcel-transformer-mdx]: https://github.com/EasyWebApp/Parcel-transformer-MDX
-
-[remark plugins]: https://github.com/remarkjs/remark/blob/main/doc/plugins.md
-
-[remark-lint]: https://github.com/remarkjs/remark-lint
-
 [rollup]: https://rollupjs.org
 
-[site-generator-next]: #nextjs
+[section-bun]: #bun
 
-[support]: /community/support/
+[section-emotion]: #emotion
 
-[svelte-jsx]: https://github.com/kenoxa/svelte-jsx
+[section-esbuild]: #esbuild
 
-[table-of-components]: /table-of-components/
+[section-jsx]: #jsx
+
+[section-nextjs]: #nextjs
+
+[section-nodejs]: #nodejs
+
+[section-preact]: #preact
+
+[section-react]: #react
+
+[section-rollup]: #rollup
+
+[section-solid]: #solid
+
+[section-svelte]: #svelte
+
+[section-theme-ui]: #theme-ui
+
+[section-vite]: #vite
+
+[section-vue]: #vue
+
+[section-webpack]: #webpack
 
 [theme-ui]: https://theme-ui.com
 
 [theme-ui-mdx]: https://theme-ui.com/mdx
 
-[trouble]: /docs/troubleshooting-mdx/
-
 [typescript]: https://www.typescriptlang.org
-
-[use]: /docs/using-mdx/
-
-[vim-mdx-js]: https://github.com/jxnblk/vim-mdx-js
 
 [vite]: https://vitejs.dev
 
 [vite-build-target]: https://vitejs.dev/guide/build.html#browser-compatibility
 
-[vm2]: https://github.com/patriksimek/vm2
-
 [webpack]: https://webpack.js.org
-
-[what]: /docs/what-is-mdx/

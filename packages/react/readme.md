@@ -1,12 +1,9 @@
 # `@mdx-js/react`
 
-[![Build][build-badge]][build]
-[![Coverage][coverage-badge]][coverage]
-[![Downloads][downloads-badge]][downloads]
-[![Size][size-badge]][size]
-[![Sponsors][sponsors-badge]][collective]
-[![Backers][backers-badge]][collective]
-[![Chat][chat-badge]][chat]
+[![Build][badge-build-image]][badge-build-url]
+[![Coverage][badge-coverage-image]][badge-coverage-url]
+[![Downloads][badge-downloads-image]][badge-downloads-url]
+[![Size][badge-size-image]][badge-size-url]
 
 React context for MDX.
 
@@ -19,11 +16,10 @@ React context for MDX.
 * [Install](#install)
 * [Use](#use)
 * [API](#api)
-  * [`MDXProvider(properties?)`](#mdxproviderproperties)
-  * [`useMDXComponents(components?)`](#usemdxcomponentscomponents)
+  * [`MDXProvider(properties)`](#mdxproviderproperties)
   * [`MergeComponents`](#mergecomponents)
   * [`Props`](#props)
-* [Types](#types)
+  * [`useMDXComponents(components?)`](#usemdxcomponentscomponents)
 * [Compatibility](#compatibility)
 * [Security](#security)
 * [Contribute](#contribute)
@@ -37,26 +33,21 @@ MDX.
 ## When should I use this?
 
 This package is **not needed** for MDX to work with React.
-See [¶ MDX provider in § Using MDX][use-provider] for when and how to use an MDX
-provider.
+See [¶ MDX provider in § Using MDX][mdxjs-docs-using-mdx-provider] for when and
+how to use an MDX provider.
 
 If you use Next.js, **do not use this**.
 Add an `mdx-components.tsx` (in `src/` or `/`) file instead.
-See [Configuring MDX on `nextjs.org`][next-configuring-mdx] for more info.
+See [Configuring MDX on `nextjs.org`][nextjs-mdx] for more info.
 
 ## Install
 
-This package is [ESM only][esm].
-In Node.js (version 16+), install with [npm][]:
+This package is [ESM only][github-gist-esm].
+In Node.js (version 16+),
+install with [npm][npmjs-install]:
 
 ```sh
 npm install @mdx-js/react
-```
-
-In Deno with [`esm.sh`][esmsh]:
-
-```tsx
-import {MDXProvider} from 'https://esm.sh/@mdx-js/react@3'
 ```
 
 In browsers with [`esm.sh`][esmsh]:
@@ -105,18 +96,28 @@ console.log(
 > +<Post components={components} />
 > ```
 
-See [¶ React in § Getting started][start-react] for how to get started with MDX
-and React.
-See [¶ MDX provider in § Using MDX][use-provider] for how to use an MDX
-provider.
+See [¶ React in § Getting started][mdxjs-docs-getting-started-react] for how to
+get started with MDX and React.
+See [¶ MDX provider in § Using MDX][mdxjs-docs-using-mdx-provider] for how to
+use an MDX provider.
 
 ## API
 
 This package exports the identifiers [`MDXProvider`][api-mdx-provider] and
 [`useMDXComponents`][api-use-mdx-components].
 There is no default export.
+It exports the additional [TypeScript][] types
+[`MergeComponents`][api-merge-components] and
+[`Props`][api-props].
 
-### `MDXProvider(properties?)`
+For types to work,
+make sure the TypeScript `JSX` namespace is typed.
+This is done by installing and using the types of your framework,
+such as [`@types/react`][github-types-react],
+then augmenting the `mdx/types.js` module.
+See [§ Types][mdxjs-docs-getting-started-types] on our website for information.
+
+### `MDXProvider(properties)`
 
 Provider for MDX context.
 
@@ -125,24 +126,9 @@ Provider for MDX context.
 * `properties` ([`Props`][api-props])
   — configuration
 
-##### Returns
-
-Element (`ReactElement`).
-
-### `useMDXComponents(components?)`
-
-Get current components from the MDX Context.
-
-###### Parameters
-
-* `components` ([`MDXComponents` from `mdx/types.js`][mdx-types-components]
-  or [`MergeComponents`][api-merge-components], optional)
-  — additional components to use or a function that creates them
-
 ###### Returns
 
-Current components ([`MDXComponents` from
-`mdx/types.js`][mdx-types-components]).
+Element (`ReactElement`).
 
 ### `MergeComponents`
 
@@ -150,65 +136,76 @@ Custom merge function (TypeScript type).
 
 ###### Parameters
 
-* `components` ([`MDXComponents` from `mdx/types.js`][mdx-types-components])
+* `currentComponents` ([`MDXComponents` from `mdx/types.js`][github-types-mdx])
   — current components from the context
 
 ###### Returns
 
 Additional components ([`MDXComponents` from
-`mdx/types.js`][mdx-types-components]).
+`mdx/types.js`][github-types-mdx]).
 
 ### `Props`
 
-Configuration for `MDXProvider` (TypeScript type).
+Configuration for [`MDXProvider`][api-mdx-provider] (TypeScript type).
 
 ###### Fields
 
-* `children` ([`ReactNode` from `react`][react-node],
+* `children` ([`ReactNode` from `react`][github-types-react],
   optional)
   — children
-* `components` ([`MDXComponents` from `mdx/types.js`][mdx-types-components]
+* `components` ([`MDXComponents` from `mdx/types.js`][github-types-mdx]
   or [`MergeComponents`][api-merge-components], optional)
   — additional components to use or a function that creates them
 * `disableParentContext` (`boolean`, default: `false`)
   — turn off outer component context
 
-## Types
+### `useMDXComponents(components?)`
 
-This package is fully typed with [TypeScript][].
-It exports the additional types [`MergeComponents`][api-merge-components] and
-[`Props`][api-props].
+Get current components from the MDX Context.
 
-For types to work, make sure the TypeScript `JSX` namespace is typed.
-This is done by installing and using the types of your framework, as in
-[`@types/react`](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/react).
+###### Parameters
+
+* `components` ([`MDXComponents` from `mdx/types.js`][github-types-mdx]
+  or [`MergeComponents`][api-merge-components], optional)
+  — additional components to use or a function that creates them
+
+###### Returns
+
+Current components ([`MDXComponents` from
+`mdx/types.js`][github-types-mdx]).
 
 ## Compatibility
 
 Projects maintained by the unified collective are compatible with maintained
 versions of Node.js.
 
-When we cut a new major release, we drop support for unmaintained versions of
-Node.
-This means we try to keep the current release line, `@mdx-js/react@^3`,
+When we cut a new major release,
+we drop support for unmaintained versions of Node.
+This means we try to keep the current release line,
+`@mdx-js/react@3`,
 compatible with Node.js 16.
 
 ## Security
 
-See [§ Security][security] on our website for information.
+See [§ Security][mdxjs-docs-getting-started-security] on our website for
+information.
 
 ## Contribute
 
-See [§ Contribute][contribute] on our website for ways to get started.
-See [§ Support][support] for ways to get help.
+See [§ Contribute][mdxjs-community-contribute] on our website for ways to get
+started.
+See [§ Support][mdxjs-community-support] for ways to get help.
 
-This project has a [code of conduct][coc].
-By interacting with this repository, organization, or community you agree to
-abide by its terms.
+This project has a [code of conduct][health-coc].
+By interacting with this repository,
+organization,
+or community you agree to abide by its terms.
 
 ## License
 
-[MIT][] © Compositor and [Vercel][]
+[MIT][file-license] © Compositor and [Vercel][]
+
+<!-- Definitions -->
 
 [api-mdx-provider]: #mdxproviderproperties
 
@@ -218,58 +215,50 @@ abide by its terms.
 
 [api-use-mdx-components]: #usemdxcomponentscomponents
 
-[backers-badge]: https://opencollective.com/unified/backers/badge.svg
+[badge-build-image]: https://github.com/mdx-js/mdx/workflows/main/badge.svg
 
-[build]: https://github.com/mdx-js/mdx/actions
+[badge-build-url]: https://github.com/mdx-js/mdx/actions
 
-[build-badge]: https://github.com/mdx-js/mdx/workflows/main/badge.svg
+[badge-coverage-image]: https://img.shields.io/codecov/c/github/mdx-js/mdx.svg
 
-[chat]: https://github.com/mdx-js/mdx/discussions
+[badge-coverage-url]: https://codecov.io/github/mdx-js/mdx
 
-[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
+[badge-downloads-image]: https://img.shields.io/npm/dm/@mdx-js/react.svg
 
-[coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
+[badge-downloads-url]: https://www.npmjs.com/package/@mdx-js/react
 
-[collective]: https://opencollective.com/unified
+[badge-size-image]: https://img.shields.io/bundlejs/size/@mdx-js/react
 
-[contribute]: https://mdxjs.com/community/contribute/
-
-[coverage]: https://codecov.io/github/mdx-js/mdx
-
-[coverage-badge]: https://img.shields.io/codecov/c/github/mdx-js/mdx/main.svg
-
-[downloads]: https://www.npmjs.com/package/@mdx-js/react
-
-[downloads-badge]: https://img.shields.io/npm/dm/@mdx-js/react.svg
-
-[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
+[badge-size-url]: https://bundlejs.com/?q=@mdx-js/react
 
 [esmsh]: https://esm.sh
 
-[mdx-types-components]: https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/types/mdx/types.d.ts#L65
+[file-license]: https://github.com/mdx-js/mdx/blob/main/packages/react/license
 
-[mit]: https://github.com/mdx-js/mdx/blob/main/packages/react/license
+[github-gist-esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
-[next-configuring-mdx]: https://nextjs.org/docs/pages/building-your-application/configuring/mdx
+[github-types-mdx]: https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/types/mdx/types.d.ts
 
-[npm]: https://docs.npmjs.com/cli/install
+[github-types-react]: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/react
 
-[react-node]: https://github.com/DefinitelyTyped/DefinitelyTyped/blob/HEAD/types/react/index.d.ts#L244
+[health-coc]: https://github.com/mdx-js/.github/blob/main/code-of-conduct.md
 
-[security]: https://mdxjs.com/getting-started/#security
+[mdxjs-community-contribute]: https://mdxjs.com/community/contribute/
 
-[size]: https://bundlejs.com/?q=@mdx-js/react
+[mdxjs-community-support]: https://mdxjs.com/community/support/
 
-[size-badge]: https://img.shields.io/bundlejs/size/@mdx-js/react
+[mdxjs-docs-getting-started-react]: https://mdxjs.com/docs/getting-started/#react
 
-[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
+[mdxjs-docs-getting-started-security]: https://mdxjs.com/docs/getting-started/#security
 
-[start-react]: https://mdxjs.com/getting-started/#react
+[mdxjs-docs-getting-started-types]: https://mdxjs.com/docs/getting-started/#types
 
-[support]: https://mdxjs.com/community/support/
+[mdxjs-docs-using-mdx-provider]: https://mdxjs.com/docs/using-mdx/#mdx-provider
+
+[nextjs-mdx]: https://nextjs.org/docs/pages/building-your-application/configuring/mdx
+
+[npmjs-install]: https://docs.npmjs.com/cli/install
 
 [typescript]: https://www.typescriptlang.org
-
-[use-provider]: https://mdxjs.com/docs/using-mdx/#mdx-provider
 
 [vercel]: https://vercel.com

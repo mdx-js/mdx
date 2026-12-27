@@ -15,9 +15,10 @@ export const navSortSelf = 1
 This article explains what the MDX format is.
 It shows how markdown, JSX, JavaScript expressions, and `import` and
 `export` statements in ESM can be used inside MDX. {/* more */}
-See [§ Getting started][start] for details on how to integrate MDX into your
-project.
-See [§ Using MDX][use] when you’re already all set up to use MDX.
+See [§ Getting started][mdxjs-docs-getting-started] for details on how to
+integrate MDX into your project.
+See [§ Using MDX][mdxjs-docs-using-mdx] when you’re already all set up to use
+MDX.
 
 ## Contents
 
@@ -35,7 +36,7 @@ See [§ Using MDX][use] when you’re already all set up to use MDX.
 
 To write and enjoy MDX, you should be familiar with both markdown
 (see this [cheat sheet and tutorial][commonmark-help] for help) and
-JavaScript (specifically [JSX][jsx-spec]).
+JavaScript (specifically [JSX][react-jsx-spec]).
 
 ## Markdown for the component era
 
@@ -142,7 +143,7 @@ something **strong**, and finally a little `code()`.
 
 Nonstandard markdown features (such as GFM, frontmatter, math, syntax
 highlighting) can be enabled with plugins (see
-[¶ Using plugins][using-plugins]).
+[¶ Using plugins][mdxjs-docs-extending-mdx-using-plugins]).
 
 Some markdown features don’t work in MDX:
 
@@ -175,8 +176,8 @@ More on how MDX differs from markdown is
 
 ### JSX
 
-[JSX][] is an extension to JavaScript that *looks* like HTML but makes it
-convenient to use components (reusable things).
+[JSX][react-jsx] is an extension to JavaScript that *looks* like HTML but makes
+it convenient to use components (reusable things).
 JSX is typically combined with a frontend framework like React, Preact, or Vue.
 These frameworks add support for components, which let you change repeating
 things like the following markup:
@@ -211,7 +212,7 @@ The following looks a lot like HTML:
 But as previously mentioned you can use components too.
 Note that components must be defined.
 You can import them, define them locally, or pass them in later (see
-[§ Using MDX][use]):
+[§ Using MDX][mdxjs-docs-using-mdx]):
 
 ```mdx
 <MyComponent id="123" />
@@ -240,7 +241,7 @@ Two 🍰 is: {Math.PI * 2}
 
 Expressions can contain whole JavaScript programs as long as they’re
 (wrapped in) an expression that evaluates to something that can be rendered.
-You can use an [IIFE][] like so:
+You can use an [IIFE][mdn-iife] like so:
 
 ```mdx
 {(function () {
@@ -338,25 +339,28 @@ Which causes an error as it is misnested.
 
 ## Further reading
 
-* If you want to use MDX in your project, see [§ Getting started][start];
-  see [§ Using MDX][use] when you’re already all set up
+* If you want to use MDX in your project, see [§ Getting
+  started][mdxjs-docs-getting-started];
+  see [§ Using MDX][mdxjs-docs-using-mdx] when you’re already all set up
 * If you’re getting errors when working with the format, see
-  [§ Troubleshooting MDX][trouble]
+  [§ Troubleshooting MDX][mdxjs-docs-troubleshooting-mdx]
+
+{/* Definitions */}
 
 [commonmark]: https://commonmark.org
 
 [commonmark-help]: https://commonmark.org/help/
 
-[iife]: https://developer.mozilla.org/en-US/docs/Glossary/IIFE
+[mdn-iife]: https://developer.mozilla.org/en-US/docs/Glossary/IIFE
 
-[jsx]: https://reactjs.org/docs/introducing-jsx.html
+[mdxjs-docs-extending-mdx-using-plugins]: /docs/extending-mdx/#using-plugins
 
-[jsx-spec]: https://react.github.io/jsx/
+[mdxjs-docs-getting-started]: /docs/getting-started/
 
-[start]: /docs/getting-started/
+[mdxjs-docs-troubleshooting-mdx]: /docs/troubleshooting-mdx/
 
-[trouble]: /docs/troubleshooting-mdx/
+[mdxjs-docs-using-mdx]: /docs/using-mdx/
 
-[use]: /docs/using-mdx/
+[react-jsx]: https://reactjs.org/docs/introducing-jsx.html
 
-[using-plugins]: /docs/extending-mdx/#using-plugins
+[react-jsx-spec]: https://react.github.io/jsx/
