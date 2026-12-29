@@ -346,6 +346,23 @@ test('@mdx-js/mdx: evaluate', async function (t) {
     }
   )
 
+  await t.test('should support shadowed globals', async function () {
+    const value = 'export const Error = 1, URL = 2\n\n{import.meta.url} <X />'
+
+    await assert.rejects(evaluate(value, runtime), /missing `options.baseUrl`/)
+
+    const result = await evaluate(value + '\n\nimport "./context/data.js"', {
+      baseUrl: import.meta.url,
+      ...runtime
+    })
+
+    assert.equal(result.Error, 1)
+    assert.equal(result.URL, 2)
+    assert.throws(function () {
+      renderToStaticMarkup(React.createElement(result.default))
+    }, /Expected component `X` to be defined/)
+  })
+
   await t.test('should support an `export * as from`', async function () {
     const result = await evaluate('export * as data from "./context/data.js"', {
       baseUrl: import.meta.url,

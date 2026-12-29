@@ -42,6 +42,7 @@ import {stringifyPosition} from 'unist-util-stringify-position'
 import {positionFromEstree} from 'unist-util-position-from-estree'
 import {specifiersToDeclarations} from '../util/estree-util-specifiers-to-declarations.js'
 import {toBinaryAddition} from '../util/estree-util-to-binary-addition.js'
+import {toGlobal} from '../util/to-global.js'
 import {
   toIdOrMemberExpression,
   toJsxIdOrMemberExpression
@@ -531,7 +532,7 @@ export function recmaJsxRewrite(options) {
               type: 'ThrowStatement',
               argument: {
                 type: 'NewExpression',
-                callee: {type: 'Identifier', name: 'Error'},
+                callee: toGlobal(visitors.scopes, 'Error'),
                 arguments: [toBinaryAddition(message)]
               }
             }

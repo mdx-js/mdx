@@ -25,6 +25,7 @@
       Statement,
       VariableDeclarator
  * } from 'estree-jsx'
+ * @import {Scope} from 'estree-util-scope'
  * @import {VFile} from 'vfile'
  * @import {ProcessorOptions} from '../core.js'
  */
@@ -39,6 +40,7 @@ import {declarationToExpression} from '../util/estree-util-declaration-to-expres
 import {isDeclaration} from '../util/estree-util-is-declaration.js'
 import {specifiersToDeclarations} from '../util/estree-util-specifiers-to-declarations.js'
 import {toIdOrMemberExpression} from '../util/estree-util-to-id-or-member-expression.js'
+import {toGlobal} from '../util/to-global.js'
 
 /**
  * Wrap the estree in `MDXContent`.
@@ -308,10 +310,13 @@ export function recmaDocument(options) {
 
     let usesImportMetaUrlVariable = false
     let usesResolveDynamicHelper = false
+    const visitors = createVisitors()
 
     if (baseHref || outputFormat === 'function-body') {
       walk(tree, {
         enter(node) {
+          visitors.enter(node)
+
           if (
             (node.type === 'ExportAllDeclaration' ||
               node.type === 'ExportNamedDeclaration' ||
@@ -387,7 +392,8 @@ export function recmaDocument(options) {
             create(node, replacement)
             this.replace(replacement)
           }
-        }
+        },
+        leave: visitors.exit
       })
     }
 
@@ -398,6 +404,7 @@ export function recmaDocument(options) {
 
       tree.body.push(
         resolveDynamicMdxSpecifier(
+          visitors.scopes,
           baseHref
             ? {type: 'Literal', value: baseHref}
             : {type: 'Identifier', name: '_importMetaUrl'}
@@ -410,7 +417,7 @@ export function recmaDocument(options) {
         outputFormat === 'function-body',
         'expected `function-body` when using dynamic url injection'
       )
-      tree.body.unshift(...createImportMetaUrlVariable())
+      tree.body.unshift(...createImportMetaUrlVariable(visitors.scopes))
     }
 
     /**
@@ -743,12 +750,14 @@ function injectPragma(tree, name, value) {
 }
 
 /**
+ * @param {ReadonlyArray<Scope>} scopes
+ *   Scopes.
  * @param {Expression} importMetaUrl
  *   Expression for `import.meta.url`.
  * @returns {FunctionDeclaration}
  *   Function that resolves a specifier.
  */
-function resolveDynamicMdxSpecifier(importMetaUrl) {
+function resolveDynamicMdxSpecifier(scopes, importMetaUrl) {
   return {
     type: 'FunctionDeclaration',
     id: {type: 'Identifier', name: '_resolveDynamicMdxSpecifier'},
@@ -788,7 +797,7 @@ function resolveDynamicMdxSpecifier(importMetaUrl) {
                 type: 'ExpressionStatement',
                 expression: {
                   type: 'NewExpression',
-                  callee: {type: 'Identifier', name: 'URL'},
+                  callee: toGlobal(scopes, 'URL'),
                   arguments: [{type: 'Identifier', name: 'd'}]
                 }
               },
@@ -854,7 +863,7 @@ function resolveDynamicMdxSpecifier(importMetaUrl) {
               type: 'MemberExpression',
               object: {
                 type: 'NewExpression',
-                callee: {type: 'Identifier', name: 'URL'},
+                callee: toGlobal(scopes, 'URL'),
                 arguments: [{type: 'Identifier', name: 'd'}, importMetaUrl]
               },
               property: {type: 'Identifier', name: 'href'},
@@ -874,10 +883,12 @@ function resolveDynamicMdxSpecifier(importMetaUrl) {
 }
 
 /**
+ * @param {ReadonlyArray<Scope>} scopes
+ *   Scopes.
  * @returns {Array<Statement>}
  *   Statements that define `_importMetaUrl`.
  */
-function createImportMetaUrlVariable() {
+function createImportMetaUrlVariable(scopes) {
   return [
     {
       type: 'VariableDeclaration',
@@ -902,7 +913,7 @@ function createImportMetaUrlVariable() {
         type: 'ThrowStatement',
         argument: {
           type: 'NewExpression',
-          callee: {type: 'Identifier', name: 'Error'},
+          callee: toGlobal(scopes, 'Error'),
           arguments: [
             {
               type: 'Literal',
