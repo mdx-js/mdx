@@ -108,9 +108,13 @@ function _createMdxContent(props) {
 
 export default function MDXContent(props = {}) {
   const {wrapper: MDXLayout} = props.components || {}
-  return MDXLayout
-    ? _jsx(MDXLayout, {...props, children: _jsx(_createMdxContent, {...props})})
-    : _createMdxContent(props)
+  if (MDXLayout) {
+    return _jsx(MDXLayout, {
+      ...props,
+      children: _jsx(_createMdxContent, {...props})
+    })
+  }
+  return _createMdxContent(props)
 }
 ```
 
@@ -451,13 +455,14 @@ Configuration for [`createProcessor`][api-create-processor] (TypeScript type).
 
   export default function MDXContent(props = {}) {
     const {wrapper: MDXLayout} = props.components || {}
-    return MDXLayout
-  -    ? _jsx(MDXLayout, {
-  -        ...props,
-  -        children: _jsx(_createMdxContent, props)
-  -      })
-  +    ? <MDXLayout {...props}><_createMdxContent {...props} /></MDXLayout>
-      : _createMdxContent(props)
+    if (MDXLayout) {
+  -    return _jsx(MDXLayout, {
+  -      ...props,
+  -      children: _jsx(_createMdxContent, {...props})
+  -    })
+  +    return <MDXLayout {...props}><_createMdxContent {...props} /></MDXLayout>
+    }
+    return _createMdxContent(props)
   }
   ```
 
@@ -673,9 +678,15 @@ Configuration for [`createProcessor`][api-create-processor] (TypeScript type).
   +    ...props.components
   +  }
 
-    return MDXLayout
-      ? _jsx(MDXLayout, {...props, children: _jsx(_createMdxContent, {})})
-      : _createMdxContent()
+    if (MDXLayout) {
+  +    _provideComponents()
+      return _jsx(MDXLayout, {
+        ...props,
+        children: _jsx(_createMdxContent, {...props})
+      })
+    }
+    return _createMdxContent(props)
+  }
   ```
 
   </details>

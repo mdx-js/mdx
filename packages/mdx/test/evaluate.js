@@ -473,4 +473,22 @@ test('@mdx-js/mdx: evaluate', async function (t) {
       )
     }
   )
+
+  await t.test('should always call a provider twice', async function () {
+    let calls = 0
+    const result = await evaluate('', {
+      ...runtime,
+      useMDXComponents() {
+        calls++
+        return {}
+      }
+    })
+
+    result.default({})
+    assert.equal(calls, 2)
+
+    calls = 0
+    result.default({components: {wrapper: 'div'}})
+    assert.equal(calls, 2)
+  })
 })

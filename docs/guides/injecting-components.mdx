@@ -78,15 +78,17 @@ changes when `providerImportSource: 'xxx'` is passed:
    const {Planet} = _components
    if (!Planet) _missingMdxReference('Planet', true)
    return _jsxs(_components.h1, {
-@@ -10,7 +16,7 @@ function _createMdxContent(props) {
+@@ -10,8 +16,9 @@ function _createMdxContent(props) {
  }
 
  export default function MDXContent(props = {}) {
 -  const {wrapper: MDXLayout} = props.components || {}
 +  const {wrapper: MDXLayout} = {..._provideComponents(), ...props.components}
-   return MDXLayout
-     ? _jsx(MDXLayout, {...props, children: _jsx(_createMdxContent, {...props})})
-     : _createMdxContent(props)
+   if (MDXLayout) {
++    _provideComponents()
+     return _jsx(MDXLayout, {
+       ...props,
+       children: _jsx(_createMdxContent, {...props})
 ```
 
 Observe that components have defaults (such as that `h1` will use `'h1'`) and
@@ -94,6 +96,7 @@ that components are taken from `props.components`.
 What changes is an added call to `_provideComponents`,
 which refers to an `useMDXComponents` export from the module we specified
 (`xxx`).
+As that can be a hook, we make sure to always call it equally often.
 
 We can use this interface to inject components from a file.
 In that file,

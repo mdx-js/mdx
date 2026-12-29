@@ -670,20 +670,28 @@ export function recmaDocument(options) {
       ]
     }
 
-    let result = /** @type {Expression} */ (element)
+    /** @type {Array<Statement>} */
+    let body = [
+      {type: 'ReturnStatement', argument: /** @type {Expression} */ (element)}
+    ]
 
     if (!hasInternalLayout) {
-      result = {
-        type: 'ConditionalExpression',
-        test: {type: 'Identifier', name: 'MDXLayout'},
-        consequent: result,
-        alternate: {
-          type: 'CallExpression',
-          callee: {type: 'Identifier', name: createMdxContentName},
-          arguments: [{type: 'Identifier', name: 'props'}],
-          optional: false
+      body = [
+        {
+          type: 'IfStatement',
+          test: {type: 'Identifier', name: 'MDXLayout'},
+          consequent: {type: 'BlockStatement', body}
+        },
+        {
+          type: 'ReturnStatement',
+          argument: {
+            type: 'CallExpression',
+            callee: {type: 'Identifier', name: createMdxContentName},
+            arguments: [{type: 'Identifier', name: 'props'}],
+            optional: false
+          }
         }
-      }
+      ]
     }
 
     let argument =
@@ -736,10 +744,7 @@ export function recmaDocument(options) {
           right: {type: 'ObjectExpression', properties: []}
         }
       ],
-      body: {
-        type: 'BlockStatement',
-        body: [{type: 'ReturnStatement', argument: result}]
-      }
+      body: {type: 'BlockStatement', body}
     }
 
     return [

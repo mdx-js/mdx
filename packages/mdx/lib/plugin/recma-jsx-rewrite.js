@@ -35,6 +35,7 @@
  *   Tag names.
  */
 
+import {ok as assert} from 'devlop'
 import {name as isIdentifierName} from 'estree-util-is-identifier-name'
 import {createVisitors} from 'estree-util-scope'
 import {walk} from 'estree-walker'
@@ -393,6 +394,36 @@ export function recmaJsxRewrite(options) {
                 type: 'VariableDeclaration',
                 kind: 'const',
                 declarations
+              })
+            }
+          }
+
+          // Providers can be hooks: always call them twice.
+          if (providerImportSource) {
+            const mdxName = functionInfo.node.data?._mdxName
+            /** @type {Array<Statement> | undefined} */
+            let body
+
+            if (mdxName === '_createMdxContent' && statements.length === 0) {
+              body = statements
+            } else if (mdxName === 'MDXContent' && actual.length > 0) {
+              assert(node.body.type === 'BlockStatement')
+              const layout = node.body.body[0]
+              assert(layout.type === 'IfStatement')
+              assert(layout.consequent.type === 'BlockStatement')
+              body = layout.consequent.body
+            }
+
+            if (body) {
+              importProvider = true
+              body.unshift({
+                type: 'ExpressionStatement',
+                expression: {
+                  type: 'CallExpression',
+                  callee: {type: 'Identifier', name: provideComponentsName},
+                  arguments: [],
+                  optional: false
+                }
               })
             }
           }
