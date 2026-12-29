@@ -90,7 +90,7 @@
     "remark-toc": "^9.0.0",
     "rollup": "^4.0.0",
     "type-coverage": "^2.0.0",
-    "typescript": "^6.0.0",
+    "typescript": "^7.0.0",
     "unified": "^11.0.0",
     "unist-util-mdx-define": "^1.0.0",
     "unist-util-remove-position": "^5.0.0",
