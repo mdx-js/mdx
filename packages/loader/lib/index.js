@@ -34,6 +34,8 @@ const marker = /** @type {WebpackCompiler} */ ({})
 /** @type {WeakMap<WebpackCompiler, Map<CompileOptions, Process>>} */
 const cache = new WeakMap()
 
+const fields = /** @type {const} */ (['cause', 'note', 'url'])
+
 /**
  * Compile MDX to JS with webpack (5+).
  *
@@ -87,9 +89,13 @@ export function loader(value, callback) {
 
   const context = this.context
   const filePath = this.resourcePath
+  /* c8 ignore next -- `thread-loader@3` has no `getLogger`. */
+  const logger = this.getLogger ? this.getLogger() : console
 
   process({value, path: filePath}).then(
     function (file) {
+      for (const message of file.messages) log(logger, message)
+
       callback(
         undefined,
         Buffer.from(file.value),
@@ -110,4 +116,25 @@ export function loader(value, callback) {
       callback(error)
     }
   )
+}
+
+/**
+ * @param {Pick<Console, 'info' | 'log' | 'warn'>} logger
+ *   Logger.
+ * @param {VFileMessage} message
+ *   Message.
+ * @returns {undefined}
+ *   Nothing.
+ */
+function log(logger, message) {
+  const level = typeof message.fatal === 'boolean' ? 'warn' : 'info'
+  const id = [message.source, message.ruleId].filter(Boolean).join(':')
+  logger[level](
+    message.name + ': ' + message.reason + (id ? ' (' + id + ')' : '')
+  )
+
+  // Shown with `stats.logging: 'log'`.
+  for (const field of fields) {
+    if (message[field]) logger.log('  ' + field + ': ' + message[field])
+  }
 }

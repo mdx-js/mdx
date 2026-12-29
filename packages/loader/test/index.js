@@ -1,5 +1,6 @@
 /**
  * @import {MDXContent} from 'mdx/types.js'
+ * @import {VFile} from 'vfile'
  * @import {Configuration, Stats} from 'webpack'
  */
 
@@ -229,6 +230,57 @@ webpack.mdx:1:22: Unexpected end of file in expression, expected a corresponding
 
     function two() {
       calls.two++
+    }
+  })
+
+  await t.test('should log messages', async function () {
+    const folderUrl = new URL('./', import.meta.url)
+    const mdxUrl = new URL('webpack.mdx', import.meta.url)
+
+    await fs.writeFile(mdxUrl, '')
+
+    const result = await webpack({
+      context: fileURLToPath(folderUrl),
+      entry: './webpack.mdx',
+      mode: 'none',
+      module: {
+        rules: [
+          {
+            loader: '@mdx-js/loader',
+            options: {remarkPlugins: [plugin]},
+            test: /\.mdx$/
+          }
+        ]
+      },
+      output: {filename: 'webpack.cjs', path: fileURLToPath(folderUrl)}
+    })
+
+    await fs.rm(mdxUrl)
+    await fs.rm(new URL('webpack.cjs', folderUrl))
+
+    const logging = result?.toJson({logging: 'log'}).logging || {}
+    const prefix = fileURLToPath(mdxUrl) + ':1:1: '
+
+    assert.deepEqual(
+      Object.values(logging)[0].entries.map((d) => [d.type, d.message]),
+      [
+        ['info', prefix + 'a'],
+        ['warn', prefix + 'b (c:d)'],
+        ['log', '  cause: Error: e'],
+        ['log', '  note: f'],
+        ['log', '  url: g']
+      ]
+    )
+
+    function plugin() {
+      /** @type {(tree: unknown, file: VFile) => undefined} */
+      return function (_, file) {
+        file.info('a')
+        const cause = new Error('e')
+        const message = file.message('b', {cause, ruleId: 'd', source: 'c'})
+        message.note = 'f'
+        message.url = 'g'
+      }
     }
   })
 
