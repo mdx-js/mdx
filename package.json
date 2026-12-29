@@ -6,7 +6,6 @@
   ],
   "bugs": "https://github.com/mdx-js/mdx/issues",
   "devDependencies": {
-    "@babel/types": "^7.0.0",
     "@docsearch/css": "^5.0.0",
     "@docsearch/js": "^5.0.0",
     "@floating-ui/dom": "^1.0.0",

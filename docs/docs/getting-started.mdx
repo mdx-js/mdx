@@ -430,7 +430,6 @@ You can lint your MDX code with [`remark-lint`][github-remark-lint] and other
   ```js twoslash path="plugin.js"
   /**
    * @import {ParseResult, ParserOptions} from '@babel/parser'
-   * @import {File} from '@babel/types'
    * @import {Program} from 'estree'
    * @import {Plugin} from 'unified'
    */
@@ -452,7 +451,7 @@ You can lint your MDX code with [`remark-lint`][github-remark-lint] and other
    *
    * @param {string} value
    * @param {ParserOptions} options
-   * @returns {ParseResult<File>}
+   * @returns {ParseResult}
    */
   function babelParserWithMdx(value, options) {
     /** @type {string | undefined} */
@@ -465,7 +464,7 @@ You can lint your MDX code with [`remark-lint`][github-remark-lint] and other
         {value, path: options.sourceFilename},
         {recmaPlugins: [recmaBabel] /* jsxImportSource: …, otherOptions… */}
       )
-      return /** @type {ParseResult<File>} */ (file.result)
+      return /** @type {ParseResult} */ (file.result)
     }
 
     return parse(value, options)
@@ -502,7 +501,6 @@ You can lint your MDX code with [`remark-lint`][github-remark-lint] and other
   // @filename: plugin.js
   /**
    * @import {ParseResult, ParserOptions} from '@babel/parser'
-   * @import {File} from '@babel/types'
    * @import {Program} from 'estree'
    * @import {Plugin} from 'unified'
    */
@@ -524,7 +522,7 @@ You can lint your MDX code with [`remark-lint`][github-remark-lint] and other
    *
    * @param {string} value
    * @param {ParserOptions} options
-   * @returns {ParseResult<File>}
+   * @returns {ParseResult}
    */
   function babelParserWithMdx(value, options) {
     /** @type {string | undefined} */
@@ -537,7 +535,7 @@ You can lint your MDX code with [`remark-lint`][github-remark-lint] and other
         {value, path: options.sourceFilename},
         {recmaPlugins: [recmaBabel] /* jsxImportSource: …, otherOptions… */}
       )
-      return /** @type {ParseResult<File>} */ (file.result)
+      return /** @type {ParseResult} */ (file.result)
     }
 
     return parse(value, options)
