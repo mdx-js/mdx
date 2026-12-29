@@ -132,7 +132,7 @@ import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
 import {unified} from 'unified'
 import {recmaBuildJsxTransform} from './plugin/recma-build-jsx-transform.js'
-import {recmaDocument} from './plugin/recma-document.js'
+import {createDocumentTransforms} from './plugin/recma-document.js'
 import {recmaJsxRewrite} from './plugin/recma-jsx-rewrite.js'
 import {rehypeRemoveRaw} from './plugin/rehype-remove-raw.js'
 import {remarkMarkAndUnravel} from './plugin/remark-mark-and-unravel.js'
@@ -195,6 +195,9 @@ export function createProcessor(options) {
     )
   }
 
+  const {wrapDocument, finalizeModule} = createDocumentTransforms(settings)
+  const deferModule =
+    settings.outputFormat === 'function-body' && settings.recmaPlugins?.length
   const pipeline = unified().use(remarkParse)
 
   if (settings.format !== 'md') {
@@ -221,8 +224,11 @@ export function createProcessor(options) {
     // @ts-expect-error: `Program` is close enough to a `Node`,
     // but type inference has trouble with it and bridges.
     .use(rehypeRecma, settings)
-    .use(recmaDocument, settings)
-    .use(recmaJsxRewrite, settings)
+    .use(() => wrapDocument)
+
+  if (!deferModule) pipeline.use(() => finalizeModule)
+
+  pipeline.use(recmaJsxRewrite, settings)
 
   if (!settings.jsx) {
     pipeline.use(recmaBuildJsx, settings).use(recmaBuildJsxTransform, settings)
@@ -232,6 +238,8 @@ export function createProcessor(options) {
     .use(recmaJsx)
     .use(recmaStringify, settings)
     .use(settings.recmaPlugins || [])
+
+  if (deferModule) pipeline.use(() => finalizeModule)
 
   // @ts-expect-error: TS doesn’t get the plugins we added with if-statements.
   return pipeline

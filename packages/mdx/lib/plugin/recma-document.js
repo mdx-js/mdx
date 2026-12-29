@@ -17,7 +17,6 @@
       JSXFragment,
       Literal,
       ModuleDeclaration,
-      Node,
       Program,
       Property,
       SimpleLiteral,
@@ -45,14 +44,14 @@ import {getScopes} from '../util/get-scopes.js'
 import {toGlobal} from '../util/to-global.js'
 
 /**
- * Wrap the estree in `MDXContent`.
+ * Wrap the estree in `MDXContent` and finish the module after recma plugins.
  *
  * @param {Readonly<ProcessorOptions>} options
  *   Configuration.
  * @returns
- *   Transform.
+ *   Document transforms.
  */
-export function recmaDocument(options) {
+export function createDocumentTransforms(options) {
   const baseUrl = options.baseUrl || undefined
   const baseHref = typeof baseUrl === 'object' ? baseUrl.href : baseUrl
   const outputFormat = options.outputFormat || 'program'
@@ -64,6 +63,8 @@ export function recmaDocument(options) {
   const jsxImportSource = options.jsxImportSource || 'react'
   const jsxRuntime = options.jsxRuntime || 'automatic'
 
+  return {wrapDocument, finalizeModule}
+
   /**
    * @param {Program} tree
    *   Tree.
@@ -72,27 +73,16 @@ export function recmaDocument(options) {
    * @returns {undefined}
    *   Nothing.
    */
-  return function (tree, file) {
+  function wrapDocument(tree, file) {
     const scopes = getScopes(tree)
     const mdxContentName = generateName(scopes, 'MDXContent')
     const createMdxContentName = generateName(scopes, '_createMdxContent')
-    const importMetaUrlName = generateName(scopes, '_importMetaUrl')
-    const resolveDynamicMdxSpecifierName = generateName(
-      scopes,
-      '_resolveDynamicMdxSpecifier'
-    )
-    /** @type {Array<[string, string] | string>} */
-    const exportedValues = []
     /** @type {Array<Directive | ModuleDeclaration | Statement>} */
     const replacement = []
-    /** @type {Array<SpreadElement>} */
-    const spreads = []
     /** @type {ExportDefaultDeclaration | ExportSpecifier | undefined} */
     let layout
     /** @type {boolean | undefined} */
     let content
-    /** @type {Node} */
-    let child
 
     if (jsxRuntime === 'classic' && pragmaFrag) {
       injectPragma(tree, '@jsxFrag', pragmaFrag)
@@ -117,7 +107,7 @@ export function recmaDocument(options) {
         )
       }
 
-      handleEsm({
+      replacement.push({
         type: 'ImportDeclaration',
         specifiers: [
           {
@@ -132,7 +122,7 @@ export function recmaDocument(options) {
 
     // Find the `export default`, the JSX expression, and leave the rest
     // (import/exports) as they are.
-    for (child of tree.body) {
+    for (const child of tree.body) {
       // ```tsx
       // export default properties => <>{properties.children}</>
       // ```
@@ -233,7 +223,7 @@ export function recmaDocument(options) {
               source: from
             }
             create(specifier, declaration)
-            handleEsm(declaration)
+            replacement.push(declaration)
 
             return false
           }
@@ -243,20 +233,8 @@ export function recmaDocument(options) {
 
         // If there are other things imported, keep it.
         if (child.specifiers.length > 0) {
-          handleExport(child)
+          replacement.push(child)
         }
-      }
-      // ```tsx
-      // export {a, b as c}
-      // export * from 'a'
-      // ```
-      else if (
-        child.type === 'ExportNamedDeclaration' ||
-        child.type === 'ExportAllDeclaration'
-      ) {
-        handleExport(child)
-      } else if (child.type === 'ImportDeclaration') {
-        handleEsm(child)
       } else if (
         child.type === 'ExpressionStatement' &&
         (child.expression.type === 'JSXElement' ||
@@ -291,9 +269,60 @@ export function recmaDocument(options) {
       )
     }
 
-    exportedValues.push([mdxContentName, 'default'])
+    tree.body = replacement
+  }
+
+  /**
+   * Resolve module specifiers and lower ESM after plugins have added their
+   * exports and statements, so the return includes all exports and runs last.
+   *
+   * @param {Program} tree
+   *   Tree.
+   * @returns {undefined}
+   *   Nothing.
+   */
+  function finalizeModule(tree) {
+    if (outputFormat === 'program' && !baseHref) return
+
+    const scopes = getScopes(tree)
+    const importMetaUrlName = generateName(scopes, '_importMetaUrl')
+    const resolveDynamicMdxSpecifierName = generateName(
+      scopes,
+      '_resolveDynamicMdxSpecifier'
+    )
+    /** @type {Array<[string, string] | string>} */
+    const exportedValues = []
+    /** @type {Array<Directive | ModuleDeclaration | Statement>} */
+    const replacement = []
+    /** @type {Array<SpreadElement>} */
+    const spreads = []
+    /** @type {string | undefined} */
+    let mdxContentName
+
+    for (const child of tree.body) {
+      if (
+        child.type === 'ExportNamedDeclaration' ||
+        child.type === 'ExportAllDeclaration'
+      ) {
+        handleExport(child)
+      } else if (child.type === 'ImportDeclaration') {
+        handleEsm(child)
+      } else {
+        if (
+          child.type === 'FunctionDeclaration' &&
+          child.data?._mdxName === 'MDXContent'
+        ) {
+          assert(child.id, 'expected a named MDX content function')
+          mdxContentName = child.id.name
+        }
+
+        replacement.push(child)
+      }
+    }
 
     if (outputFormat === 'function-body') {
+      assert(mdxContentName, 'expected an MDX content function')
+      exportedValues.push([mdxContentName, 'default'])
       replacement.push({
         type: 'ReturnStatement',
         argument: {
@@ -436,7 +465,11 @@ export function recmaDocument(options) {
         outputFormat === 'function-body',
         'expected `function-body` when using dynamic url injection'
       )
-      tree.body.unshift(
+      // Keep the strict mode directive at the start of the function.
+      const first = tree.body[0]
+      tree.body.splice(
+        'directive' in first && first.directive ? 1 : 0,
+        0,
         ...createImportMetaUrlVariable(scopes, importMetaUrlName)
       )
     }
@@ -482,7 +515,7 @@ export function recmaDocument(options) {
         // export {a, b as c}
         // export {a, b as c} from 'd'
         // ```
-        for (child of node.specifiers) {
+        for (const child of node.specifiers) {
           if (child.exported.type === 'Identifier') {
             exportedValues.push(child.exported.name)
             /* c8 ignore next 5 -- to do: <https://github.com/mdx-js/mdx/issues/2536> */

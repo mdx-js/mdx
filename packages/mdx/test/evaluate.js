@@ -1,7 +1,12 @@
+/**
+ * @import {Program} from 'estree-jsx'
+ */
+
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {evaluate, evaluateSync, compile} from '@mdx-js/mdx'
 import * as provider from '@mdx-js/react'
+import {parse} from 'acorn'
 import {renderToStaticMarkup} from 'react-dom/server'
 import * as runtime from 'react/jsx-runtime'
 import * as developmentRuntime from 'react/jsx-dev-runtime'
@@ -56,6 +61,46 @@ test('@mdx-js/mdx: evaluate', async function (t) {
       '<h1>hi!</h1>'
     )
   })
+
+  await t.test(
+    'should evaluate exports and statements added by recma plugins',
+    async function () {
+      const result = await evaluate(
+        'export let a = 1\nexport const url = import.meta.url\n\n# hi',
+        {
+          ...runtime,
+          baseUrl: import.meta.url,
+          recmaPlugins: [plugin]
+        }
+      )
+
+      assert.equal(result.a, 2)
+      assert.equal(result.b, 1)
+      assert.equal(result.url, import.meta.url)
+      assert.equal(
+        renderToStaticMarkup(React.createElement(result.default)),
+        '<h1>hi</h1>'
+      )
+
+      function plugin() {
+        /**
+         * @param {Program} tree
+         *   Tree.
+         * @returns {undefined}
+         *   Nothing.
+         */
+        return function (tree) {
+          const extra = /** @type {Program} */ (
+            parse('export const b = a; a = 2', {
+              ecmaVersion: 'latest',
+              sourceType: 'module'
+            })
+          )
+          tree.body.push(...extra.body)
+        }
+      }
+    }
+  )
 
   await t.test('should evaluate (sync)', async function () {
     const result = evaluateSync('# hi!', runtime)
