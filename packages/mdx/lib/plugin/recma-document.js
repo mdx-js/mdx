@@ -40,6 +40,8 @@ import {declarationToExpression} from '../util/estree-util-declaration-to-expres
 import {isDeclaration} from '../util/estree-util-is-declaration.js'
 import {specifiersToDeclarations} from '../util/estree-util-specifiers-to-declarations.js'
 import {toIdOrMemberExpression} from '../util/estree-util-to-id-or-member-expression.js'
+import {generateName} from '../util/generate-name.js'
+import {getScopes} from '../util/get-scopes.js'
 import {toGlobal} from '../util/to-global.js'
 
 /**
@@ -71,13 +73,20 @@ export function recmaDocument(options) {
    *   Nothing.
    */
   return function (tree, file) {
+    const scopes = getScopes(tree)
+    const mdxContentName = generateName(scopes, 'MDXContent')
+    const createMdxContentName = generateName(scopes, '_createMdxContent')
+    const importMetaUrlName = generateName(scopes, '_importMetaUrl')
+    const resolveDynamicMdxSpecifierName = generateName(
+      scopes,
+      '_resolveDynamicMdxSpecifier'
+    )
     /** @type {Array<[string, string] | string>} */
     const exportedValues = []
     /** @type {Array<Directive | ModuleDeclaration | Statement>} */
     const replacement = []
     /** @type {Array<SpreadElement>} */
     const spreads = []
-    let exportAllCount = 0
     /** @type {ExportDefaultDeclaration | ExportSpecifier | undefined} */
     let layout
     /** @type {boolean | undefined} */
@@ -255,7 +264,12 @@ export function recmaDocument(options) {
       ) {
         content = true
         replacement.push(
-          ...createMdxContent(child.expression, outputFormat, Boolean(layout))
+          ...createMdxContent(
+            mdxContentName,
+            createMdxContentName,
+            child.expression,
+            Boolean(layout)
+          )
         )
       } else {
         // This catch-all branch is because plugins might add other things.
@@ -268,11 +282,16 @@ export function recmaDocument(options) {
     // If there was no JSX content at all, add an empty function.
     if (!content) {
       replacement.push(
-        ...createMdxContent(undefined, outputFormat, Boolean(layout))
+        ...createMdxContent(
+          mdxContentName,
+          createMdxContentName,
+          undefined,
+          Boolean(layout)
+        )
       )
     }
 
-    exportedValues.push(['MDXContent', 'default'])
+    exportedValues.push([mdxContentName, 'default'])
 
     if (outputFormat === 'function-body') {
       replacement.push({
@@ -310,13 +329,10 @@ export function recmaDocument(options) {
 
     let usesImportMetaUrlVariable = false
     let usesResolveDynamicHelper = false
-    const visitors = createVisitors()
 
     if (baseHref || outputFormat === 'function-body') {
       walk(tree, {
         enter(node) {
-          visitors.enter(node)
-
           if (
             (node.type === 'ExportAllDeclaration' ||
               node.type === 'ExportNamedDeclaration' ||
@@ -365,7 +381,10 @@ export function recmaDocument(options) {
             /** @type {CallExpression} */
             const replacement = {
               type: 'CallExpression',
-              callee: {type: 'Identifier', name: '_resolveDynamicMdxSpecifier'},
+              callee: {
+                type: 'Identifier',
+                name: resolveDynamicMdxSpecifierName
+              },
               arguments: [node.source],
               optional: false
             }
@@ -388,12 +407,11 @@ export function recmaDocument(options) {
             /** @type {Identifier | SimpleLiteral} */
             const replacement = baseHref
               ? {type: 'Literal', value: baseHref}
-              : {type: 'Identifier', name: '_importMetaUrl'}
+              : {type: 'Identifier', name: importMetaUrlName}
             create(node, replacement)
             this.replace(replacement)
           }
-        },
-        leave: visitors.exit
+        }
       })
     }
 
@@ -404,10 +422,11 @@ export function recmaDocument(options) {
 
       tree.body.push(
         resolveDynamicMdxSpecifier(
-          visitors.scopes,
+          scopes,
+          resolveDynamicMdxSpecifierName,
           baseHref
             ? {type: 'Literal', value: baseHref}
-            : {type: 'Identifier', name: '_importMetaUrl'}
+            : {type: 'Identifier', name: importMetaUrlName}
         )
       )
     }
@@ -417,7 +436,9 @@ export function recmaDocument(options) {
         outputFormat === 'function-body',
         'expected `function-body` when using dynamic url injection'
       )
-      tree.body.unshift(...createImportMetaUrlVariable(visitors.scopes))
+      tree.body.unshift(
+        ...createImportMetaUrlVariable(scopes, importMetaUrlName)
+      )
     }
 
     /**
@@ -427,6 +448,9 @@ export function recmaDocument(options) {
      *   Nothing.
      */
     function handleExport(node) {
+      /** @type {string | undefined} */
+      let exportAllName
+
       if (node.type === 'ExportNamedDeclaration') {
         // ```tsx
         // export function a() {}
@@ -469,28 +493,30 @@ export function recmaDocument(options) {
           }
         }
       } else {
-        const name = '_exportAll' + ++exportAllCount
+        exportAllName = generateName(scopes, '_exportAll')
 
         if (node.exported?.type === 'Identifier') {
-          exportedValues.push([name, node.exported.name])
+          exportedValues.push([exportAllName, node.exported.name])
         } else {
           spreads.push({
             type: 'SpreadElement',
-            argument: {type: 'Identifier', name}
+            argument: {type: 'Identifier', name: exportAllName}
           })
         }
       }
 
-      handleEsm(node)
+      handleEsm(node, exportAllName)
     }
 
     /**
      * @param {ExportAllDeclaration | ExportNamedDeclaration | ImportDeclaration} node
      *   Export or import node.
+     * @param {string | undefined} [exportAllName]
+     *   Name for `_exportAll`, if `node` is an `ExportAllDeclaration`.
      * @returns {undefined}
      *   Nothing.
      */
-    function handleEsm(node) {
+    function handleEsm(node, exportAllName) {
       /** @type {ModuleDeclaration | Statement | undefined} */
       let replace
       /** @type {Expression} */
@@ -515,7 +541,7 @@ export function recmaDocument(options) {
           // export {a, b as c} from 'd'
           // //=> const {a, c: b} = await import('d')
           // export * from 'a'
-          // //=> const _exportAll0 = await import('a')
+          // //=> const _exportAll = await import('a')
           // ```
           /** @type {ImportExpression} */
           const argument = {type: 'ImportExpression', source: node.source}
@@ -528,23 +554,24 @@ export function recmaDocument(options) {
             node.specifiers.length === 0
           ) {
             replace = {type: 'ExpressionStatement', expression: init}
+          } else if (node.type === 'ExportAllDeclaration') {
+            assert(exportAllName, 'expected `exportAllName`')
+            replace = {
+              type: 'VariableDeclaration',
+              kind: 'const',
+              declarations: [
+                {
+                  type: 'VariableDeclarator',
+                  id: {type: 'Identifier', name: exportAllName},
+                  init
+                }
+              ]
+            }
           } else {
             replace = {
               type: 'VariableDeclaration',
               kind: 'const',
-              declarations:
-                node.type === 'ExportAllDeclaration'
-                  ? [
-                      {
-                        type: 'VariableDeclarator',
-                        id: {
-                          type: 'Identifier',
-                          name: '_exportAll' + exportAllCount
-                        },
-                        init
-                      }
-                    ]
-                  : specifiersToDeclarations(node.specifiers, init)
+              declarations: specifiersToDeclarations(node.specifiers, init)
             }
           }
         } else if (node.declaration) {
@@ -588,16 +615,23 @@ export function recmaDocument(options) {
   }
 
   /**
+   * @param {string} mdxContentName
+   *   Name for `MDXContent`.
+   * @param {string} createMdxContentName
+   *   Name for `_createMdxContent`.
    * @param {Readonly<Expression> | undefined} content
    *   Content.
-   * @param {'function-body' | 'program'} outputFormat
-   *   Output format.
    * @param {boolean | undefined} [hasInternalLayout=false]
    *   Whether there’s an internal layout (default: `false`).
    * @returns {Array<ExportDefaultDeclaration | FunctionDeclaration>}
    *   Functions.
    */
-  function createMdxContent(content, outputFormat, hasInternalLayout) {
+  function createMdxContent(
+    mdxContentName,
+    createMdxContentName,
+    content,
+    hasInternalLayout
+  ) {
     /** @type {JSXElement} */
     const element = {
       type: 'JSXElement',
@@ -621,7 +655,7 @@ export function recmaDocument(options) {
           type: 'JSXElement',
           openingElement: {
             type: 'JSXOpeningElement',
-            name: {type: 'JSXIdentifier', name: '_createMdxContent'},
+            name: {type: 'JSXIdentifier', name: createMdxContentName},
             attributes: [
               {
                 type: 'JSXSpreadAttribute',
@@ -645,7 +679,7 @@ export function recmaDocument(options) {
         consequent: result,
         alternate: {
           type: 'CallExpression',
-          callee: {type: 'Identifier', name: '_createMdxContent'},
+          callee: {type: 'Identifier', name: createMdxContentName},
           arguments: [{type: 'Identifier', name: 'props'}],
           optional: false
         }
@@ -693,7 +727,8 @@ export function recmaDocument(options) {
     /** @type {FunctionDeclaration} */
     const declaration = {
       type: 'FunctionDeclaration',
-      id: {type: 'Identifier', name: 'MDXContent'},
+      id: {type: 'Identifier', name: mdxContentName},
+      data: {_mdxName: 'MDXContent'},
       params: [
         {
           type: 'AssignmentPattern',
@@ -711,7 +746,8 @@ export function recmaDocument(options) {
       {
         type: 'FunctionDeclaration',
         async: awaitExpression,
-        id: {type: 'Identifier', name: '_createMdxContent'},
+        id: {type: 'Identifier', name: createMdxContentName},
+        data: {_mdxName: '_createMdxContent'},
         params: [{type: 'Identifier', name: 'props'}],
         body: {
           type: 'BlockStatement',
@@ -752,15 +788,21 @@ function injectPragma(tree, name, value) {
 /**
  * @param {ReadonlyArray<Scope>} scopes
  *   Scopes.
+ * @param {string} resolveDynamicMdxSpecifierName
+ *   Name for `_resolveDynamicMdxSpecifier`.
  * @param {Expression} importMetaUrl
  *   Expression for `import.meta.url`.
  * @returns {FunctionDeclaration}
  *   Function that resolves a specifier.
  */
-function resolveDynamicMdxSpecifier(scopes, importMetaUrl) {
+function resolveDynamicMdxSpecifier(
+  scopes,
+  resolveDynamicMdxSpecifierName,
+  importMetaUrl
+) {
   return {
     type: 'FunctionDeclaration',
-    id: {type: 'Identifier', name: '_resolveDynamicMdxSpecifier'},
+    id: {type: 'Identifier', name: resolveDynamicMdxSpecifierName},
     generator: false,
     async: false,
     params: [{type: 'Identifier', name: 'd'}],
@@ -885,17 +927,19 @@ function resolveDynamicMdxSpecifier(scopes, importMetaUrl) {
 /**
  * @param {ReadonlyArray<Scope>} scopes
  *   Scopes.
+ * @param {string} importMetaUrlName
+ *   Name for `_importMetaUrl`.
  * @returns {Array<Statement>}
  *   Statements that define `_importMetaUrl`.
  */
-function createImportMetaUrlVariable(scopes) {
+function createImportMetaUrlVariable(scopes, importMetaUrlName) {
   return [
     {
       type: 'VariableDeclaration',
       declarations: [
         {
           type: 'VariableDeclarator',
-          id: {type: 'Identifier', name: '_importMetaUrl'},
+          id: {type: 'Identifier', name: importMetaUrlName},
           init: toIdOrMemberExpression(['arguments', 0, 'baseUrl'])
         }
       ],
@@ -907,7 +951,7 @@ function createImportMetaUrlVariable(scopes) {
         type: 'UnaryExpression',
         operator: '!',
         prefix: true,
-        argument: {type: 'Identifier', name: '_importMetaUrl'}
+        argument: {type: 'Identifier', name: importMetaUrlName}
       },
       consequent: {
         type: 'ThrowStatement',

@@ -363,6 +363,24 @@ test('@mdx-js/mdx: evaluate', async function (t) {
     }, /Expected component `X` to be defined/)
   })
 
+  await t.test('should support names that we generate', async function () {
+    const result = await evaluate(
+      'export const _components = 1\nexport {_components as MDXContent}\nexport {number as _createMdxContent} from "./context/data.js"\n\n<X>*{_components}*</X>',
+      {
+        baseUrl: import.meta.url,
+        ...runtime,
+        useMDXComponents: () => ({X: 'x'})
+      }
+    )
+
+    assert.equal(result.MDXContent, 1)
+    assert.equal(result._createMdxContent, 3.14)
+    assert.equal(
+      renderToStaticMarkup(React.createElement(result.default)),
+      '<x><em>1</em></x>'
+    )
+  })
+
   await t.test('should support an `export * as from`', async function () {
     const result = await evaluate('export * as data from "./context/data.js"', {
       baseUrl: import.meta.url,

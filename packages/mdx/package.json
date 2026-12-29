@@ -19,7 +19,7 @@
     "collapse-white-space": "^2.0.0",
     "devlop": "^1.0.0",
     "estree-util-is-identifier-name": "^3.0.0",
-    "estree-util-scope": "^1.0.0",
+    "estree-util-scope": "^1.1.0",
     "estree-walker": "^3.0.0",
     "hast-util-to-jsx-runtime": "^2.0.0",
     "markdown-extensions": "^2.0.0",

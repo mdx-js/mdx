@@ -9,6 +9,14 @@ interface EsastData extends UnistData {
    * Registered by `@mdx-js/mdx/lib/types.d.ts`.
    */
   _mdxExplicitJsx?: boolean | null | undefined
+
+  /**
+   * Preferred name of a function that we generated; the actual name differs if
+   * it was already used in the document.
+   *
+   * Registered by `@mdx-js/mdx/lib/types.d.ts`.
+   */
+  _mdxName?: 'MDXContent' | '_createMdxContent' | null | undefined
 }
 
 interface EsastCommentData extends EsastData {

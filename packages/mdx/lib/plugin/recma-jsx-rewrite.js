@@ -42,6 +42,8 @@ import {stringifyPosition} from 'unist-util-stringify-position'
 import {positionFromEstree} from 'unist-util-position-from-estree'
 import {specifiersToDeclarations} from '../util/estree-util-specifiers-to-declarations.js'
 import {toBinaryAddition} from '../util/estree-util-to-binary-addition.js'
+import {generateName} from '../util/generate-name.js'
+import {getScopes} from '../util/get-scopes.js'
 import {toGlobal} from '../util/to-global.js'
 import {
   toIdOrMemberExpression,
@@ -72,6 +74,10 @@ export function recmaJsxRewrite(options) {
    *   Nothing.
    */
   return function (tree, file) {
+    const scopes = getScopes(tree)
+    const componentsName = generateName(scopes, '_components')
+    const missingMdxReferenceName = generateName(scopes, '_missingMdxReference')
+    const provideComponentsName = generateName(scopes, '_provideComponents')
     const visitors = createVisitors()
     /** @type {Array<StackEntry>} */
     const functionStack = []
@@ -98,7 +104,7 @@ export function recmaJsxRewrite(options) {
 
           // `MDXContent` only ever contains `MDXLayout`.
           if (
-            isNamedFunction(node, 'MDXContent') &&
+            node.data?._mdxName === 'MDXContent' &&
             !inScope(visitors.scopes, 'MDXLayout')
           ) {
             functionStack[0].components.push('MDXLayout')
@@ -109,7 +115,7 @@ export function recmaJsxRewrite(options) {
 
         if (
           !functionInfo ||
-          (!isNamedFunction(functionInfo.node, '_createMdxContent') &&
+          (functionInfo.node.data?._mdxName !== '_createMdxContent' &&
             !providerImportSource)
         ) {
           return
@@ -141,7 +147,7 @@ export function recmaJsxRewrite(options) {
                 // references a component we can add a check statement for.
                 (functionStack.length === 1 &&
                   functionStack[0].node.type === 'FunctionDeclaration' &&
-                  isNamedFunction(functionStack[0].node, '_createMdxContent')))
+                  functionStack[0].node.data?._mdxName === '_createMdxContent'))
             ) {
               functionInfo.references[fullId] = {component: true, node}
             }
@@ -187,12 +193,12 @@ export function recmaJsxRewrite(options) {
             }
 
             /** @type {Array<number | string>} */
-            let jsxIdExpression = ['_components', id]
+            let jsxIdExpression = [componentsName, id]
             if (isIdentifierName(id) === false) {
               let invalidComponentName =
                 functionInfo.idToInvalidComponentName.get(id)
               if (invalidComponentName === undefined) {
-                invalidComponentName = `_component${functionInfo.idToInvalidComponentName.size}`
+                invalidComponentName = generateName(scopes, '_component')
                 functionInfo.idToInvalidComponentName.set(
                   id,
                   invalidComponentName
@@ -272,7 +278,7 @@ export function recmaJsxRewrite(options) {
               importProvider = true
               parameters.push({
                 type: 'CallExpression',
-                callee: {type: 'Identifier', name: '_provideComponents'},
+                callee: {type: 'Identifier', name: provideComponentsName},
                 arguments: [],
                 optional: false
               })
@@ -281,8 +287,8 @@ export function recmaJsxRewrite(options) {
             // Accept `components` as a prop if this is the `MDXContent` or
             // `_createMdxContent` function.
             if (
-              isNamedFunction(functionInfo.node, 'MDXContent') ||
-              isNamedFunction(functionInfo.node, '_createMdxContent')
+              functionInfo.node.data?._mdxName === 'MDXContent' ||
+              functionInfo.node.data?._mdxName === '_createMdxContent'
             ) {
               parameters.push(toIdOrMemberExpression(['props', 'components']))
             }
@@ -340,13 +346,13 @@ export function recmaJsxRewrite(options) {
             if (functionInfo.tags.length > 0) {
               declarations.push({
                 type: 'VariableDeclarator',
-                id: {type: 'Identifier', name: '_components'},
+                id: {type: 'Identifier', name: componentsName},
                 init: componentsInit
               })
-              componentsInit = {type: 'Identifier', name: '_components'}
+              componentsInit = {type: 'Identifier', name: componentsName}
             }
 
-            if (isNamedFunction(functionInfo.node, '_createMdxContent')) {
+            if (functionInfo.node.data?._mdxName === '_createMdxContent') {
               for (const [id, componentName] of [
                 ...functionInfo.idToInvalidComponentName
               ].sort(function ([a], [b]) {
@@ -354,9 +360,9 @@ export function recmaJsxRewrite(options) {
               })) {
                 // For JSX IDs that can’t be represented as JavaScript IDs (as in,
                 // those with dashes, such as `custom-element`), generate a
-                // separate variable that is a valid JS ID (such as `_component0`),
+                // separate variable that is a valid JS ID (such as `_component`),
                 // and takes it from components:
-                // `const _component0 = _components['custom-element']`
+                // `const _component = _components['custom-element']`
                 declarations.push({
                   type: 'VariableDeclarator',
                   id: {
@@ -365,7 +371,7 @@ export function recmaJsxRewrite(options) {
                   },
                   init: {
                     type: 'MemberExpression',
-                    object: {type: 'Identifier', name: '_components'},
+                    object: {type: 'Identifier', name: componentsName},
                     property: {type: 'Literal', value: id},
                     computed: true,
                     optional: false
@@ -442,7 +448,7 @@ export function recmaJsxRewrite(options) {
                 type: 'ExpressionStatement',
                 expression: {
                   type: 'CallExpression',
-                  callee: {type: 'Identifier', name: '_missingMdxReference'},
+                  callee: {type: 'Identifier', name: missingMdxReferenceName},
                   arguments: parameters,
                   optional: false
                 }
@@ -471,7 +477,11 @@ export function recmaJsxRewrite(options) {
     // If a provider is used (and can be used), import it.
     if (importProvider && providerImportSource) {
       tree.body.unshift(
-        createImportProvider(providerImportSource, outputFormat)
+        createImportProvider(
+          provideComponentsName,
+          providerImportSource,
+          outputFormat
+        )
       )
     }
 
@@ -521,7 +531,7 @@ export function recmaJsxRewrite(options) {
 
       tree.body.push({
         type: 'FunctionDeclaration',
-        id: {type: 'Identifier', name: '_missingMdxReference'},
+        id: {type: 'Identifier', name: missingMdxReferenceName},
         generator: false,
         async: false,
         params: parameters,
@@ -552,6 +562,8 @@ export function recmaJsxRewrite(options) {
 }
 
 /**
+ * @param {string} provideComponentsName
+ *   Name for `_provideComponents`.
  * @param {string} providerImportSource
  *   Provider source.
  * @param {'function-body' | 'program' | null | undefined} outputFormat
@@ -559,13 +571,17 @@ export function recmaJsxRewrite(options) {
  * @returns {ModuleDeclaration | Statement}
  *   Node.
  */
-function createImportProvider(providerImportSource, outputFormat) {
+function createImportProvider(
+  provideComponentsName,
+  providerImportSource,
+  outputFormat
+) {
   /** @type {Array<ImportSpecifier>} */
   const specifiers = [
     {
       type: 'ImportSpecifier',
       imported: {type: 'Identifier', name: 'useMDXComponents'},
-      local: {type: 'Identifier', name: '_provideComponents'}
+      local: {type: 'Identifier', name: provideComponentsName}
     }
   ]
 
@@ -584,18 +600,6 @@ function createImportProvider(providerImportSource, outputFormat) {
         attributes: [],
         source: {type: 'Literal', value: providerImportSource}
       }
-}
-
-/**
- * @param {Readonly<EstreeFunction>} node
- *   Node.
- * @param {string} name
- *   Name.
- * @returns {boolean}
- *   Whether `node` is a named function with `name`.
- */
-function isNamedFunction(node, name) {
-  return Boolean(node && 'id' in node && node.id && node.id.name === name)
 }
 
 /**
