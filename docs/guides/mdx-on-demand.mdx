@@ -59,6 +59,10 @@ which both compiles and runs in one.
   **Note**: MDX is not a bundler (esbuild, webpack, and Rollup are bundlers):
   you can’t import other code from the server within the string of MDX and get a
   nicely minified bundle out or so.
+  You can pass [props][mdxjs-docs-using-mdx-props] and
+  [components][mdxjs-docs-using-mdx-components] instead,
+  or handle imports yourself with
+  [`recma-module-to-function`][github-recma-module-to-function].
 </Note>
 
 ## Next.js example
@@ -114,7 +118,13 @@ export async function getStaticProps() {
 
 [github-next-mdx-remote]: https://github.com/hashicorp/next-mdx-remote
 
+[github-recma-module-to-function]: https://github.com/remcohaszing/recma-module-to-function
+
 [mdxjs-docs-using-mdx]: /docs/using-mdx/
+
+[mdxjs-docs-using-mdx-components]: /docs/using-mdx/#components
+
+[mdxjs-docs-using-mdx-props]: /docs/using-mdx/#props
 
 [mdxjs-packages-mdx-compile]: /packages/mdx/#compilefile-options
 
