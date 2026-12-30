@@ -119,7 +119,7 @@ register('@mdx-js/node-loader', import.meta.url, {
 > use `node --loader=@mdx-js/node-loader example.js` instead.
 
 > 👉 **Note**: `register` is removed in Node.js 27.
-> Uuse [`createLoaderSync`][api-create-loader-sync] instead.
+> Use [`createLoaderSync`][api-create-loader-sync] instead.
 
 ## API
 
