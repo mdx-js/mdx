@@ -11,7 +11,8 @@
   ],
   "dependencies": {
     "@mdx-js/mdx": "^3.0.0",
-    "source-map": "^0.8.0"
+    "source-map": "^0.8.0",
+    "vfile": "^6.0.0"
   },
   "description": "Webpack loader for MDX",
   "exports": "./index.cjs",
