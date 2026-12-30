@@ -5,9 +5,6 @@
  */
 
 /**
- * @typedef {Parameters<LoadHook>[2]} NextLoad
- *   Next.
- *
  * @typedef {Omit<CompileOptions, 'development'>} Options
  *   Configuration.
  *
@@ -58,7 +55,7 @@ export function createLoader(loaderOptions) {
    *   URL.
    * @param {LoadHookContext} context
    *   Context.
-   * @param {NextLoad} nextLoad
+   * @param {Parameters<LoadHook>[2]} nextLoad
    *   Next or default `load` function.
    * @returns {Promise<LoadFnOutput>}
    *   Result.
