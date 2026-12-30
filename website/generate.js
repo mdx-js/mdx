@@ -150,13 +150,17 @@ await fs.writeFile(
   new URL('sitemap.xml', config.output),
   toXml(
     sitemap(
-      allInfo.map(function (d) {
-        return {
-          lang: 'en',
-          modified: d.data && d.data.meta && d.data.meta.modified,
-          url: new URL(d.name, config.site).href
-        }
-      })
+      allInfo
+        .filter(function (d) {
+          return d.name !== '/404/'
+        })
+        .map(function (d) {
+          return {
+            lang: 'en',
+            modified: d.data && d.data.meta && d.data.meta.modified,
+            url: new URL(d.name, config.site).href
+          }
+        })
     )
   )
 )
