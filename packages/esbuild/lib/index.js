@@ -193,11 +193,28 @@ function vfileMessageToEsbuild(state, message) {
       const lineStart = start.offset - (start.column - 1)
       const lineEnd = match ? match.index : state.doc.length
       location.lineText = state.doc.slice(lineStart, lineEnd)
-      location.length = Math.min(location.length, lineEnd - (start.offset || 0))
+      location.length = Math.min(location.length, lineEnd - start.offset)
+      location.column = Buffer.byteLength(
+        state.doc.slice(lineStart, start.offset)
+      )
+      let lengthEnd = start.offset + location.length
+      if (
+        lengthEnd > start.offset &&
+        lengthEnd < state.doc.length &&
+        state.doc.charCodeAt(lengthEnd - 1) >= 0xd800 &&
+        state.doc.charCodeAt(lengthEnd - 1) <= 0xdbff &&
+        state.doc.charCodeAt(lengthEnd) >= 0xdc00 &&
+        state.doc.charCodeAt(lengthEnd) <= 0xdfff
+      ) {
+        lengthEnd++
+      }
+      location.length = Buffer.byteLength(
+        state.doc.slice(start.offset, lengthEnd)
+      )
+    } else {
+      const maxLength = state.doc.length
+      location.length = Math.min(location.length, maxLength)
     }
-
-    const maxLength = state.doc.length - (start.offset || 0)
-    location.length = Math.min(location.length, maxLength)
   }
 
   let text = message.reason
