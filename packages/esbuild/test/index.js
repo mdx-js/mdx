@@ -212,7 +212,7 @@ test('@mdx-js/esbuild', async function (t) {
       assert.fail()
     } catch (error) {
       const exception = /** @type {BuildFailure} */ (error)
-      /** @type {{detail?: unknown}} */
+      /** @type {{detail?: unknown, location: unknown}} */
       const message = exception.errors[0]
 
       delete message.detail
@@ -235,6 +235,178 @@ test('@mdx-js/esbuild', async function (t) {
     }
 
     await fs.rm(mdxUrl)
+  })
+
+  await t.test('should pass non-ASCII error locations', async function () {
+    const mdxUrl = new URL('esbuild.mdx', import.meta.url)
+    const jsUrl = new URL('esbuild.js', import.meta.url)
+
+    await fs.writeFile(mdxUrl, 'Grüße, café 日本語 {1 +}\n')
+
+    try {
+      await esbuild.build({
+        entryPoints: [fileURLToPath(mdxUrl)],
+        logLevel: 'silent',
+        outfile: fileURLToPath(jsUrl),
+        plugins: [esbuildMdx()]
+      })
+      assert.fail()
+    } catch (error) {
+      const exception = /** @type {BuildFailure} */ (error)
+      /** @type {{detail?: unknown, location: unknown}} */
+      const message = exception.errors[0]
+
+      delete message.detail
+
+      assert.deepEqual(message.location, {
+        column: 29,
+        file: 'test/esbuild.mdx',
+        length: 1,
+        line: 1,
+        lineText: 'Grüße, café 日本語 {1 +}',
+        namespace: 'file',
+        suggestion: ''
+      })
+    }
+
+    await fs.rm(mdxUrl)
+  })
+
+  await t.test('should pass astral error locations', async function () {
+    const mdxUrl = new URL('esbuild.mdx', import.meta.url)
+    const jsUrl = new URL('esbuild.js', import.meta.url)
+
+    await fs.writeFile(mdxUrl, '😀 {1 +}\n')
+
+    try {
+      await esbuild.build({
+        entryPoints: [fileURLToPath(mdxUrl)],
+        logLevel: 'silent',
+        outfile: fileURLToPath(jsUrl),
+        plugins: [esbuildMdx()]
+      })
+      assert.fail()
+    } catch (error) {
+      const exception = /** @type {BuildFailure} */ (error)
+      /** @type {{detail?: unknown, location: unknown}} */
+      const message = exception.errors[0]
+
+      delete message.detail
+
+      assert.deepEqual(message.location, {
+        column: 9,
+        file: 'test/esbuild.mdx',
+        length: 1,
+        line: 1,
+        lineText: '😀 {1 +}',
+        namespace: 'file',
+        suggestion: ''
+      })
+    }
+
+    await fs.rm(mdxUrl)
+  })
+
+  await t.test('should pass astral warning locations', async function () {
+    const mdxUrl = new URL('esbuild.mdx', import.meta.url)
+    const jsUrl = new URL('esbuild.js', import.meta.url)
+
+    await fs.writeFile(mdxUrl, '😀')
+
+    try {
+      await esbuild.build({
+        entryPoints: [fileURLToPath(mdxUrl)],
+        logLevel: 'silent',
+        outfile: fileURLToPath(jsUrl),
+        plugins: [esbuildMdx({rehypePlugins: [astral]})]
+      })
+      assert.fail()
+    } catch (error) {
+      /** @type {BuildFailure} */
+      const result = JSON.parse(JSON.stringify(error))
+
+      assert.deepEqual(result.warnings[0].location, {
+        column: 0,
+        file: 'test/esbuild.mdx',
+        length: 4,
+        line: 1,
+        lineText: '😀',
+        namespace: 'file',
+        suggestion: ''
+      })
+    }
+
+    await fs.rm(mdxUrl)
+
+    function astral() {
+      /**
+       * @param {Root} tree
+       *   Tree.
+       * @param {VFile} file
+       *   File.
+       * @returns {undefined}
+       *   Nothing.
+       */
+      return function (tree, file) {
+        file.message('astral', {column: 1, line: 1, offset: 0})
+        const fatal = file.message('fatal')
+        fatal.fatal = true
+      }
+    }
+  })
+
+  await t.test('should pass non-ASCII warning locations', async function () {
+    const mdxUrl = new URL('esbuild.mdx', import.meta.url)
+    const jsUrl = new URL('esbuild.js', import.meta.url)
+
+    await fs.writeFile(mdxUrl, '# Grüße, café 日本語')
+
+    try {
+      await esbuild.build({
+        entryPoints: [fileURLToPath(mdxUrl)],
+        logLevel: 'silent',
+        outfile: fileURLToPath(jsUrl),
+        plugins: [esbuildMdx({rehypePlugins: [nonAscii]})]
+      })
+      assert.fail()
+    } catch (error) {
+      /** @type {BuildFailure} */
+      const result = JSON.parse(JSON.stringify(error))
+
+      assert.deepEqual(result.warnings[0].location, {
+        column: 2,
+        file: 'test/esbuild.mdx',
+        length: 24,
+        line: 1,
+        lineText: '# Grüße, café 日本語',
+        namespace: 'file',
+        suggestion: ''
+      })
+    }
+
+    await fs.rm(mdxUrl)
+
+    function nonAscii() {
+      /**
+       * @param {Root} tree
+       *   Tree.
+       * @param {VFile} file
+       *   File.
+       * @returns {undefined}
+       *   Nothing.
+       */
+      return function (tree, file) {
+        const head = tree.children[0]
+        assert.ok(head)
+        assert.ok(head.type === 'element')
+        const text = head.children[0]
+        assert.ok(text)
+        assert.ok(text.type === 'text')
+        file.message('non-ASCII', text)
+        const fatal = file.message('fatal', head)
+        fatal.fatal = true
+      }
+    }
   })
 
   await t.test('should pass warnings', async function () {
